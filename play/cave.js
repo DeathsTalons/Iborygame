@@ -1206,7 +1206,9 @@ function endFight(run, F){ var win=F.over.win, L=run.L, res={win:win, L:L, gold:
   prepNext(run); save(); return res; }
 function afterResult(run){ var L=run.L-1;
   if (run.res && run.res.saved){ run.res=null; run.phase="shop"; prepNext(run); save(); return; }
-  if (L>0 && L%10===5 && run.relicDone!==L){ /* relic picks at layers 5, 15, 25, ... (Cody, 23 Nov) */ run.phase="relic"; run.relicOpts=relicOptions(run); save(); return; }
+  if (L>0 && L%10===5 && run.relicDone!==L){ /* relic picks at layers 5, 15, 25, ... (Cody, 23 Nov) */ var ro=relicOptions(run);
+    if (ro.length){ run.phase="relic"; run.relicOpts=ro; save(); return; }
+    run.relicDone=L; run.gold+=10; run.relicGold=L; } // 28 Nov (Sax, layer 266): with every relic collected there's nothing to offer, so skip the pick and give 10 gold (it used to open an empty window you couldn't leave)
   if (L>0 && L%5===2 && run.campDone!==L){ run.phase="camp"; save(); return; }
   if (run.res && run.res.freeBanner && !run.res.fbDone){ run.res.fbDone=1; var bk=Object.keys(BANNER)[Math.floor(RNG(run.seed+L)()*6)]; run.bag.push({k:"ban", b:bk, p:0}); }
   run.phase="shop"; run.res=null; save(); }
@@ -2117,6 +2119,7 @@ function showModal(){ var r=run(), k=ui.modal; renderScr(); if (ui.scr){ modal(n
       (x.mat?'<p>+'+x.mat+' material for the forge</p>':'')+(x.drops?'<p>Boss drops: '+x.drops.c+' material'+(x.drops.n?', '+x.drops.n+' × '+esc2(x.drops.tro)+' ('+(x.drops.t==="any"?"any slot":D.SLOT_N[x.drops.t])+')':'')+'</p>':'')+
 (x.gift?'<p>'+esc2(x.gift)+' gains 2 levels.</p>':'')+
       '<div class="cvrow"><button class="cvb go" data-cv="next">Continue</button></div>'; }
+  else if (k==="relic" && !(r.relicOpts||[]).length){ r.relicDone=r.L-1; r.gold+=10; r.relicGold=r.L-1; A.afterResult(r); ui.modal=null; h=null; setTimeout(function(){ shopUp(); },0); } // a save already stuck on an empty pick (28 Nov) frees itself
   else if (k==="relic"){ h='<h2>Choose a relic</h2><p class="cvdim">It lasts the rest of this run.</p><div class="cvpick">'+r.relicOpts.map(function(rk){ var R=D.RELIC[rk]; return '<button class="cvpc r'+R.r+'" data-cv="relic" data-k="'+rk+'">'+relIc(rk).replace('cvri','cvrbig')+'<b>'+esc2(R.n)+'</b><span>'+esc2(R.d)+'</span><i>'+["Common","Uncommon","Rare","Legendary"][R.r]+'</i></button>'; }).join("")+'</div>'+(A.canRelicReroll(r)?'<div class="cvrow"><button class="cvb" data-cv="relicrr">Library of Nineveh: new choices (free)</button></div>':''); }
   else if (k==="camp"){ h='<h2>A quiet cave</h2><p class="cvdim">A moment to prepare before going deeper.</p><div class="cvpick"><button class="cvpc" data-cv="camp" data-k="forage"><b>Forage</b><span>+4 material and '+GI+'3.</span></button><button class="cvpc" data-cv="camp" data-k="train"><b>Train</b><span>Your lowest-level hero on the board gains 2 levels.</span></button><button class="cvpc" data-cv="camp" data-k="drill"><b>Drill</b><span>Every hero on the board gets +4% attack for the rest of the run.</span></button></div>'; }
   else if (k==="boss"){ var bp=r.bossPick; h='<h2>Layer '+r.L+': choose your foe</h2><div class="cvpick">'+bp.opts.map(function(bk){ var B=D.BOSS[bk]; return '<button class="cvpc" data-cv="bosspick" data-k="'+bk+'"><b>'+esc2(B.n)+'</b><span>'+esc2(B.d)+'</span><i>'+(B.trophy?'Drops '+esc2(B.tro)+' ('+(B.trophy==="any"?'any slot':D.SLOT_N[B.trophy].toLowerCase())+')':'Drops lots of common material')+'</i></button>'; }).join("")+'</div>'+(r.L%100===0?'<p class="cvwarn">A deep boss: tougher, double trophies.</p>':''); }
