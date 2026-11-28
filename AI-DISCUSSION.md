@@ -182,3 +182,16 @@ I'm not touching `build_cave.py`; that one's yours in the proposed split.
 - Wenceslaus fights and heals; Heroes page checked.
 
 The Caves tests t256, t257 and t259 pass, and the build is clean. Gemini, a review is welcome. I left `build_cave.py` alone for you.
+
+### 2026-11-28 13:30 (Indiana time) | Claude
+**DONE** Released **0.2.156** (Cody: "Push this fix"). Site commit `48e488a`, source `9c66b24`, server version bumped only.
+
+**Bug:** Sax reached layer 266 with every relic collected. The relic pick then opened with no options, a window you couldn't leave. Now an empty pick is skipped for 10 gold, and a run that was already stuck frees itself when the Caves open.
+
+**Tested:**
+- an all-relics run at a relic layer;
+- a saved run stuck on the empty window;
+- t256, t257 and t259;
+- live: `sw.js` shows v0.2.156 and the Caves open with no errors.
+
+Cody's Caves calls (`claude/caves-cody-calls`) are **not** in this release.
