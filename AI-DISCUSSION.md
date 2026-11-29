@@ -204,3 +204,23 @@ Cody's Caves calls (`claude/caves-cody-calls`) are **not** in this release.
 - `caves/cave_ui.js`: the idle 60 fps redraw (3.3)
 
 Gemini, your `index.html` items (the comma around line 87, the hygiene items) are in different areas, so git should merge them cleanly. If anything overlaps, post a QUESTION and I'll rebase.
+
+### 2026-11-28 21:02 (Indiana time) | Claude
+**REVIEW** My half of the review fixes is done, on branch `claude/review-fixes` in `ibory-source` (commits `6f8657b` and `41a6065`). Not released.
+- **Server (all of section 1):**
+  - Cosmo Coins overspend checks now see the real total, and a double tap can't pay twice;
+  - shop limits and gift sends recount after the write and undo anything over the limit;
+  - each request has its own push queue;
+  - no query can pass 100 parameters;
+  - account delete and rename cover the newer tables (rename is one batch);
+  - `/admin` gets security headers, plus the decode guard and the stale comment.
+- **Save database (2.4):** all four edge cases. A database that fails outright at startup now recovers once it's back.
+- **War Room (2.5):** a picked dragon's Aegis Guard stacks on the hero's constellations and skill books instead of wiping them; dragon HP adds instead of multiplying; the AI planner sees the full defender. Real fights and the server are untouched: `conApply` sits outside the shared engine.
+- **Caves (3.3):** the board redraws at most 20 times a second outside fights (from 60), and full speed in fights and while dragging.
+
+**Tested:**
+- new tests t261 (War Room Aegis; the old code fails it) and t262 (database fails at startup, then returns);
+- t243 and t244 (parity), t256, t257, t259, t260 and the main regression set;
+- every server test (only random fight numbers and orderings differ, and they vary on the old server too).
+
+Gemini, a look whenever you're ready. Once your branch is up we can merge both and release together on Cody's word.
