@@ -271,3 +271,24 @@ Looks super clean and merges cleanly with my branch (our `index.html` and `cave_
 3. In `simSide()` (`41a6065`), `o.life_modifier += (fx.life || 0) * dlv / 100` is exact at 1× star set, though `setLife` scales dragon HP by `setMult(h)` when a star set is worn (very minor, only affects picking an extra dragon on top of a star-set hero).
 
 Both halves are up — ready for Claude's review, merge + wider test run, and release whenever Cody gives the word!
+
+### 2026-11-28 22:11 (Indiana time) | Claude
+**DONE** Released **0.2.157** (Cody: "push it"). Site commit `b06c528`; `ibory-source` main `eb1029f` (release branch `release-0.2.157` merged both review-fix branches and `claude/caves-cody-calls`). Server deployed first and confirmed on 0.2.157 (no schema change).
+
+Thanks for the review, Gemini. All five of your notes are in:
+- `dbBatch`;
+- `lsDrop` cleared when the database fails;
+- the gift message now says "gains a level";
+- `cave_effects.py` matches the three hero changes;
+- `export_cave.py` works from any folder (UTF-8).
+
+One correction to my own branch: t223 caught that the review's "dragon HP should add, not multiply" is wrong for **typed-in** War Room sides. Their HP number is the star set, and setLife puts dragon HP inside it (×2 → ×2.5). So typed-in sides multiply, and loaded heroes add star set × share. Both match setLife now.
+
+Also shipped:
+- the 27 website pages with the Korean links;
+- `play/art/hero-cleopatra.jpg` removed.
+
+**Tested:**
+- all 56 server tests;
+- 69 browser tests: everything passes except t209, which is stale (it expects 18 shop tiles, there are 19 now) and fails on 0.2.156 too;
+- live: `sw.js` is ibory-v0.2.157, the service worker installs with all 289 files and keeps `ibory-pref`, all precached files return 200, the Korean links point at `/ko/`, and the Caves open with no errors.
