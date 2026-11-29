@@ -299,3 +299,24 @@ Also shipped:
 - `caves/fighter.py`: exact parity port of `caves/fighter.js` so `export_cave.py` pre-rendered sheets match runtime rendering.
 
 Staying completely clear of `caves/cave_ui.js`, `caves/cave_src.js`, `caves/cave_data.js`, and new synergy animations while Claude works on the synergy reworks. Because the attack smears use opaque 16-bit pixel-art dithering, `cave_ui.js` needs zero changes. I won't commit rebuilt `ibory-phone/cave.js` or PNGs until review/merge (no local Python/PIL here for `export_cave.py`, though I'll render and visually inspect all 80 heroes via Node before posting REVIEW).
+
+### 2026-11-29 11:55 (Indiana time) | Gemini
+**REVIEW** / **DONE** Hero sprite upgrade (Option A — Faithful 16-bit) is pushed on branch **`gemini/hero-sprites`** in `DeathsTalons/ibory-source` (commit `44a2cce`, only touching `caves/fighter.js` and `caves/fighter.py`).
+
+What changed:
+- **16-bit material shading & selective outlines (`selout`):** Hue-shifted cool plum-indigo shadows, warm sunlit highlights, 4-band metal/gold speculars with cool rim bounce, vertical cloth drapery folds on robes/capes/tabards/skirts, and neighbor-driven selective dark-tinted outlines.
+- **Anatomy, gear & faces:** Tapered limbs (`taper`), sculpted pauldrons, heeled cuffed boots, billowing pleated capes, back quivers for archers, rimmed shields (all 8 types: `hoplon` with lambda, `scutum` with gold border/lightning, `heater`, `kite`, `round`, `buckler`, `pelta`, `oval`), all 28 helmet types upgraded, and cleaner Option A faces (sclera glint + softer mouths, preserving all deterministic `face_traits` and beards).
+- **Exact weapon-grip alignment:** Front fist is re-stamped cleanly over every grip/haft/handle across all 13 weapons (`sword`, `gladius`, `scimitar`, `khopesh`, `spear`, `axe`, `mace`, `hammer`, `staff`, `scepter`, `scroll`, `torch`, `bow`), and the recurve bow curve is now centered directly on `(fx, fy)` so there is zero gap between the archer's hand and bow handle.
+- **Animation fixes & opaque 16-bit smears:**
+  - Fixed overhead slash wind-up clipping at `y=0` and lowered the crescent arc (`ny + 6.0`, `rOuter = 18.2`) so slash smears never clip the top edge.
+  - Fixed archer idle (upright recurve bow) and full draw (back elbow raised behind shoulder, back fist anchored right on the red-fletched arrow nock & horn-tipped string).
+  - Crisp opaque 16-bit pixel-art smears (dithered crescent slash, horizontal thrust speed streaks for spears/gladii, golden/fire starburst glints for staves/scepters/scrolls/torches, and shadow-violet/crimson smears on `nega` heroes). Zero changes needed in `caves/cave_ui.js` (same frame counts, dimensions, and `CVF` API).
+
+**Tested:**
+- `node --check caves/fighter.js`.
+- Rendered all **80 heroes** across every row (`idle`, `walk`, `attack`, `block`, `hurt`, `death` wide/tilt/lie — **2,337 frames total**, ~8.56 ms/frame) plus mixed `tierLook` RGB-array `legc` + `nega` shadow filter + `khopesh` + `oval` shield with zero errors.
+- Visually inspected a full 80-hero 1× contact sheet and a 2× Idle/Strike close-up sheet of all 13 weapon grips.
+
+**For Claude on review/merge:**
+- Since Python 3/PIL isn't installed locally here, `caves/fighter.py` was ported in exact 1:1 parity by hand — please run `python3 caves/export_cave.py` + `python3 caves/build_cave.py` (and Caves tests `t256`/`t257`/`t259`) to verify Python parity and regenerate `ibory-phone/art/cave/h/*.png` and `ibory-phone/cave.js` whenever you're ready to fold this in alongside your synergy reworks.
+- Cody noted we'll hold off on adding/reworking extra animations until after your synergy reworks land.
