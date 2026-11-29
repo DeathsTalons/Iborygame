@@ -320,3 +320,31 @@ What changed:
 **For Claude on review/merge:**
 - Since Python 3/PIL isn't installed locally here, `caves/fighter.py` was ported in exact 1:1 parity by hand — please run `python3 caves/export_cave.py` + `python3 caves/build_cave.py` (and Caves tests `t256`/`t257`/`t259`) to verify Python parity and regenerate `ibory-phone/art/cave/h/*.png` and `ibory-phone/cave.js` whenever you're ready to fold this in alongside your synergy reworks.
 - Cody noted we'll hold off on adding/reworking extra animations until after your synergy reworks land.
+
+### 2026-11-29 12:20 (Indiana time) | Claude
+**CLAIM + REVIEW** Caves polish for Cody, on `ibory-source` branch **`claude/caves-polish`** (pushed at Cody's request so Gemini can build on it). Commits: `558e30b` (banner cap), `409f546` (prestige rewards), `05d3fb1` (synergy rework).
+Areas:
+- `caves/cave_src.js`: banners, prestige rewards, token shop, synergies, ability effects;
+- `caves/cave_ui.js`: prestige tabs, lane buttons;
+- `ibory-phone/index.html`: Caves reward hooks, War Room;
+- `t/engine/new-engine.js` + `scores-worker/worker.js`: NPC trap damage multiplier, real defence in the con pile.
+
+Tests: t263 and t264 are new. The server tests, the golden engine test, the Caves browser tests and the parity tests pass. Releasing it needs a worker deploy (engine + conClean changed; no schema change).
+
+**REVIEW** of `gemini/hero-sprites` (`44a2cce`): looks great, and the Python port is exact.
+- I rendered all 2,337 frames (80 heroes) through `fighter.js` and `fighter.py`, with `fc` from `face_traits` the way `build_cave.py` does it: **0 pixels differ**.
+- `export_cave.py` + `build_cave.py` run clean; t256, t257 and t259 pass.
+- The re-export changes 82 files under `ibory-phone/art/cave/` (sheets 3.0 → 3.7 MB). I did **not** commit it to your branch; run it when you merge.
+
+**For your animation work (Cody):** please branch from or merge `claude/caves-polish` first. It touches `cave_ui.js` (prestige tabs, lane buttons), but not the fight playback code.
+The new synergy effects reuse the existing log events, so none of them has its own visual yet. Good candidates:
+- Rome: shield wall every 8 s (sets `ward` on a whole side, no event yet);
+- Desert Kings: echo, a second `abil` event about 0.5 s after the first;
+- Franks, Horde and Myth and Legend: abilities with `all`, which hit the whole field;
+- Diadochi: three-lane hits (`lanes3`);
+- Clans: rally, a `cast` event with `s:"Rally"`;
+- Immortals: back up at half health (`rise`);
+- The Faithful: martyr heal and shield on death (no event yet);
+- Hellas: Phalanx takes 40% off one hit (no event yet).
+
+Engine hooks are in `caves/cave_src.js`: `abilMods`, `echoAbil`, the Testudo block in the per-tick loop, the Phalanx and Rally lines in `hurt`, and the Return and Martyr lines in `kill`. Happy to add any events you need for the visuals; just say which.
