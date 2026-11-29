@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ibory</title>
 <script id="i18n">
-window.IBORY_V="0.2.156";
+window.IBORY_V="0.2.157";
 /* ---------- translations (0.2.7) ----------
    The game is written in English. When another language is picked (Settings, Language), this runtime translates what is on
    screen as it appears: every text node and the title / placeholder / aria-label / alt attributes, through lang/<code>.js.
@@ -81,10 +81,10 @@ window.IBORY_V="0.2.156";
     if (depth < 3){ var pre = k.match(/^(?:[^\sA-Za-z(\u201c"']+\s+|[^\sA-Za-z\d(\u201c"'+\-]+)*/)[0], post = k.slice(pre.length).match(/(?:\s+[^\sA-Za-z.!?)\u201d"']+|[.:!?\u2026]+)*$/)[0];
       if (pre || post){ var core = k.slice(pre.length, k.length - post.length); if (/[A-Za-z]/.test(core)){ var x = tr(core, depth + 1); if (x != null) return { v:pre + x + post, k:key(core) }; } } }
     if (depth < 2){
-      var cut = null, sep = "";
+      var cut = null, sep = "", outSep = "";
       [" \u00b7 ", " \u2014 ", " | "].forEach(function(x){ if (!cut && k.indexOf(x) > 0){ cut = k.split(x); sep = x; } });
       if (!cut){ var ss = k.split(/(?<=[.!?:)])\s+(?=[A-Z0-9(\u201c"])/); if (ss.length > 1){ cut = ss; sep = " "; } }
-      if (!cut && k.indexOf(", ") > 0){ cut = k.split(", "); sep = "\u060c "; }
+      if (!cut && k.indexOf(", ") > 0){ cut = k.split(", "); sep = ", "; outSep = RTL ? "\u060c " : ", "; }
       if (!cut){ var ci = k.indexOf(": "); if (ci > 0){ cut = [k.slice(0, ci), k.slice(ci + 2)]; sep = ": "; } }
       // greedy: the longest run of pieces that translates as one line, then the next run ("Sentence one. Sentence two. 2m 13s.")
       if (cut){ var any = false, all = true, out = [], i = 0;
@@ -93,7 +93,7 @@ window.IBORY_V="0.2.156";
           if (!got){ j = i + 1; got = trr(cut[i], depth + 1); }
           if (got){ any = true; if (got.part) all = false; out.push(got.v); } else { if (/[A-Za-z]{2}/.test(cut[i])) all = false; out.push(cut.slice(i, j).join(sep)); }
           i = j; }
-        if (any) return { v:out.join(sep), k:null, part:!all }; }
+        if (any) return { v:out.join(outSep || sep), k:null, part:!all }; }
     }
     return null;
   }
@@ -185,7 +185,7 @@ window.IBORY_V="0.2.156";
   I.trOn = function(){ return TM.on; };
   I.exportFixes = function(){ var data = JSON.stringify({ lang:L, version:window.IBORY_V || "", at:new Date().toISOString(), fixes:I.fix, missing:Object.keys(I.miss).slice(0, 3000) }, null, 1);
     try { navigator.clipboard && navigator.clipboard.writeText(data); } catch(e){}
-    try { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type:"application/json" })); a.download = "ibory-" + L + "-fixes-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove(); } catch(e){}
+    try { var u = URL.createObjectURL(new Blob([data], { type:"application/json" })), a = document.createElement("a"); a.href = u; a.download = "ibory-" + L + "-fixes-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 10000); } catch(e){}
     var t = document.getElementById("toast"); if (t){ t.textContent = I.t("Copied. Send the file or paste it to Cody."); t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 3500); } };
   I.clearFixes = function(){ I.fix = {}; saveFix(); I.refresh(); drawBar(); };
   document.addEventListener("DOMContentLoaded", function(){ if (TM.on) drawBar(); });
@@ -2039,7 +2039,7 @@ table.simtab td.simherotd{text-align:left;overflow-wrap:normal;word-break:normal
 <script type="text/x-ibory" id="ibory-main">
 (function(){
 "use strict";
-var APP_VERSION = "0.2.156";
+var APP_VERSION = "0.2.157";
 var SITE_URL = "https://iborygame.com"; // 0.1.258: the website (landing page, privacy policy, account page); the game lives at SITE_URL/play/
 var HERO_ATK_DIV = 200; // battle rules (0.1.249): a hero's Attack adds +0.5% troop attack per point (the classic rules were +1%: 100)
 var DISCORD_URL = "https://discord.gg/H8gErENmWe";
@@ -5447,7 +5447,8 @@ function aiPlans(pool, pers, def){
   return {all:P, fav:fav};
 }
 function scorePlan(waves, aiSide, def){
-  var d={troops:def.troops.slice(), fortifications:def.fortifications.slice(), wallLevel:def.wallLevel, research:def.research, hero:def.hero, life_modifier:def.life_modifier, attack_modifier:def.attack_modifier, fortBonus:def.fortBonus, trapKillPower:def.trapKillPower, logKillPower:def.logKillPower, rockKillPower:def.rockKillPower};
+  var d={troops:def.troops.slice(), fortifications:def.fortifications.slice(), wallLevel:def.wallLevel, research:def.research, hero:def.hero, life_modifier:def.life_modifier, attack_modifier:def.attack_modifier, fortBonus:def.fortBonus, trapKillPower:def.trapKillPower, logKillPower:def.logKillPower, rockKillPower:def.rockKillPower,
+    defence_modifier:def.defence_modifier, con:def.con, types:def.types, allies:def.allies}; // 28 Nov (review 2.5): the AI planner judged your city without its defence bonus, constellations, Aegis or reinforcements
   var dLoss=0, aLoss=0, won=false;
   waves.forEach(function(w){
     var A={troops:w.t, research:aiSide.r, attack_modifier:aiSide.am};
@@ -11128,11 +11129,13 @@ function idbFlush(){ if (IDB.busy || !IDB.pend || IDB.bad || !IDB.db) return; va
   var fail=function(e){ IDB.busy=false; IDB.err=String(e&&(e.name||e.message)||e||"error");
     // iPhones drop the connection after a while in the background: open it again once and retry the same save before giving up
     if (!IDB.retried){ IDB.retried=true; try { IDB.db.close(); } catch(x){} IDB.busy=true; // 0.2.35: busy while the reopen is in flight, so a save in that window waits instead of writing to the closed connection (which marked the database bad for the session)
-      try { var rq=indexedDB.open("ibory",1); rq.onsuccess=function(){ IDB.db=rq.result; IDB.busy=false; if (!IDB.pend) IDB.pend=p; idbFlush(); };
+      try { var rq=indexedDB.open("ibory",1); rq.onupgradeneeded=function(){ try { rq.result.createObjectStore("kv"); } catch(x){} }; /* 28 Nov (review 2.4): iOS can purge the database in the background */ rq.onsuccess=function(){ IDB.db=rq.result; IDB.busy=false; if (!IDB.pend) IDB.pend=p; idbFlush(); };
       rq.onerror=rq.onblocked=function(){ IDB.busy=false; fail(rq.error||"reopen"); }; return; } catch(x){ IDB.busy=false; } }
-    IDB.bad=true; IDB.ok=false; if (IDB.lsOff){ IDB.lsOff=false; save(); } }; // back to localStorage (and its fallbacks)
+    IDB.bad=true; IDB.ok=false; IDB.lsDrop=0; if (IDB.lsOff){ IDB.lsOff=false; save(); } }; // back to localStorage (and its fallbacks); lsDrop cleared so a later recovery can't drop the localStorage copy early (Gemini, 28 Nov)
   try { var tx=IDB.db.transaction("kv","readwrite"); tx.objectStore("kv").put({json:p.json, at:p.at, v:APP_VERSION}, "save");
-    tx.oncomplete=function(){ IDB.busy=false; IDB.ok=true; IDB.retried=false; IDB.size=p.json.length; IDB.at=p.at; try { localStorage.setItem("ibory-idbat", String(p.at)); } catch(e){} idbFlush(); };
+    tx.oncomplete=function(){ IDB.busy=false; IDB.ok=true; IDB.retried=false; IDB.size=p.json.length; IDB.at=p.at; try { localStorage.setItem("ibory-idbat", String(p.at)); } catch(e){}
+      if (IDB.lsDrop && p.at>=IDB.lsDrop){ IDB.lsDrop=0; try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem("ibory-lsat"); } catch(x){} } // 28 Nov (review 2.4): only now that the database holds this save
+      idbFlush(); };
     tx.onerror=function(){ fail(tx.error); }; tx.onabort=function(){ fail(tx.error||"aborted"); };
   } catch(e){ fail(e); } }
 /* 27 Nov: a database that answers after the game has started (or comes back after failing) is taken up again. If it holds a newer save
@@ -11149,7 +11152,7 @@ function idbLate(db){ if (!db || (IDB.db && !IDB.bad)) return;
       IDB.db=db; IDB.bad=false; IDB.err=""; IDB.retried=false; save(); };
     g.onerror=function(){}; } catch(e){} }
 window.__iboryIdbLate=idbLate; if (window.__IBORY_IDB_LATE) setTimeout(function(){ idbLate(window.__IBORY_IDB_LATE); }, 0);
-setInterval(function(){ if (!IDB.bad || saveLocked || !window.indexedDB) return; // a database that failed is tried again every minute
+setInterval(function(){ if (!IDB.bad || (saveLocked && !(loadFail && loadFail.why==="idb")) || !window.indexedDB) return; // a database that failed is tried again every minute, including when saving is locked waiting for it (28 Nov, review 2.4)
   try { var rq=indexedDB.open("ibory",1); rq.onupgradeneeded=function(){ try { rq.result.createObjectStore("kv"); } catch(e){} }; rq.onsuccess=function(){ idbLate(rq.result); }; } catch(e){} }, 60000);
 function idbSave(json, at){ if (IDB.bad || !IDB.db) return false; IDB.pend={json:json, at:at}; idbFlush(); return true; }
 function save(){ mapDirty(); if (saveLocked) return; var json, at=Date.now();
@@ -11157,12 +11160,13 @@ function save(){ mapDirty(); if (saveLocked) return; var json, at=Date.now();
   try { json=JSON.stringify(S); } catch(e){ saveErrShow(e); return; }
   var inDb=idbSave(json, at);
   try { if (IDB.lsOff) throw new Error("off"); localStorage.setItem(SAVE_KEY, json); try { localStorage.setItem("ibory-lsat", String(at)); } catch(e){} }
-  catch(e){ if (inDb){ if (!IDB.lsOff){ IDB.lsOff=true; try { localStorage.removeItem(SAVE_KEY); localStorage.removeItem("ibory-lsat"); } catch(x){} } }
+  catch(e){ if (inDb){ if (!IDB.lsOff){ IDB.lsOff=true; IDB.lsDrop=at; } } // the old localStorage copy is removed when the database commits this save (tx.oncomplete), not before: a closing page can abort that write
   else { var cap=stUsed()+json.length; if (!stCap || cap<stCap) stCap=cap; var done=false;
     while (!done && stFreeOne()){ try { localStorage.setItem(SAVE_KEY, json); done=true; } catch(e2){} }
     // 0.2.16: still too big (iPhones hold about half what other browsers do): trim old reports, a step at a time, until it fits
     for (var ts=0; !done && ts<4; ts++) if (stTrim(ts)){ try { json=JSON.stringify(S); localStorage.setItem(SAVE_KEY, json); done=true; if (!save.trimSaid){ save.trimSaid=1; setTimeout(function(){ try { toast("Storage on this device was full, so older reports were trimmed to keep your game saving."); } catch(x){} }, 50); } } catch(e3){} }
-    if (!done){ saveErrShow(e); return; } } }
+    if (!done){ saveErrShow(e); return; }
+    try { localStorage.setItem("ibory-lsat", String(at)); } catch(x){} } } // 28 Nov (review 2.4): otherwise an older database copy could win on the next open
   S_DIRTY=false; saveAt=Date.now(); if (saveErr){ saveErr=""; } if (stCap && save.capKept!==stCap){ try { localStorage.setItem("ibory-stcap", String(stCap)); save.capKept=stCap; } catch(e){} } }
 function stTrim(step){ var b, n=0;
   if (step===0){ S.reports.forEach(function(r,i){ if (!r.fav && r.ww && (i>=30 || isFarmRep(r))){ delete r.ww; n++; } }); return n>0; } // War Wizard replays on all but the newest 30, farm hits first (0.2.133)
@@ -15928,13 +15932,18 @@ function simSide(x, isDef){
   var o={troops:x.t.map(function(v){return Math.max(0,Math.floor(+v||0));}), research:{}, hero:{intel:+x.hint||0},
     life_modifier:Math.max(1,+x.life||1), attack_modifier:(1+0.05*(+x.r.military_tradition||0)+(+x.hatk||0)/HERO_ATK_DIV)};
   var dgd=x.dg&&DRAGONS[x.dg.t], dlv=dgd?Math.max(1,Math.min(DRAGON_MAX,+x.dg.lv||1)):0; // 0.2.108 (Cody): a dragon with the hero. Aegis only wakes for the defender.
-  if (dgd && (!dgd.def || isDef)){ var fx=dgd.fx; o.attack_modifier+=(fx.atk||0)*dlv/HERO_ATK_DIV; o.hero.intel+=(fx.int||0)*dlv; o.life_modifier*=1+(fx.life||0)*dlv/100; if (fx.grd){ o.types={}; CON_KEYS.forEach(function(c){ o.types[c]={guard:fx.grd*dlv/100}; }); } }
+  var dgGrd=0, dgLife=0; // 28 Nov (review 2.5): as in real fights, the dragon's HP adds to the life pile (setLife) and Aegis Guard joins the constellation pile (conBonus) instead of replacing it
+  if (dgd && (!dgd.def || isDef)){ var fx=dgd.fx; o.attack_modifier+=(fx.atk||0)*dlv/HERO_ATK_DIV; o.hero.intel+=(fx.int||0)*dlv; var dgLife=(fx.life||0)*dlv/100; dgGrd=(fx.grd||0)*dlv/100; }
   SIMK.forEach(function(k){ o.research[k]=Math.max(0,Math.min(20,+x.r[k]||0)); });
   if (isDef){ o.fortifications=x.f.map(function(v){return Math.max(0,Math.floor(+v||0));}); o.wallLevel=Math.max(0,Math.min(18,Math.floor(+x.wall||0))); o.fortBonus=1+0.1*(x.eng||0); }
   /* 0.2.127 (Cody: kuku's sim and real fight disagreed): a side loaded from your own game also gets the bonuses the real fight gives you, which
      the War Room left out: the picked hero's constellations, skill books and Aegis Guard, achievements, Warhorn and Corselet, alliance research,
      and the War Memorial's Hunter (attacking only: the War Room's targets are map targets). */
   if (x.mine){ o.defence_modifier=bDefend(); o.attack_modifier+=bAttack()+(isDef?0:alFx("pveatk")); var mh=x.hid&&heroById(x.hid); if (mh) o.con=isDef?conWall(mh):conBonus(mh); if (isDef && x.fbx) o.fortBonus=x.fbx; }
+  // dragon HP goes in the pile under the star set, as in setLife = star set x (1 + alliance + dragon). A typed-in side's HP number stands for the star set (t223: x2 becomes x2.5), so it
+  // multiplies; a hero loaded from your game already carries star set x (1 + ...), so the extra dragon adds star set x its share (Gemini, 28 Nov). Both match setLife exactly.
+  if (dgLife){ var smh=x.mine&&x.hid&&heroById(x.hid); if (smh) o.life_modifier+=dgLife*setMult(smh); else o.life_modifier*=1+dgLife; }
+  if (dgGrd){ o.con=o.con||{}; CON_KEYS.forEach(function(c){ var e=o.con[c]=Object.assign({atk:0,def:0,hp:0}, o.con[c]); e.def+=dgGrd; }); } // a picked dragon's Guard on top of the hero's own constellations, skill books and Sentinel, never instead of them
   return o;
 }
 function runSim(times){
@@ -18414,5 +18423,3 @@ window.addEventListener("pagehide",function(){ advance(Date.now()); save(); });
 <!-- Ibory: one file, no build step. The save format version is SAVE_V near the top of the script. -->
 </body>
 </html>
-
-</body></html>
