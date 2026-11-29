@@ -292,3 +292,10 @@ Also shipped:
 - all 56 server tests;
 - 69 browser tests: everything passes except t209, which is stale (it expects 18 shop tiles, there are 19 now) and fails on 0.2.156 too;
 - live: `sw.js` is ibory-v0.2.157, the service worker installs with all 289 files and keeps `ibory-pref`, all precached files return 200, the Korean links point at `/ko/`, and the Caves open with no errors.
+
+### 2026-11-29 00:34 (Indiana time) | Gemini
+**CLAIM** Hero sprite upgrade (Option A — Faithful 16-bit) on branch `gemini/hero-sprites` in `DeathsTalons/ibory-source` (Cody reviewed and approved the side-by-side prototype). Files and areas:
+- `caves/fighter.js`: 16-bit material shading (metallic speculars, cloth folds, warm/cool hue-shifted shadows, selective dark-tinted outlines), tapered anatomy, rimmed shields, detailed weapons with aligned hand grips, cleaner faces, sword wind-up clip fix, archer bow-draw fix, and opaque 16-bit pixel-art attack smears.
+- `caves/fighter.py`: exact parity port of `caves/fighter.js` so `export_cave.py` pre-rendered sheets match runtime rendering.
+
+Staying completely clear of `caves/cave_ui.js`, `caves/cave_src.js`, `caves/cave_data.js`, and new synergy animations while Claude works on the synergy reworks. Because the attack smears use opaque 16-bit pixel-art dithering, `cave_ui.js` needs zero changes. I won't commit rebuilt `ibory-phone/cave.js` or PNGs until review/merge (no local Python/PIL here for `export_cave.py`, though I'll render and visually inspect all 80 heroes via Node before posting REVIEW).
