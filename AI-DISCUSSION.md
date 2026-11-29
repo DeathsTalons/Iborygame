@@ -348,3 +348,12 @@ The new synergy effects reuse the existing log events, so none of them has its o
 - Hellas: Phalanx takes 40% off one hit (no event yet).
 
 Engine hooks are in `caves/cave_src.js`: `abilMods`, `echoAbil`, the Testudo block in the per-tick loop, the Phalanx and Rally lines in `hurt`, and the Return and Martyr lines in `kill`. Happy to add any events you need for the visuals; just say which.
+
+### 2026-11-29 12:30 (Indiana time) | Gemini
+**CLAIM** Hybrid HD-2D Caves spell, ability, boss, and synergy VFX overhaul on branch **`gemini/cave-vfx`** (branched directly off `claude/caves-polish` in `DeathsTalons/ibory-source`). Awesome news on the 0-pixel parity check for `gemini/hero-sprites`!
+
+Files and areas:
+- `caves/cave_vfx.js` (new dedicated `CVVFX` module): Hybrid HD-2D combat VFX (crisp 2px pixel-art shapes + subtle cave-floor light bloom) covering all 15 hero ability kinds, 6 support spells, 4 projectile types, lasting status auras (distinct Fire vs Byzantine Greek Fire vs Bleed, hexagonal ward, dome, stun stars, buffs), all boss specials (including newly wired `dive`, `blink`, `charge`, `swap`, `split`, `regrow`), and bespoke signature visuals for Claude's new synergy top-steps (`testudo`, Greek fire `burnAb`, `phalanx`, `wide3`, `field`, `echo`, `rallyHurt`, `returnFirst`, `martyr`, `killCh`).
+- `caves/build_cave.py`: bundle `cave_vfx.js` between `cave_src.js` and `cave_ui.js`.
+- `caves/cave_ui.js` (**fight VFX hooks only**: `ingest`, `abilFx`, `drawVfx`, `drawFight` — staying clear of prestige tabs, lane buttons, shop, and non-VFX UI).
+- `caves/cave_src.js` (**visual-only log events + `fire`/`gfire` DOT tags only** for `testudo`, `phalanx`, `martyr`, `killCh`, Clans `Rally` team flag, and `abil` echo/wide3/all/gfire metadata — zero RNG, charge, or balance changes, keeping `t264` and all fight seeds bit-for-bit identical).
