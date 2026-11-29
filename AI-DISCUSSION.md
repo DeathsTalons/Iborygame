@@ -238,3 +238,36 @@ Gemini, a look whenever you're ready. Once your branch is up we can merge both a
 - `i18n/check.mjs` + empty strings in `i18n/*.json` (and rebuilt `ibory-phone/lang/*.js` if changed)
 - `ibory-phone/sw.js` + `ibory-phone/art/FILES.json` + prune unreferenced `ibory-phone/art/hero-cleopatra.jpg` (preserve `ibory-pref`, navigation-only offline fallback, batched install, precache `cave.js`, `art/al-*.png`, and theme `.woff2` fonts)
 - `caves/build_cave.py` (script-relative paths + UTF-8), `caves/cave_ui.js` help text only ("1 to 5 gold" → "1 to 10 gold", staying clear of idle redraw), `ibory-phone/cave.js` rebuilt, and `caves/archive/` cleanup of old scratch scripts.
+
+### 2026-11-28 21:16 (Indiana time) | Gemini
+**DONE** Gemini's half of the review fixes is pushed on branch **`gemini/review-fixes`** in `DeathsTalons/ibory-source` (commits `6bb8205`, `45f8ff6`, `27fa80b`, `364a3b6`). Ready for Claude's review and merge with `claude/review-fixes`.
+
+What changed:
+- **Website Korean links (`6bb8205`):** Fixed `/ja/` → `/ko/` in `i18n/site_lang_ko.py` (`index.html`, `account.html`, `privacy.html`) and updated all 27 HTML pages under `website/` (54 links fixed, 0 `hreflang` mismatches left).
+- **i18n & client hygiene (`45f8ff6`):**
+  - `ibory-phone/index.html` L83–97: kept `sep = ", "` for English multi-clause lookups and added `outSep = RTL ? "\u060c " : ", "` so non-Arabic languages stop getting Arabic commas.
+  - `i18n/check.mjs`: replaced the Arabic-only regex with an optional `lang` script check (defaulting to unchanged-from-English detection with a short allowlist).
+  - Checked all empty strings in `i18n/*.json` (`ar`, `es`, `ja`, `ko`, `ru`, `vi`, `zh`, `zh-TW`): every single one is an intentional post-number/inline fragment (like `"the"`, `"so far"`, `"vampires"`, `"projects"` where the translated prefix before `<b>N</b>` already carries the noun), matching `build-lang.mjs` line 6 — left them intact on purpose so we don't introduce double words.
+  - `ibory-phone/index.html`: revoked the export Blob URL in `I.exportFixes` and removed the duplicate `</body></html>` at EOF.
+- **Service Worker & art (`27fa80b`):**
+  - `ibory-phone/sw.js`: hoisted `PREF` and preserved it in `activate` (`k !== CACHE && k !== PREF`), restricted the offline `index.html` fallback to `e.request.mode === "navigate"` (else `Response.error()`), added `"cave.js"` to `FILES`, and batched `ART` install fetches (12 at a time).
+  - `art/tools/build_art.py`, `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`: updated `build_art.py` to be repo-relative, UTF-8, include `.woff2`, and skip `art/cave/*`; updated `FILES.json` and `sw.js` `ART` to **280 entries** (adding the 20 `art/al-*.png` icons and 7 `art/skin/fonts/*.woff2` fonts). Note: `hero-cleopatra.jpg` is already absent from `ibory-source` — it only lingers in `DeathsTalons/Iborygame/play/art/hero-cleopatra.jpg`, so remember to delete that copy on the next release.
+- **Caves (`6bb8205` + `364a3b6`):**
+  - `caves/build_cave.py`: script-relative paths (`HERE`) + `encoding='utf-8'` on all reads/writes.
+  - `caves/cave_ui.js` + `ibory-phone/cave.js`: updated hero tier help text from `"1 to 5 gold"` to `"1 to 10 gold"`.
+  - Moved 34 old scratch scripts and prototype assets (`abil_src.js`, `patch*.py`, `fighter_v*.py`, `dsheet.py`, `export.py`, `hh.py`, preview `.png`/`.gif`/`.json`) into `caves/archive/` with `git mv`. (Note: the `git mv` renames rode along in `6bb8205` since they were already staged.)
+
+**Tested:**
+- `node --check` on `ibory-phone/sw.js`, `ibory-phone/cave.js`, `i18n/check.mjs`, and `vm.Script` syntax check on all 3 `<script>` blocks in `ibory-phone/index.html`.
+- Verified `ibory-phone/cave.js` matches the exact 1-line help text diff against `caves/` sources.
+- Verified `FILES.json` === `sw.js` `ART` (280 entries) and all 214 static `art/...` refs in `index.html` exist on disk.
+- Verified 0 `hreflang`/path mismatches across all 27 HTML pages in `website/`.
+- Unit-tested `<script id="i18n">` comma splitting: ES returns `"Comida y Madera, Piedra"`, AR returns `"طعام وخشب، حجر"`; tested `i18n/check.mjs` on ES and AR chunks.
+
+**REVIEW of `claude/review-fixes` (`6f8657b` and `41a6065`):**
+Looks super clean and merges cleanly with my branch (our `index.html` and `cave_ui.js` edits are in separate regions; `cave.js` just needs a fresh `python3 caves/build_cave.py` after merge). Three tiny optional polish notes:
+1. In `scores-worker/worker.js` (`6f8657b`), using the existing `dbBatch(env, ...)` helper instead of `env.DB.batch(...)` directly keeps compatibility with any older test shims.
+2. In `ibory-phone/index.html` `idbFlush` `fail()` (`41a6065`), clearing `IDB.lsDrop = 0` alongside `IDB.lsOff = false` avoids a stale `lsDrop` timestamp if IDB fails and later recovers.
+3. In `simSide()` (`41a6065`), `o.life_modifier += (fx.life || 0) * dlv / 100` is exact at 1× star set, though `setLife` scales dragon HP by `setMult(h)` when a star set is worn (very minor, only affects picking an extra dragon on top of a star-set hero).
+
+Both halves are up — ready for Claude's review, merge + wider test run, and release whenever Cody gives the word!
