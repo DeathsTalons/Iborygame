@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ibory</title>
 <script id="i18n">
-window.IBORY_V="0.2.157";
+window.IBORY_V="0.2.158";
 /* ---------- translations (0.2.7) ----------
    The game is written in English. When another language is picked (Settings, Language), this runtime translates what is on
    screen as it appears: every text node and the title / placeholder / aria-label / alt attributes, through lang/<code>.js.
@@ -2039,7 +2039,7 @@ table.simtab td.simherotd{text-align:left;overflow-wrap:normal;word-break:normal
 <script type="text/x-ibory" id="ibory-main">
 (function(){
 "use strict";
-var APP_VERSION = "0.2.157";
+var APP_VERSION = "0.2.158";
 var SITE_URL = "https://iborygame.com"; // 0.1.258: the website (landing page, privacy policy, account page); the game lives at SITE_URL/play/
 var HERO_ATK_DIV = 200; // battle rules (0.1.249): a hero's Attack adds +0.5% troop attack per point (the classic rules were +1%: 100)
 var DISCORD_URL = "https://discord.gg/H8gErENmWe";
@@ -2603,6 +2603,9 @@ var SIM = (function () {
     var rockVolley = trunc(rocks / 10);
     var logPower = orDefault(defender.logKillPower, RULES.fortPower || DEFAULT_LOG_POWER);
     var rockPower = orDefault(defender.rockKillPower, RULES.fortPower || DEFAULT_ROCK_POWER);
+    // fortDmgMul (28 Nov 2026, Cody): scales the damage the defender's traps, logs and rocks do (Trap breakers, a Caves reward for NPC cities). Default 1: nothing changes.
+    var fortDmgMul = orDefault(defender.fortDmgMul, 1);
+    if (fortDmgMul !== 1) { trapPower *= fortDmgMul; logPower *= fortDmgMul; rockPower *= fortDmgMul; }
 
     // §5.1.14 kill-credit matrices
     var KA = zeroMatrix(12, 13);
@@ -4373,7 +4376,7 @@ function valleyBonus(){ var o={food:0,lumber:0,stone:0,iron:0}; ownedIds().forEa
 function rallyLv(){ return bLevel("rally"); }
 function marchSpeed(t){ var r=simResearch(), s=Infinity; t.forEach(function(n,i){ if (n>0) s=Math.min(s, effStats(i,r).speed); }); return s===Infinity?0:s; }
 function travelMs(t,q,heroId,mission){ var sp=marchSpeed(t), h=heroId?heroById(heroId):null;
-  var ab=bMarch()*(mission==="scout"?bScout():1);
+  var ab=bMarch()*(mission==="scout"?bScout():1)*(q&&q.k==="monster"?1+cvMain("mmarch"):1); // Pathfinders: monster marches only
   return sp ? Math.max(1, tdist(q))*36000/sp*1000/(1+0.1*(S.tech.cartography||0)+0.1*(S.tech.imperialroads||0))/(1+hs(h,"int")/100)/(1+dgFx(h).spd/100)/(1+mountSpd(h))/ab : 0; }
 // medal sources: Cross L1-2 valleys (grasslands), Rose L1-4 (hills, lakes), Lion L2-5 valleys & L2-5 NPCs,
 // Honor L5-6 valleys & L2-4 NPCs, Courage L6-7 valleys & L3-5 NPCs, Wisdom L6-8 valleys (swamps) & L5+ NPCs,
@@ -4531,7 +4534,7 @@ var CAVE_LOADING=false;
 function caveOpen(){ var mp=document.getElementById("morepanel"); if (mp && !mp.hidden && typeof moreClose==="function") moreClose();
   if (window.CV && window.CV.open){ window.CV.open(); return; } if (CAVE_LOADING) return; CAVE_LOADING=true;
   window.CV=window.CV||{}; if (/[?&]cavepreview/.test(location.search) && !/iborygame\.com$/.test(location.hostname)) window.CV.preview=1; // never on the live site
-  window.CV_G={S:function(){ return S; }, save:save, HISTORIC:HISTORIC, histStats:histStats, EV_HEROES:EV_HEROES, HC_CITY_HERO:HC_CITY_HERO, hhOwned:hhOwned, hhLevel:hhLevel,
+  window.CV_G={S:function(){ return S; }, save:save, HISTORIC:HISTORIC, histStats:histStats, EV_HEROES:EV_HEROES, HC_CITY_HERO:HC_CITY_HERO, hhOwned:hhOwned, hhLevel:hhLevel, itemGive:function(k,n){ S.items[k]=(S.items[k]||0)+(n||1); save(); }, sbKeys:function(){ return Object.keys(SB_BY); }, itemName:function(k){ return (ITEMS[k]&&ITEMS[k].name)||k; },
     VAMP:VAMP, KNIGHT:KNIGHT, WIZ_SPR:WIZ_SPR, DMON_ART:DMON_ART, HPORT_BUILTIN:HPORT_BUILTIN, LB_URL:LB_URL, fmt:fmt, lbSync:lbSync};
   var sc=document.createElement("script"); sc.src="cave.js?v="+(window.IBORY_V||"");
   sc.onload=function(){ CAVE_LOADING=false; if (window.CV && window.CV.open) window.CV.open(); }; sc.onerror=function(){ CAVE_LOADING=false; toast("Couldn\u2019t load the Caves. Check your connection and try again."); };
@@ -4768,7 +4771,7 @@ function resolveMarch0(m){
   var q=TILE_BY[m.tile], cur=current(q), hero=m.hero?heroById(m.hero):null;
   var fullGar = (q.k!=="npc" && q.k!=="ai") || baseOf(q).t.every(function(v,i){ return cur.t[i]>=v; }); // an NPC or AI lord drops nothing but resources unless its troop garrison was full when the fight began
   var A={troops:m.t.slice(), research:simResearch(), con:conBonus(hero), hero:{intel:hsB(hero,"int")}, life_modifier:setLife(hero), defence_modifier:bDefend(), attack_modifier:(1+0.05*(S.tech.militarytradition||0)+hsB(hero,"atk")/HERO_ATK_DIV+bAttack()+alFx("pveatk"))}; // War Memorial: Hunter (map targets are all PvE)
-  var D=npcDef(cur);
+  var D=npcDef(cur); if (q.k==="npc") D.fortDmgMul=cvTrapMul(); // Trap breakers (Caves reward): NPC cities only
   var gateClosed=false;
   var r=SIM.fight(A,D), won=r.result===1, xp=0, i;
   for (i=0;i<12;i++) xp += (cur.t[i]-r.defender[i])*KILLXP[i];
@@ -5125,7 +5128,7 @@ function farmLevelStats(pr, L, kind){ kind=kind||"npc";
   var load=loadMul()*(1+0.05*(S.tech.privateering||0));
   RES.forEach(function(r){ tot+=b.res[r]; });
   for (k=0;k<TR;k++){
-    var r=SIM.fight(A,npcDef(b));
+    var FD=npcDef(b); if (kind==="npc") FD.fortDmgMul=cvTrapMul(); var r=SIM.fight(A,FD);
     if (r.result!==1) return {ok:false};
     var lost=0, cap=0, x=0;
     for (i=0;i<12;i++){ lost+=A.troops[i]-r.attacker[i]; cap+=r.attacker[i]*LOAD[i]*load; x+=(b.t[i]-r.defender[i])*KILLXP[i]; }
@@ -6527,7 +6530,8 @@ function previewMarch(){
   if (!d.t.some(function(n){return n>0;})){ d.preview='<p class="why">Choose some troops first.</p>'; updateMarchInfo(); return; }
   var A=myAttacker(d.t.slice(), hero);
   var wins=0, clean=0, worst=0;
-  for (var k=0;k<10;k++){ var r=SIM.fight(A,npcDef(cur)); var lost=0; for (var i=0;i<12;i++) lost+=A.troops[i]-r.attacker[i]; worst=Math.max(worst,lost); if (r.result===1){ wins++; if (!lost) clean++; } }
+  var PD=npcDef(cur); if (q.k==="npc") PD.fortDmgMul=cvTrapMul(); // the preview matches the real fight
+  for (var k=0;k<10;k++){ var r=SIM.fight(A,PD); var lost=0; for (var i=0;i<12;i++) lost+=A.troops[i]-r.attacker[i]; worst=Math.max(worst,lost); if (r.result===1){ wins++; if (!lost) clean++; } }
   d.preview='<p class="'+(wins===10?'okc':'badc')+'" style="font-weight:700">Preview: won '+wins+' of 10'+(wins?', '+clean+' without losses':'')+'. Worst case lost '+fmt(worst)+'.</p>';
   updateMarchInfo();
 }
@@ -6783,14 +6787,22 @@ function achTotal(){ var n=0; ACH.forEach(function(a){ n+=achTier(a); }); return
 function alFx(k){ return ((S.alMember && S.alFx && S.alFx[k]) || 0)+wbFx(k); } // 0.2.37: plus server-map buildings and the blessing
 function loadMul(){ return 1+0.1*(S.tech.logistics||0)+alFx("load"); }
 // the buffs
+/* 28 Nov (Cody): kingdom rewards bought with Caves prestige tokens (Prestige > For your kingdom / For your troops). Levels live in S.cave.main;
+   the per-level values match MAIN in the Caves (cave.js only loads with the Caves, so they're repeated here). */
+var CVM_V={mtrain:.04, mgather:.05, mxp:.05, mheal:.08, mmarch:.04, mtrap:.04, troop:.04};
+function cvLv(k){ var m=S&&S.cave&&S.cave.main; return Math.max(0, Math.min(5, (m&&+m[k])||0)); }
+function cvMain(k){ return cvLv(k)*(CVM_V[k]||0); }
+function cvTroopCon(){ var out=null; CON_KEYS.forEach(function(c){ var a=cvLv("t"+c+"atk")*CVM_V.troop, h=cvLv("t"+c+"life")*CVM_V.troop, g=cvLv("t"+c+"guard")*CVM_V.troop, d=cvLv("t"+c+"def")*CVM_V.troop;
+  if (a||h||g||d){ out=out||{}; out[c]={atk:a, def:g, hp:h, dm:d}; } }); return out; } // def = Guard (the constellation pile's name for it); dm = real defence
+function cvTrapMul(){ return Math.max(0, 1-cvMain("mtrap")); } // Trap breakers: NPC cities only, never historic cities
 function bScout(){ return 1+ACH_PCT*achLv("scout"); }
 function bMarch(){ return (1+ACH_PCT*achLv("march"))*(1+alFx("march")); }
 var BUFF_ITEM=0.20, BUFF_ITEM_MS=24*HOUR;
 function hornOn(){ return S.hornUntil && S.gt<S.hornUntil; }
 function corsOn(){ return S.corsUntil && S.gt<S.corsUntil; }
 function bDefend(){ return (1+ACH_PCT*achLv("kill"))*(corsOn()?1+(S.corsPow||BUFF_ITEM):1)*(1+alFx("def")); }
-function bTrain(){ return (1+conRole("trainer").atk)*(1+ACH_PCT*achLv("train"))*(awTrainOn()?1.15:1)*(1+alFx("train")); } // Drill Sergeants: a lost war's consolation
-function bHeroXp(){ return (1+ACH_PCT*achLv("hero"))*(1+alFx("heroxp")); }
+function bTrain(){ return (1+conRole("trainer").atk)*(1+ACH_PCT*achLv("train"))*(awTrainOn()?1.15:1)*(1+alFx("train"))*(1+cvMain("mtrain")); } // Drill Sergeants: a lost war's consolation
+function bHeroXp(){ return (1+ACH_PCT*achLv("hero"))*(1+alFx("heroxp"))*(1+cvMain("mxp")); }
 function bItems(){ return 1+ACH_PCT*achLv("medal"); }
 function bResearch(){ return (1+conRole("researcher").atk)*(1+ACH_PCT*achLv("tech"))*(1+alFx("research")); }
 function bBuild(){ return (1+conRole("mayor").def)*(1+ACH_PCT*achLv("city"))*(1+alFx("build")); }
@@ -11205,7 +11217,7 @@ function rates(){
   var need=workersNeeded(), staff = need ? Math.min(1, S.pop/need) : 1;
   var bonus={food:S.tech.agriculture,lumber:S.tech.lumbering,stone:S.tech.masonry,iron:S.tech.mining};
   var mb=mayorBonus().prod, r={staff:staff}, vb=TILES?valleyBonus():{food:0,lumber:0,stone:0,iron:0};
-  ["food","lumber","stone","iron"].forEach(function(k){ r[k]=(100 + raw[k]*staff)*(1+0.1*bonus[k]+mb+vb[k]+alFx(k)+alFx("prod")); });
+  ["food","lumber","stone","iron"].forEach(function(k){ r[k]=(100 + raw[k]*staff)*(1+0.1*bonus[k]+mb+vb[k]+alFx(k)+alFx("prod")+cvMain("mgather")); });
   r.food -= upkeep();
   r.gold = S.pop*S.tax/100*(1+mb+alFx("gold")) - salary();
   return r;
@@ -13352,10 +13364,10 @@ var HEAL_GOLD=U.map(function(u){ var t=0; for (var k in u.cost) t+=u.cost[k]; re
 var pendingWound=0;
 // War Memorial: the Chapel of the Cross keeps wounded longer and makes healing cheaper
 function woundLife(){ return WOUND_LIFE+alFx("healh")*HOUR; }
-function healG(i){ return Math.max(1, Math.round(HEAL_GOLD[i]*Math.max(0.25, 1-alFx("heal")))); }
+function healG(i){ return Math.max(1, Math.round(HEAL_GOLD[i]*Math.max(0.25, 1-alFx("heal")-cvMain("mheal")))); }
 // 0.2.37 (Cody): healing also costs 25% of the troop's own resource cost, with the same discounts as the gold; a partial heal goes as far as the scarcest resource allows
 var HEAL_RES_F=0.25, HEAL_RES=U.map(function(u){ var o={}; for (var k in u.cost) o[k]=u.cost[k]*HEAL_RES_F; return o; });
-function healCost1(i){ var d=Math.max(0.25, 1-alFx("heal"))/(1+conRole("trainer").hp), R=HEAL_RES[i], o={}; for (var k in R) o[k]=R[k]*d; o.gold=(o.gold||0)+healG(i); return o; }
+function healCost1(i){ var d=Math.max(0.25, 1-alFx("heal")-cvMain("mheal"))/(1+conRole("trainer").hp), R=HEAL_RES[i], o={}; for (var k in R) o[k]=R[k]*d; o.gold=(o.gold||0)+healG(i); return o; }
 function healCan(i, n, have){ var c=healCost1(i), m=n; for (var k in c) if (c[k]>0) m=Math.min(m, Math.floor((have[k]||0)/c[k])); return Math.max(0, m); }
 function healPay(i, n, have, spent){ var c=healCost1(i); for (var k in c){ var v=Math.ceil(c[k]*n); have[k]=Math.max(0,(have[k]||0)-v); if (spent) spent[k]=(spent[k]||0)+v; } }
 function healTxt(o){ return RES.filter(function(k){ return o[k]>0; }).map(function(k){ return fmt(o[k])+" "+RNAME[k].toLowerCase(); }).join(", ")||"nothing"; }
@@ -15260,14 +15272,19 @@ function conLv(h,c,k){ return (h && h.con && h.con[c] && h.con[c][k])||0; }
 function conIn(h,c){ var n=0; CON_STARS.forEach(function(st){ n+=conLv(h,c,st[0]); }); return n; }
 function conOpen(h,c,k){ if (k==="cap") return CON_STARS.slice(0,9).every(function(st){ return conLv(h,c,st[0])>=CON_MAXLV; }); var i=+k.charAt(1); return i===1 || conLv(h,c,k.charAt(0)+(i-1))>=CON_NEED; }
 function conOf(h,c){ var o={atk:0,def:0,hp:0}; CON_STARS.forEach(function(st){ var lv=conLv(h,c,st[0]); if (!lv) return; if (st[2]==="all"){ o.atk+=lv*CON_CAP; o.def+=lv*CON_CAP; o.hp+=lv*CON_CAP; } else o[st[2]]+=lv*CON_STEP; }); return o; }
-function conBonus(h, def){ if (!h) return null; var out=null, ag=dgFx(h,def).grd/100; // def: the hero is defending or reinforcing, so an Aegis dragon's Guard counts
+/* 28 Nov (Cody): the Caves' troop rewards (attack, health, guard, defence per troop type) join the same pile, with or without a hero, so they reach
+   real fights, the War Room and server fights through the same path as constellations. */
+function conBonus(h, def){ var a=conBonus0(h, def), t=cvTroopCon(); if (!t) return a; var out=a||{};
+  for (var c in t){ var e=out[c]=Object.assign({atk:0,def:0,hp:0}, out[c]); e.atk+=t[c].atk; e.def+=t[c].def; e.hp+=t[c].hp; if (t[c].dm) e.dm=(e.dm||0)+t[c].dm; }
+  return out; }
+function conBonus0(h, def){ if (!h) return null; var out=null, ag=dgFx(h,def).grd/100; // def: the hero is defending or reinforcing, so an Aegis dragon's Guard counts
   if (ag){ out={}; CON_KEYS.forEach(function(c){ out[c]={atk:0,def:ag,hp:0}; }); }
   if (!h.con && !h.books) return out; if (h.con) CON_KEYS.forEach(function(c){ var o=conOf(h,c); if (o.atk||o.def||o.hp){ out=out||{}; if (out[c]){ o.def+=out[c].def; } out[c]=o; } });
   (h.books||[]).forEach(function(k){ var B=k&&SB_BY[k]; if (!B) return; out=out||{}; var o=out[B.type]=out[B.type]||{atk:0,def:0,hp:0}; o[B.stat]+=SB_PCT; }); // skill books: +10% each, same pile as the stars
   if (out){ var sm=setMult(h); if (sm!==1) for (var c2 in out) out[c2].hp*=sm; } // the HP share joins the hero's HP pile, which the star set multiplies (conApply just adds it to life_modifier)
   return out; }
 function conApply(sd){ if (!sd || !sd.con || sd.types) return sd; var T={}, nz=function(v){ return v==null?1:+v; };
-  for (var c in sd.con){ var o=sd.con[c]; T[c]={atk:nz(sd.attack_modifier)+o.atk, guard:o.def, life:nz(sd.life_modifier)+o.hp}; } // attack adds on like every attack buff; HP adds on too (only the star set and Medicine multiply it); the defence share is Guard, the engine's second defence layer, which adds up in its own pile and divides the damage taken by 1 + pile
+  for (var c in sd.con){ var o=sd.con[c]; T[c]={atk:nz(sd.attack_modifier)+o.atk, guard:o.def, life:nz(sd.life_modifier)+o.hp}; if (o.dm) T[c].def=nz(sd.defence_modifier)+o.dm; } // dm: real defence for that troop type, on top of the side's own (Caves rewards, 28 Nov) // attack adds on like every attack buff; HP adds on too (only the star set and Medicine multiply it); the defence share is Guard, the engine's second defence layer, which adds up in its own pile and divides the damage taken by 1 + pile
   sd.types=T; return sd; }
 (function(){ var f0=SIM.fight, s0=SIM.stats; SIM.fight=function(A,D,o){ conApply(A); conApply(D); if (D && D.allies) D.allies.forEach(conApply); return f0(A,D,o); }; SIM.stats=function(sd,a1){ return s0(conApply(sd),a1); }; })();
 function conSpend(h,c,k,n){ if (!h || !CONS[c]) return 0; var lv=conLv(h,c,k); n=Math.min(n, CON_MAXLV-lv, conFree(h)); if (n<=0 || !conOpen(h,c,k)) return 0; h.con=h.con||{}; h.con[c]=h.con[c]||{}; h.con[c][k]=lv+n; return n; }
@@ -15939,7 +15956,7 @@ function simSide(x, isDef){
   /* 0.2.127 (Cody: kuku's sim and real fight disagreed): a side loaded from your own game also gets the bonuses the real fight gives you, which
      the War Room left out: the picked hero's constellations, skill books and Aegis Guard, achievements, Warhorn and Corselet, alliance research,
      and the War Memorial's Hunter (attacking only: the War Room's targets are map targets). */
-  if (x.mine){ o.defence_modifier=bDefend(); o.attack_modifier+=bAttack()+(isDef?0:alFx("pveatk")); var mh=x.hid&&heroById(x.hid); if (mh) o.con=isDef?conWall(mh):conBonus(mh); if (isDef && x.fbx) o.fortBonus=x.fbx; }
+  if (x.mine){ o.defence_modifier=bDefend(); o.attack_modifier+=bAttack()+(isDef?0:alFx("pveatk")); var mh=x.hid&&heroById(x.hid), mc=isDef?conWall(mh||null):conBonus(mh||null); if (mc) o.con=mc; /* with no hero too: the Caves troop rewards still count, as in the real fight (28 Nov) */ if (isDef && x.fbx) o.fortBonus=x.fbx; }
   // dragon HP goes in the pile under the star set, as in setLife = star set x (1 + alliance + dragon). A typed-in side's HP number stands for the star set (t223: x2 becomes x2.5), so it
   // multiplies; a hero loaded from your game already carries star set x (1 + ...), so the extra dragon adds star set x its share (Gemini, 28 Nov). Both match setLife exactly.
   if (dgLife){ var smh=x.mine&&x.hid&&heroById(x.hid); if (smh) o.life_modifier+=dgLife*setMult(smh); else o.life_modifier*=1+dgLife; }
@@ -15948,6 +15965,7 @@ function simSide(x, isDef){
 }
 function runSim(times){
   simShow="sim"; var A=simSide(sim.atk,false), D=simSide(sim.def,true);
+  if (sim.atk.mine && /^\d+$/.test(String(sim.def.preset||""))) D.fortDmgMul=cvTrapMul(); // an NPC city preset attacked by your own side: your Trap breakers apply, as in the real fight
   if (!A.troops.some(function(v){return v>0;})){ toast("Add some attacking troops first"); return; }
   if (times===1){ simOut={one:SIM.fight(A,D,{log:true}), A:A, D:D}; }
   else {
@@ -17958,7 +17976,7 @@ document.addEventListener("click",function(e){
   if (act==="sim-opt"){
     if (LO){ toast("Already optimizing"); return; }
     var oA=simSide(sim.atk,false), oT=sumT(oA.troops); if (!oT){ toast("Add some attacking troops first"); return; }
-    var oD=simSide(sim.def,true); if (!sumT(oD.troops) && !oD.wallLevel && !oD.fortifications.some(function(n){ return n>0; })){ toast("Set up the defender first"); return; }
+    var oD=simSide(sim.def,true); if (sim.atk.mine && /^\d+$/.test(String(sim.def.preset||""))) oD.fortDmgMul=cvTrapMul(); if (!sumT(oD.troops) && !oD.wallLevel && !oD.fortifications.some(function(n){ return n>0; })){ toast("Set up the defender first"); return; }
     var oM=1; for (var oi=1;oi<12;oi++) if (oA.troops[oi]>oA.troops[oM]) oM=oi;
     var ow=document.getElementById("loown"), og=document.getElementById("logoal"); LOW.own=!!(ow&&ow.checked); LOW.goal=og?og.value:"n";
     var oAv=[]; for (oi=0;oi<12;oi++) oAv.push(LOW.skip[oi] && oi!==oM ? 0 : LOW.own?(S.troops[oi]||0):oT);
