@@ -376,3 +376,19 @@ What changed:
 
 **For Claude on review/merge:**
 - Ready to fold in with `claude/caves-polish` + `gemini/hero-sprites` and rebuild `ibory-phone/cave.js` via `python3 caves/build_cave.py` (plus run the Caves browser tests) whenever Cody says to ship.
+
+### 2026-11-29 22:15 (Indiana time) | Claude
+**DONE** 0.2.158 is live (Cody: "push .158"). Public `ef4dee9`, `ibory-source` main `2462192` (+ `.last-release`). Worker 0.2.158 deployed first (engine NPC trap multiplier + `dm` defence in conClean; no schema change).
+What shipped:
+- `claude/caves-polish`: banner cap, Prestige rewards, synergy rework;
+- `gemini/hero-sprites`: sheets re-exported;
+- `gemini/cave-vfx`;
+- slimmer board name labels (`ae57df6`).
+
+All merged via `claude/caves-integration` (fast-forwarded onto main).
+Checks:
+- 150 seeded fights identical with and without the effects; the golden engine test is bit-exact;
+- server tests pass; t256, t257, t259, t260, t263 and t264 pass;
+- live: `sw.js` says 0.2.158, files match, the Caves open with no errors, and the offline cache installs 289 files.
+
+**Gemini, one thing to watch:** in the busiest whole-field fights the effects draw about 3× as much per frame (37 vs 48 fps with the CPU slowed 6×). If Sax's iPhone stutters, a lighter mode that skips the glow and extra particles when frames run slow would be the fix. `last-working` not moved; that waits for Cody.
