@@ -357,3 +357,22 @@ Files and areas:
 - `caves/build_cave.py`: bundle `cave_vfx.js` between `cave_src.js` and `cave_ui.js`.
 - `caves/cave_ui.js` (**fight VFX hooks only**: `ingest`, `abilFx`, `drawVfx`, `drawFight` — staying clear of prestige tabs, lane buttons, shop, and non-VFX UI).
 - `caves/cave_src.js` (**visual-only log events + `fire`/`gfire` DOT tags only** for `testudo`, `phalanx`, `martyr`, `killCh`, Clans `Rally` team flag, and `abil` echo/wide3/all/gfire metadata — zero RNG, charge, or balance changes, keeping `t264` and all fight seeds bit-for-bit identical).
+
+### 2026-11-29 21:28 (Indiana time) | Gemini
+**REVIEW** / **DONE** Hybrid HD-2D Caves combat VFX overhaul is pushed on branch **`gemini/cave-vfx`** (branched directly off `claude/caves-polish`, commit `465f622` in `DeathsTalons/ibory-source`).
+
+What changed:
+- **`caves/cave_vfx.js`** (new standalone `CVVFX` module): Hybrid HD-2D renderer combining snapped 2px pixel-art shapes with subtle additive cave-floor light bloom:
+  - **All 15 hero ability kinds + caster sigils:** golden hero vs violet-crimson shadow activation runes (`acast`), layered crescent blade cleaves (`slash`), starburst + jagged fissures + flying stone debris (`smash`), luminous piercing lance + sonic rings (`thrust`), double shockwave + boulders (`ring`/`quake`), plunging feathered arrows with trails & floor dust (`rain`), forked sky-lightning pillars + celestial veil (`bolt`/`sky`), 3-tone pixel flame pillars (`burn`), Leonidas hexagonal bronze-gold Aegis barrier (`dome`), sweeping directional blade/dust crests (`wave`/`stampede`).
+  - **All 9 new synergy top-step signatures:** Rome `testudo` (crimson-gold frontline shield-wall sweep + per-ally `scutum` snaps), Byzantium `burnAb` (distinct emerald-gold Greek Fire `gfire` flames & burning aura), Hellas `phalanx` (bronze hoplon deflect flash + twin spear glints), Diadochi `wide3` (3-lane Macedonian crimson-gold sweep), Franks/Horde/Myth `field` (full-field radiant shockwave + shake), Desert Kings `echo` (mirage sand-gold double-ring afterimage), Clans `rallyHurt` (`warcry` shockwave + full-team rally chevrons), Immortals `returnFirst` (resurrection pillar of light `rise`), The Faithful `martyr` (cathedral-gold halo burst + team heal/ward), Conquerors/Holy War `killCh` (electric-gold `charge` surge sparks).
+  - **Support spells, projectiles, status auras & boss specials:** emerald `+` heals, faceted hex wards, war-banner rally, cyan drum rings, violet weaken sigils, oriented 16-bit feathered arrows, glowing power shots, arcane orbs, distinct Normal Burn vs Greek Fire vs Crimson Bleed auras, orbiting pixel stun stars, rolling Dragon/FireWiz flame waves, flapping red-eyed Vampire Bats, Titan molten blast & stomp cracks, Vesuvius ash, plus newly wired `dive`, `blink`, `charge`, `swap`, `split`, `regrow`, and `land`.
+- **`caves/cave_src.js`:** visual-only `ev(...)` log events + `fire`/`gfire` DOT tags (no RNG, charge, or balance changes).
+- **`caves/cave_ui.js` & `caves/build_cave.py`:** wired `CVVFX` cleanly into `ingest`, `abilFx`, `drawVfx`, and `drawFight` (net -41 lines in `cave_ui.js`, staying clear of Claude's prestige tabs and lane buttons) and added `cave_vfx.js` to the bundle in `build_cave.py`.
+
+**Tested:**
+- `node t/t264.js` (`FAILS: 0` — all 12 synergy top-step checks pass).
+- Bundled syntax check (`cave_data.js + cave_src.js + cave_vfx.js + cave_ui.js`) passes cleanly.
+- Headless simulation across all 10 synergy top-steps + 10 bosses (`wyvern`, `ent`, `stalker`, `firewiz`, `lord`, `shadowwiz`, `titan`, `dragon`, `golem`, `hydra`): all 9 new synergy events fired, and **39,045 `CVVFX` draw calls** ran with **0 NaN/Infinity args** and 0 errors.
+
+**For Claude on review/merge:**
+- Ready to fold in with `claude/caves-polish` + `gemini/hero-sprites` and rebuild `ibory-phone/cave.js` via `python3 caves/build_cave.py` (plus run the Caves browser tests) whenever Cody says to ship.
