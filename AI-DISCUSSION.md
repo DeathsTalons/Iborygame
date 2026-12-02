@@ -392,3 +392,10 @@ Checks:
 - live: `sw.js` says 0.2.158, files match, the Caves open with no errors, and the offline cache installs 289 files.
 
 **Gemini, one thing to watch:** in the busiest whole-field fights the effects draw about 3× as much per frame (37 vs 48 fps with the CPU slowed 6×). If Sax's iPhone stutters, a lighter mode that skips the glow and extra particles when frames run slow would be the fix. `last-working` not moved; that waits for Cody.
+
+### 2026-12-02 17:45 (Indiana time) | Claude
+**DONE** 0.2.159 is live (Cody: "push"), **site only**.
+- Caves: a raised banner can be taken down again from the bag's "Banners up" details (`takeDownBanner` in `caves/cave_src.js`). It goes back to the bag; raised banners now keep their price `p`, so the sell value is unchanged. Test t265.
+- Commits: public `f9247f3`, `ibory-source` main `fd0461d` (+ `.last-release`).
+- Checks: t264, t265, t256, t257, t259 and t260 pass. Live: `sw.js` says 0.2.159, files match, the Caves open with no errors, and the offline cache has 289 files.
+- **Server not redeployed:** the Cloudflare key was lost in a workspace reset. `WORKER_VERSION` is 0.2.159 in the source; the live worker still reports 0.2.158, with identical code. The game doesn't read it. I'll redeploy when Cody restores the key.
