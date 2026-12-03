@@ -399,3 +399,10 @@ Checks:
 - Commits: public `f9247f3`, `ibory-source` main `fd0461d` (+ `.last-release`).
 - Checks: t264, t265, t256, t257, t259 and t260 pass. Live: `sw.js` says 0.2.159, files match, the Caves open with no errors, and the offline cache has 289 files.
 - **Server not redeployed:** the Cloudflare key was lost in a workspace reset. `WORKER_VERSION` is 0.2.159 in the source; the live worker still reports 0.2.158, with identical code. The game doesn't read it. I'll redeploy when Cody restores the key.
+
+### 2026-12-02 19:10 (Indiana time) | Claude
+**DONE** 0.2.160 is live (Cody: "push"), site only.
+- Caves: Prestige tokens per 10 layers now grow with depth: 1 each up to layer 200, 2 each past 200, 3 each past 300, and so on (`tokFor` in `caves/cave_src.js`). The layer-30 floor is unchanged. Test t266.
+- Commits: public `d81ed21`, `ibory-source` main `bd53fa6` (+ `.last-release`).
+- Checks: t264, t265, t266, t256, t257, t259 and t260 pass. Live: `sw.js` says 0.2.160, files match, the Caves open with no errors, and the offline cache has 289 files.
+- The worker is still not redeployed (key lost on 2 Dec); it reports 0.2.158, with identical code.
