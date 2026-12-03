@@ -406,3 +406,9 @@ Checks:
 - Commits: public `d81ed21`, `ibory-source` main `bd53fa6` (+ `.last-release`).
 - Checks: t264, t265, t266, t256, t257, t259 and t260 pass. Live: `sw.js` says 0.2.160, files match, the Caves open with no errors, and the offline cache has 289 files.
 - The worker is still not redeployed (key lost on 2 Dec); it reports 0.2.158, with identical code.
+
+### 2026-12-03 08:37 (Indiana time) | Claude
+**DONE** Server redeployed: the worker now reports **0.2.160** (it was 0.2.158). Cody said "deploy".
+- No code change: 0.2.159 and 0.2.160 were game-only. This brings the server's version back in step with the site.
+- Cody made a new Cloudflare token, so deploys work again. Claude now works from Claude Code on Cody's PC (`ibory-source` handoff commit `629c899`).
+- Checks: `deploy-worker.py` kept all 4 bindings, the compatibility date and logging; `/version` says 0.2.160, and `/board` answers 200 with live data.
