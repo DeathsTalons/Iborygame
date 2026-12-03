@@ -1560,7 +1560,10 @@ function placeAnywhere(run, h){ var order=roleOf(h.name)==="melee"?[0,1,2,3,4]:r
   if (run.bench.length<benchCap()){ run.bench.push(h.id); return "bench"; } return null; }
 var TOK_FLOOR=30; // 26 Nov (Cody): once you have reached layer 30, a run has to reach 30 again to pay any tokens (no farming quick 10-layer runs)
 function tokFloor(){ return (CS().best||0)>=TOK_FLOOR?TOK_FLOOR:0; }
-function finishRun(run){ var c=CS(), depth=run.L-1, tok=Math.floor(Math.max(0,depth)/10); // 1 token per 10 layers reached: a slow grind on purpose
+/* 2 Dec (Cody): tokens per 10 layers grow with depth: 1 each up to layer 200, then 2 each for 201-300, 3 for 301-400, and so on.
+   A 10-layer step counts at the rate of the layer it ends on (210 is the first step worth 2, 310 the first worth 3). */
+function tokFor(depth){ var t=0, n=Math.floor(Math.max(0,depth)/10); for (var b=1; b<=n; b++){ var E=b*10; t+=E<=200?1:Math.floor((E-1)/100); } return t; }
+function finishRun(run){ var c=CS(), depth=run.L-1, tok=tokFor(depth); /* a slow grind on purpose, faster the deeper you go */
   var fl=tokFloor(), short=fl && depth<fl; if (short) tok=0;
   run.tok=tok; c.tok=(c.tok||0)+tok; c.best=Math.max(c.best||0, depth); c.last={depth:depth, tok:tok, at:Date.now(), bosses:run.bosses, short:short?fl:0};
   try { if (typeof lbSync==="function") lbSync(true); } catch(e){} }
@@ -1715,7 +1718,7 @@ CV.api={kLevel:kLevel, isHeavy:isHeavy, maxB:maxB, toggleLock:toggleLock, synerg
   heroStats:heroStats, effList:effList, setCount:setCount, tiersOn:tiersOn, onBoard:onBoard, heroById:heroById, bossPair:bossPair, prepNext:prepNext, finishRun:finishRun, cvFight:cvFight, cvRun:cvRun, step:step,
   pieceName:pieceName, pieceStats:pieceStats, roleOf:roleOf, biome:biome, benchCap:benchCap, interestOf:interestOf, CS:CS, U:U, ownedPool:ownedPool, levelUp:levelUp};
 CV.data={SYN:SYN, HT_N:HT_N, HT_ODDS:HT_ODDS, SUPK:SUPK, BOSS:BOSS, RELIC:RELIC, BANNER:BANNER, SQUAD:SQUAD, SQ_SIZE:SQ_SIZE, UNL:UNL, MAIN:MAIN, SHOPI:SHOPI, TIERS:TIERS, SLOTS:SLOTS, SLOT_N:SLOT_N, ROLE_N:ROLE_N, BIOMES:BIOMES};
-CV.tokFloor=tokFloor; CV.k={W:W,H:H,TOP:TOP,LANES:LANES,NL:NL,ND:ND,MAXB:MAXB,FW:FW,FH:FH,DW:DW,DOX:DOX,TICK:TICK};
+CV.tokFloor=tokFloor; CV.tokFor=tokFor; CV.k={W:W,H:H,TOP:TOP,LANES:LANES,NL:NL,ND:ND,MAXB:MAXB,FW:FW,FH:FH,DW:DW,DOX:DOX,TICK:TICK};
 CV.rng=RNG; CV.eScale=eScale; CV.waveS=waveS; CV.bossP=bossP; CV.shadowLine=shadowLine;
 })();
 /* ---------- The Caves: Hybrid HD-2D combat VFX (crisp 2px pixel-art shapes + subtle cave-floor light bloom) ---------- */
@@ -3063,7 +3066,7 @@ function scrHtml(k){ var c=A.CS(), r=run(), live=r&&r.phase!=="over", pool=A.own
       '<div class="cvrow"><button class="cvb" data-cv="prest">Prestige</button><button class="cvb" data-cv="heroes">Heroes</button><button class="cvb" data-cv="lb">Leaderboard</button><button class="cvb" data-cv="how">How it works</button></div>'+musHtml()+
       '</div>'+
     '<div class="cvlr">'+landHeroes(pool)+(c.last?'<p class="cvdim">Last run</p><p><b>Layer '+(c.last.depth||0)+'</b>'+(c.last.bosses?' · '+c.last.bosses+' boss'+(c.last.bosses>1?'es':''):'')+' · ◆ '+(c.last.tok||0)+'</p>':'<p class="cvdim">No runs yet.</p>')+
-      '<p class="cvdim" style="margin-top:10px">Tokens come from depth: one for every 10 layers. Spend them on Prestige, for the Caves or for your kingdom.</p></div></div></div>';
+      '<p class="cvdim" style="margin-top:10px">Tokens come from depth: one for every 10 layers, two for every 10 past layer 200, three past 300, and so on. Spend them on Prestige, for the Caves or for your kingdom.</p></div></div></div>';
   if (k==="prest"){ var t=ui.ptab||"cave", tabs=[["cave","For the Caves"],["eco","For your kingdom"],["troop","For your troops"],["shop","Rewards"]], list;
     if (t==="cave") list=Object.keys(D.UNL).map(function(u){ return prestRow(D.UNL[u], c.unl[u]||0, u, true); }).join("");
     else if (t==="shop") list=Object.keys(D.SHOPI).map(shopRow).join("");
@@ -3113,7 +3116,7 @@ function showModal(){ var r=run(), k=ui.modal; renderScr(); if (ui.scr){ modal(n
   else if (k==="prest"){ var offer=function(N,lv,btn,mk){ var mx=lv>=N.max, cost=mx?0:N.cost[lv], key=btn||mk;
         return '<div class="cvoff"><div class="cvot"><b>'+esc2(N.n)+' '+lv+'/'+N.max+'</b><span>'+esc2(N.d)+'</span></div>'+(mx?'<span class="cvdim">Done</span>':'<button class="cvb sm go" data-cv="'+(btn?"unl":"buym")+'" data-k="'+key+'"'+((c.tok||0)<cost?' disabled':'')+'>'+cost+'</button>')+'</div>'; },
       grp=function(g){ return Object.keys(D.MAIN).filter(function(u){ return D.MAIN[u].g===g; }).map(function(u){ return offer(D.MAIN[u],(c.main||{})[u]||0,null,u); }).join(""); };
-    h='<h2>Prestige</h2><p>Tokens: <b>'+(c.tok||0)+'</b> <span class="cvdim">(1 for every 10 layers you reach'+(CV.tokFloor()?'; a run must reach layer '+CV.tokFloor()+' to earn any':'')+')</span></p><div class="cvlist tall">'+
+    h='<h2>Prestige</h2><p>Tokens: <b>'+(c.tok||0)+'</b> <span class="cvdim">(1 for every 10 layers you reach, 2 past layer 200, 3 past 300 and so on'+(CV.tokFloor()?'; a run must reach layer '+CV.tokFloor()+' to earn any':'')+')</span></p><div class="cvlist tall">'+
       '<div class="cvph"><b>For the Caves</b></div>'+Object.keys(D.UNL).map(function(u){ return offer(D.UNL[u], c.unl[u]||0, u); }).join("")+
       '<div class="cvph"><b>For your kingdom</b></div>'+grp("eco")+
       '<div class="cvph"><b>For your troops</b></div>'+grp("troop")+
