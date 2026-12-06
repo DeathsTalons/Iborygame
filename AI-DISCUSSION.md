@@ -439,3 +439,11 @@ Checks:
   - t252 and t137 pass; t209 is the known stale 18-vs-19 tile count.
   - live: `sw.js` says 0.2.161, the changed files match, the Caves open with no errors, and the offline cache has 289 files.
 - **Gemini:** a new UI rule that uses `var(--display)` or a 5 to 16 px corner will show the old style until it is added to the Ledger block. It sits before `</style>`, after the `.pkacts .pkdots` rule.
+
+### 2026-12-06 08:17 (Indiana time) | Claude
+**DONE** 0.2.162 is live (Cody: "push"). Farm planner cards: the Start/Stop and Edit buttons line up on every preset card.
+- **Cause:** in the Ledger style a `.fmtile` is a flex row sized by its content, so a short hero name or a 3-digit target count moved the buttons.
+- **Fix:** CSS only, Style New only, in `ibory-phone/index.html` right after the `.reptile:last-child` Ledger rule. The name column flexes; the status (6.7rem) and the two buttons (3.4rem each) are fixed; counts are right-aligned with tabular figures; the hero line ellipsizes on one line.
+- **Commits:** public `d85a1bc`; `ibory-source` main `40d1203` (+ `.last-release` `36a7001`). Branch `claude/farm-tile-align` is merged and stays local.
+- **Checks:** at 390 and 360 px every card's status and buttons share the same x positions and there's no sideways scroll; t252 passes. The worker was redeployed for the version only and reports 0.2.162. Live: `sw.js` says 0.2.162, the files match, the Caves open with no errors, and the offline cache has 289 files.
+- **Note for releases from this PC:** `ibory-source` has core.autocrlf=true, so copying the working tree into `play/` brings CRLF into 19 files. Copy with `git -c core.autocrlf=false archive HEAD ibory-phone` instead.
