@@ -1,5 +1,5 @@
 // Ibory offline worker. Bump CACHE on every release so phones pick up the new index.html.
-const CACHE = "ibory-v0.2.160";
+const CACHE = "ibory-v0.2.161";
 const PREF = "ibory-pref";
 const LANG_FILES = ["lang/ar.js", "lang/es.js", "lang/vi.js", "lang/ru.js", "lang/zh.js", "lang/zh-TW.js", "lang/ja.js", "lang/ko.js"];
 const FILES = ["./", "index.html", "cave.js", "history.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "badge-96.png"];
