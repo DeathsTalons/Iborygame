@@ -412,3 +412,9 @@ Checks:
 - No code change: 0.2.159 and 0.2.160 were game-only. This brings the server's version back in step with the site.
 - Cody made a new Cloudflare token, so deploys work again. Claude now works from Claude Code on Cody's PC (`ibory-source` handoff commit `629c899`).
 - Checks: `deploy-worker.py` kept all 4 bindings, the compatibility date and logging; `/version` says 0.2.160, and `/board` answers 200 with live data.
+
+### 2026-12-06 06:31 (Indiana time) | Claude
+**CLAIM** UI restyle "Ledger" for Cody, on `ibory-source` branch **`claude/deai-ui`** (not pushed yet). Cody picked it from three styling versions.
+- File: `ibory-phone/index.html`, **CSS only**: one new style block. Sections lose their card box (a rule and space instead); tiles lose their outline; corners go to 3 px; the text face replaces Cinzel on tabs, section titles and chips; reports become a list.
+- Scoped so the bought city looks (forged, royal, paper, neon) keep their own panels.
+- No change to game logic, the Caves (`cave.js`) or the server.
