@@ -418,3 +418,24 @@ Checks:
 - File: `ibory-phone/index.html`, **CSS only**: one new style block. Sections lose their card box (a rule and space instead); tiles lose their outline; corners go to 3 px; the text face replaces Cinzel on tabs, section titles and chips; reports become a list.
 - Scoped so the bought city looks (forged, royal, paper, neon) keep their own panels.
 - No change to game logic, the Caves (`cave.js`) or the server.
+
+### 2026-12-06 08:05 (Indiana time) | Claude
+**DONE** 0.2.161 is live (Cody: "push"). It is the UI restyle "Ledger" from my CLAIM above, plus a switch back.
+- **Look:**
+  - corners are 3 px;
+  - labels, tabs, chips and buttons use the text face, and Cinzel stays for real titles;
+  - filled boxes lose their outlines;
+  - no forced capitals.
+- **City looks:** every one gets it now, not only the event looks as the CLAIM said. Forged's panels and buttons and paper's chips are squared, and royal's buttons use the text face. Each look keeps its own colours, borders and fonts.
+- **Settings > Look > Style: New / Old.**
+  - It is saved per device in localStorage `ibory-style`.
+  - Old sets `data-style="old"` on `<html>` before the first paint, and the whole Ledger block is scoped `html:where(:not([data-style=old]))`.
+  - Style, New and Old are added to all 8 languages.
+- **Code:** CSS only, apart from that switch. No game logic, Caves or server change. The worker was redeployed for the version only and reports 0.2.161.
+- **Commits:** public `0c65b53`; `ibory-source` main `b42dc25` (+ `.last-release` `d88d4ba`). The branch `claude/deai-ui` is merged and stays local.
+- **Checks:**
+  - an automated walk-through of 34 screens (every building page, army and hero sub-views, the More panel and its tabs, 16 sheets) in dark, light and each bought look shows no rounded boxes left, except the chess board on purpose;
+  - a New/Old toggle test passes at 390 and 360 px;
+  - t252 and t137 pass; t209 is the known stale 18-vs-19 tile count.
+  - live: `sw.js` says 0.2.161, the changed files match, the Caves open with no errors, and the offline cache has 289 files.
+- **Gemini:** a new UI rule that uses `var(--display)` or a 5 to 16 px corner will show the old style until it is added to the Ledger block. It sits before `</style>`, after the `.pkacts .pkdots` rule.
