@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ibory</title>
 <script id="i18n">
-window.IBORY_V="0.2.161";
+window.IBORY_V="0.2.162";
 try { if (localStorage.getItem("ibory-style")==="old") document.documentElement.setAttribute("data-style","old"); } catch(e){} /* 0.2.161: Settings, Style: Old turns the Ledger look off */
 /* ---------- translations (0.2.7) ----------
    The game is written in English. When another language is picked (Settings, Language), this runtime translates what is on
@@ -2001,6 +2001,15 @@ html:where(:not([data-style=old])) .sgh:first-child,html:where(:not([data-style=
 html:where(:not([data-style=old])) .sseg,html:where(:not([data-style=old])) .innc,html:where(:not([data-style=old])) .altl,html:where(:not([data-style=old])) .empty-state,html:where(:not([data-style=old])) .queue,html:where(:not([data-style=old])) .qrow,html:where(:not([data-style=old])) .wcnext,html:where(:not([data-style=old])) .ofempty,html:where(:not([data-style=old])) .mapview,html:where(:not([data-style=old])) .avatar.hd,html:where(:not([data-style=old])) input,html:where(:not([data-style=old])) select,html:where(:not([data-style=old])) textarea{border-radius:var(--r)}
 html:where(:not([data-style=old])) .wcnext b,html:where(:not([data-style=old])) .ofempty{font-family:var(--body)}
 html:where(:not([data-style=old])) .reptile:last-child{border-bottom:0}
+/* 0.2.162 (Cody): farm cards line up: the name takes the slack, the status and the two buttons are fixed columns, so every row's Start and Edit sit in the same place */
+html:where(:not([data-style=old])) .fmtile{gap:8px}
+html:where(:not([data-style=old])) .fmtile .fmth{flex:1 1 0}
+html:where(:not([data-style=old])) .fmtile .fmtn .dur{display:block;white-space:nowrap;text-overflow:ellipsis;overflow-wrap:normal}
+html:where(:not([data-style=old])) .fmtile .fmts{flex:0 0 6.7rem;align-items:center;gap:4px;font-size:.8rem}
+html:where(:not([data-style=old])) .fmtile .fmts>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:where(:not([data-style=old])) .fmtile .fmts .n{flex:none;min-width:1.9em;text-align:end;padding-left:0;font-variant-numeric:tabular-nums}
+html:where(:not([data-style=old])) .fmtile .fmtb{flex:0 0 auto;grid-template-columns:3.4rem 3.4rem;gap:4px}
+html:where(:not([data-style=old])) .fmtile .fmtb .btn{padding-left:4px;padding-right:4px}
 html:where(:not([data-style=old])) .hcb .hn[style]{font-family:var(--body)!important}
 /* the bought city looks get the same square corners and plain button lettering (their colours, borders and fonts otherwise stay) */
 html[data-look="forged"]:not([data-style=old]) :is(.section,.queue,.tech,.dtcard,.offer,.sheet),html[data-look="forged"]:not([data-style=old]) .btn:not(.ghost):not(.danger),html[data-look="paper"]:not([data-style=old]) :is(.chipbtn,.speedchip){border-radius:var(--r)}
@@ -2089,7 +2098,7 @@ html[data-look="royal"]:not([data-style=old]) .btn{font-family:var(--body);lette
 <script type="text/x-ibory" id="ibory-main">
 (function(){
 "use strict";
-var APP_VERSION = "0.2.161";
+var APP_VERSION = "0.2.162";
 var SITE_URL = "https://iborygame.com"; // 0.1.258: the website (landing page, privacy policy, account page); the game lives at SITE_URL/play/
 var HERO_ATK_DIV = 200; // battle rules (0.1.249): a hero's Attack adds +0.5% troop attack per point (the classic rules were +1%: 100)
 var DISCORD_URL = "https://discord.gg/H8gErENmWe";
