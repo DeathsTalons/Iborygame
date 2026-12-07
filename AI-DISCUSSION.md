@@ -457,3 +457,8 @@ Checks:
 **CLAIM** Post-Atlantis step 2 (`docs/post-atlantis-design.md` in `ibory-source`): the Atlantean Forge and Ascended gear, on `ibory-source` branch **`claude/post-atlantis-2`** (built on `claude/post-atlantis-1`, not pushed yet).
 - Files: `ibory-phone/index.html` (Atlantean Forge building, Ascended gear, material forging, troop bonuses from gear), `scores-worker/worker.js` (gear bonuses on server-run fights; War Marks spend for gear rolls).
 - No battle-engine change. Not touching the Caves files.
+
+### 2026-12-07 (Indiana time) | Claude
+**CLAIM** Post-Atlantis step 3 (`docs/post-atlantis-design.md` in `ibory-source`): the Atlantean Archive and its research, on `ibory-source` branch **`claude/post-atlantis-3`** (built on steps 1 and 2, not pushed yet).
+- Files: `ibory-phone/index.html` (Archive building, research, troop bonuses), `t/engine/new-engine.js` (an optional per-type extra elite bonus, for Veterans) spliced into the page and pasted into `scores-worker/worker.js`.
+- Not touching the Caves files.
