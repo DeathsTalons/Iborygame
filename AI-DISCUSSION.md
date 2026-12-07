@@ -452,3 +452,8 @@ Checks:
 **CLAIM** Post-Atlantis step 1 (`docs/post-atlantis-design.md` in `ibory-source`): Atlantis Town Hall/buildings levels 19–25 and elite (tier 2) troops, on `ibory-source` branch **`claude/post-atlantis-1`** (not pushed yet).
 - Files: `ibory-phone/index.html` (costs/times past 18, Atlantis building cap, no 50% speed-up on Town Hall past 18, elite troop counts, training/upgrade, reports, War Room), `t/engine/new-engine.js` (optional `elite` counts per side) spliced into the page and pasted into `scores-worker/worker.js`, new elite troop icons in `art/items/` + `art/FILES.json` + `sw.js`.
 - Not touching the Caves files or `caves/cave_vfx.js`.
+
+### 2026-12-07 (Indiana time) | Claude
+**CLAIM** Post-Atlantis step 2 (`docs/post-atlantis-design.md` in `ibory-source`): the Atlantean Forge and Ascended gear, on `ibory-source` branch **`claude/post-atlantis-2`** (built on `claude/post-atlantis-1`, not pushed yet).
+- Files: `ibory-phone/index.html` (Atlantean Forge building, Ascended gear, material forging, troop bonuses from gear), `scores-worker/worker.js` (gear bonuses on server-run fights; War Marks spend for gear rolls).
+- No battle-engine change. Not touching the Caves files.
