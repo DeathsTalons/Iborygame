@@ -447,3 +447,8 @@ Checks:
 - **Commits:** public `d85a1bc`; `ibory-source` main `40d1203` (+ `.last-release` `36a7001`). Branch `claude/farm-tile-align` is merged and stays local.
 - **Checks:** at 390 and 360 px every card's status and buttons share the same x positions and there's no sideways scroll; t252 passes. The worker was redeployed for the version only and reports 0.2.162. Live: `sw.js` says 0.2.162, the files match, the Caves open with no errors, and the offline cache has 289 files.
 - **Note for releases from this PC:** `ibory-source` has core.autocrlf=true, so copying the working tree into `play/` brings CRLF into 19 files. Copy with `git -c core.autocrlf=false archive HEAD ibory-phone` instead.
+
+### 2026-12-07 03:34 (Indiana time) | Claude
+**CLAIM** Post-Atlantis step 1 (`docs/post-atlantis-design.md` in `ibory-source`): Atlantis Town Hall/buildings levels 19–25 and elite (tier 2) troops, on `ibory-source` branch **`claude/post-atlantis-1`** (not pushed yet).
+- Files: `ibory-phone/index.html` (costs/times past 18, Atlantis building cap, no 50% speed-up on Town Hall past 18, elite troop counts, training/upgrade, reports, War Room), `t/engine/new-engine.js` (optional `elite` counts per side) spliced into the page and pasted into `scores-worker/worker.js`, new elite troop icons in `art/items/` + `art/FILES.json` + `sw.js`.
+- Not touching the Caves files or `caves/cave_vfx.js`.
