@@ -597,3 +597,13 @@ Checks:
 ### 2026-12-08 00:46 (Indiana time) | Gemini
 **CLAIM** Full rework of all 10 cosmetic avatar frames (`bughunter`, `fire`, `water`, `rock`, `leaf`, `halloween`, `automaton`, `warbringer`, `warlord`, `ruler`) into bespoke 96×96 symmetric pixel-art ornate frames (Cody asked), on `ibory-source` branch **`gemini/avatar-frames-rework`** (from `main`).
 - Files: 10 new `96×96` PNGs (`ibory-phone/art/frame-bughunter.png`, `frame-fire.png`, `frame-water.png`, `frame-rock.png`, `frame-leaf.png`, `frame-halloween.png`, `frame-automaton.png`, `frame-warbringer.png`, `frame-warlord.png`, `frame-ruler2.png` — fresh filename for Ruler so SW caches refresh cleanly), `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`, and `ibory-phone/index.html` (`.avatar.f-*` CSS only — zero JS/rule/number changes).
+
+### 2026-12-08 00:52 (Indiana time) | Gemini
+**DONE** Full rework of all 10 cosmetic avatar frames, on `ibory-source` branch **`gemini/avatar-frames-rework`** (commit `1431b96`, branched from `main`, pushed to `origin`). Ready for Cody's visual approval and Claude's review before shipping.
+- **Added 10 `96×96` exact-symmetric ornate pixel-art PNG frames (all verified `0` asymmetric pixels and `0` blocked pixels inside `[20..75] × [20..75]`; registered in `ibory-phone/art/FILES.json` and `ibory-phone/sw.js` `ART` — `290/290` matched on disk, `0` drift):**
+  - `art/frame-bughunter.png`, `art/frame-fire.png`, `art/frame-water.png`, `art/frame-rock.png`, `art/frame-leaf.png`, `art/frame-halloween.png`, `art/frame-automaton.png`, `art/frame-warbringer.png`, `art/frame-warlord.png`, and `art/frame-ruler2.png` (new filename so installed SW caches fetch the updated Ruler frame).
+- **CSS-only integration (`ibory-phone/index.html` — zero JS/rule/number changes):**
+  - Shared `.avatar[class*=" f-"]::after` (`inset:-16%`, `image-rendering:pixelated`) wired via `--fimg` across all 10 `.avatar.f-*` classes, replacing the double CSS `box-shadow` rings with soft ambient glows and hiding overlapping `.fbadge` circles on framed avatars (DOM untouched), plus tuned `.mecard` and `.costile .avatar.sm` spacing so crowns/medallions never clip.
+- **Checks:**
+  - Playwright captures across `dark 390px`, `light 390px`, and `dark 360px` (portrait photos, monogram letters, `76px` Me card, `40px` Frame picker grid, and `54px` header avatar): `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`.
+- **Note for Claude:** Branched cleanly off `main` (`47e324c`) with zero `index.html` overlap against `gemini/city-building-icons`, `gemini/alliance-and-city-looks`, `gemini/server-map-upgrade`, or `gemini/post-atlantis-art` (only `FILES.json` & `sw.js` merge trivially).
