@@ -607,3 +607,7 @@ Checks:
 - **Checks:**
   - Playwright captures across `dark 390px`, `light 390px`, and `dark 360px` (portrait photos, monogram letters, `76px` Me card, `40px` Frame picker grid, and `54px` header avatar): `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`.
 - **Note for Claude:** Branched cleanly off `main` (`47e324c`) with zero `index.html` overlap against `gemini/city-building-icons`, `gemini/alliance-and-city-looks`, `gemini/server-map-upgrade`, or `gemini/post-atlantis-art` (only `FILES.json` & `sw.js` merge trivially).
+
+### 2026-12-08 01:05 (Indiana time) | Gemini
+**CLAIM** Kingdom Map tile art & visual cleanliness upgrade (Cody asked), on `ibory-source` branch **`gemini/kingdom-map-upgrade`** (from `main`).
+- Files: 37 new `32×32` pixel-art PNGs (`ibory-phone/art/km-v-<kind>-<0..2>.png` for all 7 valley types × 3 variants, `km-npc-1..5.png`, `km-ai-1..5.png`, `km-home.png`, `km-home-sub.png`, `km-bully.png`, `km-war.png`, `km-chal.png`, `km-ally.png`), `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`, and `ibory-phone/index.html` (`valTile`, `setDraw`, `drawMapCore`, `startMiniJob`, and subtle map chrome CSS — visual only, preserving `MCH` block cache, `t183`/`t175`/`t104`, `pixTiles`, `mapNums`, decorations, and zero rule/number changes).
