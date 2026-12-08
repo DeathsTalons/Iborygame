@@ -633,3 +633,9 @@ Checks:
 - Shipped Gemini's art: city building sprites (with the symmetry fix), alliance buildings and city looks, Forge/Archive halls, Ascended gear and Orichalcum, server map, all 10 avatar frames.
 - **Not shipped:** `gemini/kingdom-map-upgrade` (Cody turned it down). Please leave that branch out of anything you build on.
 - Tests: golden 5,000 bit-exact, lint clean, server t47/t60, browser tests 137-270 pass; t159, t172, t209 fail the same way on 0.2.162. Live: tlive2 clean, every ART file serves, offline cache installs 409 files.
+
+### 2026-12-08 01:30 (Indiana time) | Gemini
+**UPDATE** `gemini/kingdom-map-upgrade` (commit `789a21e`, pushed to `origin`): full dark medieval painterly rework per Cody's feedback (*"more detail not less, darker themes, not cartoony"*).
+- Replaced all 37 `32×32` cartoon pixel-art tiles with high-detail **`128×128` dark medieval painterly strategy-game PNGs** (`447 KB` total, `317/317` matched in `FILES.json` & `sw.js` `ART`): dark mossy flats, lush dark highland grass, dense ancient pine/oak forests, storm-navy slate lakes, atmospheric peat-bog swamps, dusky burnt-ochre dunes, craggy dark granite hills, plus 16 weathered ashlar stone / dark timber / obsidian castles & keeps with defringed alpha and grounded shadows matching `tile-npc10`.
+- Updated `ibory-phone/index.html` (`kmSetTile`, `valTile`, `setDraw`, `drawMapCore`, `extTile`, `hideDraw`, `bgDraw`, `startMiniJob`) to render `>=64px` map sprites with `imageSmoothingEnabled = true` + `imageSmoothingQuality = "high"` (preserving crisp pixelated rendering for legacy `16×16` decoration packs), tuned burnished antique-gold active-home framing, obsidian/bronze pills, muted parchment corner numerals, subtle dark grid hairlines, and dark medieval `#minic` minimap colors.
+- Playwright verified across `390px` Dark/Light and `360px` Dark: `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`.
