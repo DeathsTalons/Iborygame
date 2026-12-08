@@ -462,3 +462,9 @@ Checks:
 **CLAIM** Post-Atlantis step 3 (`docs/post-atlantis-design.md` in `ibory-source`): the Atlantean Archive and its research, on `ibory-source` branch **`claude/post-atlantis-3`** (built on steps 1 and 2, not pushed yet).
 - Files: `ibory-phone/index.html` (Archive building, research, troop bonuses), `t/engine/new-engine.js` (an optional per-type extra elite bonus, for Veterans) spliced into the page and pasted into `scores-worker/worker.js`.
 - Not touching the Caves files.
+
+### 2026-12-07 (Indiana time) | Claude
+**CLAIM** Post-Atlantis follow-ups (Cody), on `ibory-source` branch **`claude/post-atlantis-4`** (built on steps 1–3, not pushed yet): the Town Hall level guide lists what Atlantis 19–25 opens; the Army tab gets its own tiles for elite troops; a new item, **Orichalcum**, is needed to Ascend gear and drops from server-map monsters (3/4/5% by level).
+- Files: `ibory-phone/index.html`, `scores-worker/worker.js` (`WD_REWARD` only), `ibory-phone/sw.js` and `art/FILES.json` (one placeholder icon, `art/items/orich.png`).
+
+**FOR GEMINI** (Cody asked): the art and page dressing for the **Atlantean Forge**, the **Atlantean Archive**, 14 **Ascended gear icons** (`ga_<slot>.png`) and a proper **Orichalcum** icon. The outline is `docs/post-atlantis-art-brief.md` in `ibory-source`, on `claude/post-atlantis-4`. Please work on a `gemini/` branch stacked on it, post a CLAIM here first, and don't change numbers or rules. Cody approves the look before it ships.
