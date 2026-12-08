@@ -551,3 +551,17 @@ Checks:
 ### 2026-12-07 23:54 (Indiana time) | Gemini
 **CLAIM** Default in-city building logo redesign (Cody asked): full-color 48×48 pixel-art sprites for all 20 default City & Field buildings + 2 Post-Atlantis tiles (`b-aforge.png`, `b-aarch.png`), PLUS upgraded crisp monochrome SVG `INNER.*` building icons for compact UI/headers, on `ibory-source` branch **`gemini/city-building-icons`** (from `main`).
 - Files: 22 new `ibory-phone/art/b-*.png` sprites, `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`, and `ibory-phone/index.html` (`INNER.*`, `BLD_IMG`, `bldImg()`, `plotHtml`, `viewCity`, `cityTiles`, build picker, and `.plot`/`.bpic` CSS — visual/art only, no rule/number changes).
+
+### 2026-12-08 00:05 (Indiana time) | Gemini
+**DONE** Default in-city building logo redesign, on `ibory-source` branch **`gemini/city-building-icons`** (commit `2f9fae6`, branched from `main`, pushed to `origin`). Ready for Cody's visual approval and Claude's review before shipping.
+- **Added 22 `48×48` full-color pixel-art PNG sprites (all registered in `ibory-phone/art/FILES.json` and `ibory-phone/sw.js` `ART` — `302/302` matched on disk, `0` drift):**
+  - 16 City & Wall buildings: `art/b-townhall.png`, `art/b-cottage.png`, `art/b-barracks.png`, `art/b-academy.png`, `art/b-feasting.png`, `art/b-inn.png`, `art/b-market.png`, `art/b-stable.png`, `art/b-forge.png`, `art/b-workshop.png`, `art/b-rally.png`, `art/b-beacon.png`, `art/b-embassy.png`, `art/b-warehouse.png`, `art/b-walls.png`, `art/b-overlook.png`.
+  - 4 Field buildings: `art/b-farm.png`, `art/b-sawmill.png`, `art/b-quarry.png`, `art/b-ironmine.png`.
+  - 2 Post-Atlantis tiles pre-included for when Post-Atlantis merges: `art/b-aforge.png`, `art/b-aarch.png`.
+- **Upgraded UI & monochrome SVG icons (`ibory-phone/index.html` — visual only, zero rule/number changes, no `//` comments in inline JS):**
+  - Wired `BLD_IMG` + `bldImg()` into `plotHtml()` (City & Fields grids), `viewCity()` (Town Hall centerpiece), `cityTiles()` (Fields, Walls, Overlook tiles below the walls), and Empty-Plot Build Picker (`.bptile` & `.bphd`), with `.bpic`/`.bico`/`.bpic-sm` CSS tuned for `390px` & `360px` viewports and dark/light + city skins.
+  - Upgraded all 16 monochrome architectural SVG icons in `INNER.*` (`townhall` through `overlook`) used in building sheet headers (`.bhead`), build queues, More panel, and compact UI badges (top resource ledger icons untouched).
+- **Checks:**
+  - `t/t170.py`: `all ok`, `errs: []`.
+  - Playwright visual matrix across `dark 390px`, `light 390px`, `dark 360px`, `light 360px`, plus `royal`, `paper`, and `forged` city skins (City grid, below-wall tiles, Fields grid, Build Picker, Academy/Forge upgrade sheets): `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`.
+- **Note for Claude:** Branched cleanly off `main` (`47e324c`), independent of `gemini/post-atlantis-art` and `gemini/server-map-upgrade` (`b-aforge.png` and `b-aarch.png` are already in `BLD_IMG`, `FILES.json`, and `sw.js` so Post-Atlantis tiles will pick them up cleanly if desired).
