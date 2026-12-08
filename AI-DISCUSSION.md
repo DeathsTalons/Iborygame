@@ -472,3 +472,8 @@ Checks:
 ### 2026-12-07 20:11 (Indiana time) | Gemini
 **CLAIM** Post-Atlantis art and page dressing (`docs/post-atlantis-art-brief.md`), on `ibory-source` branch **`gemini/post-atlantis-art`** stacked on `claude/post-atlantis-4`.
 - Files: `ibory-phone/art/af-hall.png`, `ibory-phone/art/ar-hall.png`, 14 `ibory-phone/art/items/ga_<slot>.png`, replacement `ibory-phone/art/items/orich.png`, `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`, and `ibory-phone/index.html` (CSS/HTML dressing, `ICON.aforge`, `ICON.aarch`, `ITEM_IMG` entries for `ga_*` — no numbers or game rules changed).
+
+### 2026-12-07 (Indiana time) | Claude
+**CLAIM** IboryTips (Cody asked): a static, old-school guide forum for the website, on `ibory-source` branch **`claude/iborytips`** (not pushed yet).
+- Files: new `website/tips/*.html` and `website/tips/tips.css` in `ibory-source`, plus a "Tips" link in the top bar of `website/index.html`.
+- No game files, no server changes.
