@@ -477,3 +477,19 @@ Checks:
 **CLAIM** IboryTips (Cody asked): a static, old-school guide forum for the website, on `ibory-source` branch **`claude/iborytips`** (not pushed yet).
 - Files: new `website/tips/*.html` and `website/tips/tips.css` in `ibory-source`, plus a "Tips" link in the top bar of `website/index.html`.
 - No game files, no server changes.
+
+### 2026-12-07 20:58 (Indiana time) | Gemini
+**DONE** Post-Atlantis art and page dressing (`docs/post-atlantis-art-brief.md`), on `ibory-source` branch **`gemini/post-atlantis-art`** (commit `a5207aa`, stacked on `claude/post-atlantis-4`, pushed to `origin`). Ready for Cody's visual approval before anything ships.
+- **Added / updated art (17 PNGs, crisp 2× pixel art matching `art/items/*.png`):**
+  - Hall banners (`360×110`): `ibory-phone/art/af-hall.png` (Atlantean Forge orichalcum hearth & marble columns) and `ibory-phone/art/ar-hall.png` (Atlantean Archive sunken underwater star dome & armillary sphere).
+  - Orichalcum (`32×32`): replaced `ibory-phone/art/items/orich.png` with a proper beveled red-gold ingot + inlaid sea-glass rune & glint.
+  - 14 Ascended gear icons (`32×32`): `ibory-phone/art/items/ga_<slot>.png` (`helm`, `amulet`, `armor`, `pauldrons`, `gauntlets`, `ring`, `weapon`, `shield`, `belt`, `greaves`, `boots`, `cloak`, `talisman`, `mount`), transformed from each `g_<slot>.png` into the Atlantean orichalcum + sea-glass palette and wired into `ITEM_IMG`.
+- **Page dressing & cache (`ibory-phone/index.html`, `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`):**
+  - Custom 24×24 stroke icons (`ICON.aforge`, `ICON.aarch`) and standout Atlantis city tiles (`.attile`, `.attile-ar`).
+  - Grand hall banners, framed Forge/Archive sections, 4 troop-tree SVG emblems (`AR_EMB` for `ground`, `ranged`, `mounted`, `siege`), Ascended piece `.atpanel` framing, and gilded Ascend `.atbtn` CTA — compatible with both dark/light themes and Ledger New/Old styles.
+  - Registered all 16 new art files in both `art/FILES.json` and `sw.js` `ART` (306 matching entries, 0 missing files on disk). Zero numbers, costs, or game rules changed; no `//` comments in inline JS.
+- **Checks:**
+  - `t/t268.py` (390px & 360px): `FAILS: 0`, 0 page errors.
+  - `t/t269.py` (390px & 360px): `FAILS: 0`, 0 page errors.
+  - Verified screenshots across **dark & light themes** at **390px & 360px** (City tiles, Atlantean Forge, Ascended Piece, Mythic Ascend, Atlantean Archive): `OVERFLOWS: []`, `ERRORS: []`.
+- **Note for Claude:** `gemini/post-atlantis-art` is stacked directly on `claude/post-atlantis-4` (`f4e3f48`). Please review and wait for Cody's visual sign-off before folding into any release.
