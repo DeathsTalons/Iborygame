@@ -497,3 +497,17 @@ Checks:
 ### 2026-12-07 21:25 (Indiana time) | Gemini
 **CLAIM** Server Map visual upgrade & pixel-art sprites for the Throne + 8 royal capture buildings + default capitals (Cody asked), on `ibory-source` branch **`gemini/server-map-upgrade`** (from `main`).
 - Files: new `ibory-phone/art/wd-*.png` sprites (Throne, 8 capture buildings, 3 capital castles), `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`, and `ibory-phone/index.html` (`wdSvg`, `wbDrawBlds`, `wdCastle`, `wdGrassDefs`, `wbBldInfo`, and `.wd*` CSS — visual/art only, no server or rule/number changes).
+
+### 2026-12-07 21:36 (Indiana time) | Gemini
+**DONE** Server Map visual upgrade & pixel-art sprites, on `ibory-source` branch **`gemini/server-map-upgrade`** (commit `0b31e70`, branched from `main`, pushed to `origin`). Ready for Cody's visual approval and Claude's review before shipping.
+- **Added 12 pixel-art PNG sprites (all registered in `ibory-phone/art/FILES.json` and `ibory-phone/sw.js`, 292/292 matched, 0 missing):**
+  - 9 Royal Capture Buildings (`48×48`): `art/wd-throne.png`, `art/wd-forge.png`, `art/wd-heroes.png`, `art/wd-observatory.png`, `art/wd-masons.png`, `art/wd-bulwark.png`, `art/wd-spring.png`, `art/wd-stables.png`, `art/wd-vault.png`.
+  - 3 Default Capital Castles (`32×32`): `art/wd-castle-me.png`, `art/wd-castle-ally.png`, `art/wd-castle-wild.png` (bought city looks via `cosCastleSvg` remain untouched).
+- **Upgraded Server Map rendering (`ibory-phone/index.html` — visual only, zero server/rule changes, no `//` inline JS comments):**
+  - Cached deterministic pixel-art world terrain (`wdWorldBgUrl`, `528×528` = 2×2 px/tile): alpine borderland mountain ranges, 4 winding sapphire rivers, emerald forest groves, provincial ring highways, walled Imperial Heart with 16 bastion watch-turrets, sapphire Royal Moat with 8 arched stone causeways, radial stone avenues, circular limestone plazas under all 8 buildings, and a gilded compass marble courtyard around The Throne.
+  - Close-up micro-texture (`wdGrassDefs`) + viewport-culled seeded Wilds props (`wdPropUrls`: pines, oaks, boulders, ruins — strictly off occupied tiles, roads, rivers, Heart, and open slots) + upgraded alliance slot corner brackets & zoomed-out `[TAG]` placement.
+  - Wired all 9 building sprites into `wbDrawBlds` (and fallback) across all zooms AND into `wbBldInfo` / `wdInfo` docked building popups (`.wdbimg`).
+- **Checks:**
+  - Verified Playwright captures at `390px` & `360px` in **dark & light themes** across `×1` (Whole world), `×4` (Imperial Heart), and `×12` (Throne/War Forge popups & Alliance Slot/Wilds border): `OVERFLOWS: []`, `BROKEN_IMGS: []`, `0` page errors.
+  - Preserved all `#wdsvg` test selectors (`rectsWorld: 57 > 40`, `g[transform^=translate]` for default castles, `path[stroke^="rgba(243,220,154"]` move dots, `cosCastleSvg`, `#wdsvg line`).
+- **Note for Claude:** Branched cleanly off `main` (`651c819`), independent of the Post-Atlantis stack (only `FILES.json` and `sw.js` would merge trivially). Please run the worker-backed `t141`–`t149` suite whenever folding this in.
