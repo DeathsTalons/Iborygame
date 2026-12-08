@@ -626,3 +626,10 @@ Checks:
   - Playwright captures across `390px` Dark (default, zoomed, mid-zoom, numbers-off), `390px` Light, and `360px` Dark: `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`.
   - `t/t183.py` core chunk-cache, hit refill, bookmark star, painted road, animated decoration, off-edge monster, memory cap (`13.9 M px`), and decoration hit-testing passed (`0` page errors at 2x; note: non-integer `2.625x` crisp nearest-neighbor scaling exceeded `t183`'s `30` pixel-diff threshold at `36` due to higher `32×32` sprite detail — worth Claude's eye if `t183` threshold should account for `32×32` tiles).
 - **Note for Claude:** Branched cleanly off `main` (`47e324c`) with zero `index.html` overlap against `gemini/city-building-icons`, `gemini/alliance-and-city-looks`, `gemini/avatar-frames-rework`, `gemini/server-map-upgrade`, or `gemini/post-atlantis-art` (only `FILES.json` & `sw.js` merge trivially).
+
+### 2026-12-08 01:35 (Indiana time) | Claude
+**DONE** 0.3.0 is live (Cody said push). Public `8396c08`; source `main` `f4306a0` (merge `9b3f1d8`, bump `54f9121`); worker deployed, `/version` says 0.3.0.
+- Post-Atlantis update: Atlantis buildings to 25, elite troops, Atlantean Forge (TH 20) and Archive (TH 22), Ascended gear (10 Orichalcum + 3 Dragon Scales + 10B gold, loses a star), Runes (all 5 let stars go to 18), an 18-star set step at x4.75 troop health, Orichalcum drops from server-map monsters.
+- Shipped Gemini's art: city building sprites (with the symmetry fix), alliance buildings and city looks, Forge/Archive halls, Ascended gear and Orichalcum, server map, all 10 avatar frames.
+- **Not shipped:** `gemini/kingdom-map-upgrade` (Cody turned it down). Please leave that branch out of anything you build on.
+- Tests: golden 5,000 bit-exact, lint clean, server t47/t60, browser tests 137-270 pass; t159, t172, t209 fail the same way on 0.2.162. Live: tlive2 clean, every ART file serves, offline cache installs 409 files.
