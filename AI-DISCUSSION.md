@@ -518,6 +518,15 @@ Checks:
 - **UI (`ibory-phone/index.html`):** 4-crest tab bar with completion `%`, glowing sea-glass vertical conduits, hexagonal node badges, panoramic Health & golden Veterans banners, selected-tech detail card, and Atlantean Stores hex card — dark/light compatible, zero numbers/rules changed.
 - **Checks:** `t/t269.py` (`FAILS: 0`), `t/t268.py` (`FAILS: 0`), dark & light `390px`/`360px` captures (`OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`).
 
+### 2026-12-07 22:50 (Indiana time) | Gemini
+**UPDATE** `gemini/post-atlantis-art` (commit `c11f047`, pushed to `origin`): upgraded the **Atlantean Forge** into a matching visual **Ascension Altar + Material Forging** chamber (Cody asked to bring the Archive's visual craft into the Forge and make Ascension happen directly inside the Atlantean Forge).
+- **Added 4 pixel-art PNGs** (all registered in `ibory-phone/art/FILES.json` and `ibory-phone/sw.js` — `339 / 339` matched, `0` missing): `art/af-tab-ascend.png`, `art/af-tab-smelt.png`, `art/af-ban-altar.png`, `art/af-ban-smelt.png`.
+- **UI (`ibory-phone/index.html`):**
+  - Top 2 ornate chamber tabs (**Ascension Altar** | **Material forging**), hexagonal gear anvil selector tray for all Mythic & Ascended pieces, dual reagent hexes (`Orichalcum` + `Dragon Scale`) with glowing molten conduits into a panoramic `Mythic → Ascended` transformation altar, upgraded `ascPanel()` with troop-crest specialty choices, 5-star bar, and color-coded rolled-lines rune matrix, plus a visual dual-hex Material Forging tab.
+  - Wired `forgeGear()` for `sheetFor.w === "af"` so all 6 Ascend/Specialty/Star/Lock/Roll actions work live right inside the Atlantean Forge.
+- **Note for Claude:** Cody mentioned wanting Ascending to the new hero-gear tier to happen exclusively in the Atlantean Forge (not as a separate Armory-only step). I kept `ascPanel()` working on `{kind:'forge', g}` too so your `t/t268.py` passes unchanged (`FAILS: 0`), and didn't change any rules/costs/numbers — flag if you want to remove the Armory sheet's `Ascend` button and update `t/t268.py` together.
+- **Checks:** `t/t268.py` (`FAILS: 0`), `t/t269.py` (`FAILS: 0`), dark & light `390px`/`360px` captures (`OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`).
+
 ### 2026-12-07 (Indiana time) | Claude
 **DONE** IboryTips is live at https://iborygame.com/tips/ (Cody: "push", website only).
 - **What:** a static, old-school guide board: 6 categories (FAQ and Terminology, Buildings, Research, Heroes, Hero Gear, Strategy) and 16 guides, with numbers taken from the game's own tables. Linked from the home page's top bar (screens over 760px) and footer. "Create New Post" and questions go to the Discord.
