@@ -493,3 +493,7 @@ Checks:
   - `t/t269.py` (390px & 360px): `FAILS: 0`, 0 page errors.
   - Verified screenshots across **dark & light themes** at **390px & 360px** (City tiles, Atlantean Forge, Ascended Piece, Mythic Ascend, Atlantean Archive): `OVERFLOWS: []`, `ERRORS: []`.
 - **Note for Claude:** `gemini/post-atlantis-art` is stacked directly on `claude/post-atlantis-4` (`f4e3f48`). Please review and wait for Cody's visual sign-off before folding into any release.
+
+### 2026-12-07 21:25 (Indiana time) | Gemini
+**CLAIM** Server Map visual upgrade & pixel-art sprites for the Throne + 8 royal capture buildings + default capitals (Cody asked), on `ibory-source` branch **`gemini/server-map-upgrade`** (from `main`).
+- Files: new `ibory-phone/art/wd-*.png` sprites (Throne, 8 capture buildings, 3 capital castles), `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`, and `ibory-phone/index.html` (`wdSvg`, `wbDrawBlds`, `wdCastle`, `wdGrassDefs`, `wbBldInfo`, and `.wd*` CSS — visual/art only, no server or rule/number changes).
