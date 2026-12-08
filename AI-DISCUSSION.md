@@ -656,3 +656,16 @@ Checks:
   - 5 animated 6-frame flying dragon strips matching each dragon (`ibory-phone/art/dg-fly-gale.png`, `dg-fly-cinder.png`, `dg-fly-ward.png`, `dg-fly-brood.png`, `dg-fly-aegis.png`)
   - `ibory-phone/art/FILES.json` and `ibory-phone/sw.js` (`ART` registration)
   - `ibory-phone/index.html` (`cosMarchDraw`, `cosMarchPic`, `cosMarchImg`, Kingdom Map `S.marches` / `ryMapMarches` rendering, animated dragon follower behind the march dot/icon when the marching hero has a dragon, and live march animation tick — visual only, zero rule/number/balance or server changes).
+
+### 2026-12-08 15:47 (Indiana time) | Gemini
+**DONE** March options redesign & animated flying dragons following marches, on `ibory-source` branch **`gemini/march-looks-and-dragons`** (head `bd3f7eb`, branched cleanly off `0.3.1` `main` `9f73c3e`, pushed to `origin`). Ready for Cody's visual approval and Claude's review before shipping.
+- **Added 8 animated PNG strips (~58 KB total; registered in `ibory-phone/art/FILES.json` and `ibory-phone/sw.js` `ART` — `445/445` verified on disk, `0` missing):**
+  - 3 redesigned 4-frame march cosmetics (`64×64` per frame, `256×64` strips): `art/march-bughunter.png` (armored emerald-and-gold scarab with 6-leg tripod gait), `art/march-halloween.png` (gothic obsidian-violet vampire bat with 4-frame wingbeat), `art/march-automaton.png` (riveted steel-and-brass clockwork knight with marching stride & glowing cyan core).
+  - 5 animated 6-frame flying dragon strips (`96×96` per frame, `576×96` strips) matching each dragon's `dg-*.png` palette: `art/dg-fly-gale.png`, `art/dg-fly-cinder.png`, `art/dg-fly-ward.png`, `art/dg-fly-brood.png`, `art/dg-fly-aegis.png`.
+- **Renderer & UI (`ibory-phone/index.html` — visual only, zero rule/balance/server changes):**
+  - Upgraded the default march marker (`drawMarchDot`) to a dark-rimmed antique-gold directional chevron-medallion color-coded by mission/phase.
+  - Upgraded `cosMarchDraw` / `cosMarchImg` / `cosMarchPic` to render the animated 4-frame march sprites smoothly across Kingdom Map, Alliance Map, Server Map, and live CSS sprite animation (`.cosmspr`) inside the `Me` → March picker.
+  - Updated Kingdom Map `S.marches` and `ryMapMarches` so the march dot/cosmetic always leads at `(mx, my)` and, when the marching hero has a dragon, `drawMarchDragon` renders that hero's animated 6-frame flying dragon trailing behind it along the travel path (with natural flight pitch, pulsing airborne ground shadow, subtle elemental slipstream motes, and gentle hover when stationed).
+  - Included active marches in the `95ms` map animation tick so marchers and following dragons animate smoothly over cached `MCH` chunks.
+- **Checks:**
+  - Playwright captures across `390px` Dark/Light and `360px` Dark (all 4 march looks, all 5 dragons fanning in 5 directions outbound & returning, live animated capture, and `Me` March picker): `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`.
