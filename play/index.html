@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ibory</title>
 <script id="i18n">
-window.IBORY_V="0.3.0";
+window.IBORY_V="0.3.1";
 try { if (localStorage.getItem("ibory-style")==="old") document.documentElement.setAttribute("data-style","old"); } catch(e){} /* 0.2.161: Settings, Style: Old turns the Ledger look off */
 /* ---------- translations (0.2.7) ----------
    The game is written in English. When another language is picked (Settings, Language), this runtime translates what is on
@@ -2268,7 +2268,7 @@ html:where(:not([data-style=old])) .atsec-ar{border-top-color:color-mix(in srgb,
 <script type="text/x-ibory" id="ibory-main">
 (function(){
 "use strict";
-var APP_VERSION = "0.3.0";
+var APP_VERSION = "0.3.1";
 var SITE_URL = "https://iborygame.com"; // 0.1.258: the website (landing page, privacy policy, account page); the game lives at SITE_URL/play/
 var HERO_ATK_DIV = 200; // battle rules (0.1.249): a hero's Attack adds +0.5% troop attack per point (the classic rules were +1%: 100)
 var DISCORD_URL = "https://discord.gg/H8gErENmWe";
@@ -4075,15 +4075,15 @@ function decoOff(){ return !!S.decoOff; }
 function decoHid(q){ if (decoOff() || !decoHideable(q) || !S.deco) return false; var o=S.deco.hide&&S.deco.hide[q.id]; if (o===1) return true; if (o===0) return false; var l=S.deco.at[q.id]; return !!S.decoHide && !!(l&&l.length); }
 function hideDraw(g, q, tx, ty, x, y, z){ var v=((tx*7919+ty*104729)>>>0)%3, kind=VTYPES[q.k]?q.k:"grass", bk=bgAt(q.id), px0=Math.floor(x), py0=Math.floor(y), cv=null;
   if (pixTiles() && (z>=8 || bk)) cv=bk?bgTile(bk,v):valTile(kind,v);
-  if (cv){ g.imageSmoothingEnabled=false; g.drawImage(cv, px0, py0, Math.ceil(x+z)-px0, Math.ceil(y+z)-py0); g.imageSmoothingEnabled=true; }
+  if (cv){ kmSmooth(g, cv.width>=64); g.drawImage(cv, px0, py0, Math.ceil(x+z)-px0, Math.ceil(y+z)-py0); g.imageSmoothingEnabled=true; }
   else { g.fillStyle=VTYPES[kind].col; g.fillRect(x,y,z,z); } }
 function bgDraw(g, q, tx, ty, x, y, z, detail){ var bk=bgAt(q.id); if (!bk || !pixTiles() || decoOff()) return false; /* 0.1.195: at every zoom, like the decorations on top of it */ var nums=mapNums();
   var ok=VTYPES[q.k]||q.k==="npc"||q.k==="ai"||q.k==="hc"; if (!ok) return false;
   var cv=bgTile(bk, ((tx*7919+ty*104729)>>>0)%3); if (!cv) return false; var px0=Math.floor(x), py0=Math.floor(y);
-  g.imageSmoothingEnabled=false; g.drawImage(cv, px0, py0, Math.ceil(x+z)-px0, Math.ceil(y+z)-py0);
+  kmSmooth(g, cv.width>=64); g.drawImage(cv, px0, py0, Math.ceil(x+z)-px0, Math.ceil(y+z)-py0);
   var hit=S.map.hit[q.id], wash=0;
   if (VTYPES[q.k]){ if (hit) wash=1-Math.max(0,Math.min(1,(S.gt-hit.at)/REGEN_R)); if (wash>0){ g.fillStyle="rgba(236,228,206,.5)"; g.fillRect(x,y,z,Math.round(z*wash)); }
-    if (detail && nums){ g.lineWidth=3; g.lineJoin="round"; g.miterLimit=2; g.strokeStyle="rgba(0,0,0,.6)"; ctext(g,1,q.L,x+z/2,y+z/2+1); g.fillStyle="#fff"; ctext(g,0,q.L,x+z/2,y+z/2+1); } }
+    if (detail && nums){ if (cv.width>=64) kmValNum(g, x, y, z, q.L); else { g.lineWidth=3; g.lineJoin="round"; g.miterLimit=2; g.strokeStyle="rgba(0,0,0,.6)"; ctext(g,1,q.L,x+z/2,y+z/2+1); g.fillStyle="#fff"; ctext(g,0,q.L,x+z/2,y+z/2+1); } } }
   else if (q.k==="hc" && hcBig(q)){} // drawn big later, on top of this background
   else if (q.k==="npc" && q.L>=10 && EXT_IMG.npc10){ var dw=Math.ceil(x+z)-px0, im10=EXT_IMG.npc10, pad=Math.max(1,dw*0.03), sc10=(dw-2*pad)/Math.max(im10.width,im10.height), sp10=extSprite("npc10", im10.width*sc10*(window.devicePixelRatio||1)*MAP_K);
     if (sp10){ g.imageSmoothingEnabled=true; g.drawImage(sp10, px0+(dw-im10.width*sc10)/2, py0+dw-pad-im10.height*sc10, im10.width*sc10, im10.height*sc10); }
@@ -5980,6 +5980,32 @@ function mapNums(){ return S.mapNums!==false; }
    their roofs recoloured by level (12 red, 14 purple, 16 blue, 18 gold). Built by art/tools/tiles197.py; drawn on grass, scaled to fit the tile. */
 var EXT_TILES={"npc10":"art/tile-npc10.png","hc12":"art/tile-hc12.png","hc14":"art/tile-hc14.png","hc16":"art/tile-hc16.png","hc18":"art/tile-hc18.png"}, EXT_IMG={}, EXT_CV={};
 (function(){ Object.keys(EXT_TILES).forEach(function(k){ var im=new Image(); im.onload=function(){ EXT_IMG[k]=im; miniDirty=true; try { mapDirty(); requestDraw(); } catch(e){} }; im.src=EXT_TILES[k]; }); })();
+/* 0.3.1 (Cody): "Detailed" map tiles, Gemini's 128 px painted valleys, NPC and AI cities, homes and keeps: a third Map tiles choice. Fetched only once someone picks it; Pixel art and Plain draw as before. */
+var KM_VAL=["grass","flat","forest","lake","swamp","desert","hill"], KM_IMG={}, KM_CV={}, kmLoaded=false;
+var KM_SET_SRC={npc1:"art/km-npc-1.png", npc2:"art/km-npc-2.png", npc3:"art/km-npc-2.png", npc4:"art/km-npc-3.png", npc5:"art/km-npc-3.png", npc6:"art/km-npc-4.png", npc7:"art/km-npc-4.png", npc8:"art/km-npc-5.png", npc9:"art/km-npc-5.png",
+  ai1:"art/km-ai-1.png", ai2:"art/km-ai-2.png", ai3:"art/km-ai-2.png", ai4:"art/km-ai-3.png", ai5:"art/km-ai-3.png", ai6:"art/km-ai-4.png", ai7:"art/km-ai-4.png", ai8:"art/km-ai-5.png", ai9:"art/km-ai-5.png", ai10:"art/km-ai-5.png",
+  home:"art/km-home.png", "home-sub":"art/km-home-sub.png", bully:"art/km-bully.png", war:"art/km-war.png", chal:"art/km-chal.png", ally:"art/km-ally.png"};
+function hdTiles(){ return pixTiles() && S.mapHd===true; }
+function kmFlush(){ KM_CV={}; EXT_CV={}; BG_CV={}; miniDirty=true; try { mapDirty(); requestDraw(); } catch(e){} }
+function kmLoad(){ if (kmLoaded) return; kmLoaded=true; var tmr=0;
+  function load(k, src){ var im=new Image(); im.onload=function(){ KM_IMG[k]=im; if (!tmr) tmr=setTimeout(function(){ tmr=0; kmFlush(); }, 24); }; im.src=src; }
+  KM_VAL.forEach(function(t){ for (var v=0; v<3; v++) load("v_"+t+"_"+v, "art/km-v-"+t+"-"+v+".png"); });
+  Object.keys(KM_SET_SRC).forEach(function(k){ load(k, KM_SET_SRC[k]); }); }
+function kmImg(k){ if (!hdTiles()) return null; kmLoad(); return KM_IMG[k]||null; }
+function kmSmooth(g, on){ g.imageSmoothingEnabled=!!on; if (on && "imageSmoothingQuality" in g) g.imageSmoothingQuality="high"; }
+/* a city or keep picture on painted grass, one tile */
+function kmSetTile(key){ var im=kmImg(key); if (!im) return null; if (KM_CV[key]) return KM_CV[key];
+  var sz=128, cv=document.createElement("canvas"); cv.width=cv.height=sz; var g=cv.getContext("2d"), gr=kmImg("v_grass_0");
+  kmSmooth(g, true); if (gr) g.drawImage(gr,0,0,sz,sz); else { g.fillStyle="#2d4324"; g.fillRect(0,0,sz,sz); }
+  g.drawImage(im,0,0,sz,sz); return (KM_CV[key]=cv); }
+/* on painted tiles the level sits small in a corner, so the picture shows */
+function kmPill(g, x, y, z, lv){ var t=String(lv), bw=Math.max(13, t.length*6.5+6), bh=13, bx=x+z-bw-1.5, by=y+z-bh-1.5;
+  g.fillStyle="rgba(12,11,10,.86)"; if (g.roundRect){ g.beginPath(); g.roundRect(bx,by,bw,bh,4); g.fill(); g.strokeStyle="rgba(214,176,96,.48)"; g.lineWidth=0.75; g.stroke(); } else g.fillRect(bx,by,bw,bh);
+  g.save(); g.font="700 9.5px system-ui, -apple-system, sans-serif"; g.fillStyle="#f2e6cc"; g.textAlign="center"; g.textBaseline="middle"; ctext(g,0,t, bx+bw/2, by+bh/2+0.5); g.restore(); }
+function kmValNum(g, x, y, z, lv){ if (z<20) return;
+  g.save(); g.font="600 "+(z>=38?9.5:8.5)+"px system-ui, -apple-system, sans-serif"; g.textAlign="right"; g.textBaseline="bottom";
+  g.lineWidth=2; g.lineJoin="round"; g.miterLimit=2; g.strokeStyle="rgba(8,10,9,.78)"; ctext(g,1,lv, x+z-2.5, y+z-2);
+  g.fillStyle="rgba(238,228,205,.86)"; ctext(g,0,lv, x+z-2.5, y+z-2); g.restore(); }
 // the picture alone, w px wide (shrunk in halves first so a big picture stays crisp when small)
 function extSprite(key, w){ var im=EXT_IMG[key]; if (!im) return null; w=Math.max(8,Math.min(320,Math.round(w))); var ck=key+"#"+w; if (EXT_CV[ck]) return EXT_CV[ck];
   var h=Math.max(1,Math.round(im.height*w/im.width)), src=im, sw=im.width, sh=im.height;
@@ -5988,7 +6014,7 @@ function extSprite(key, w){ var im=EXT_IMG[key]; if (!im) return null; w=Math.ma
 // picture on grass, filling one tile px square (level 10 NPC cities)
 function extTile(key, px){ var im=EXT_IMG[key]; if (!im) return null; px=Math.max(8,Math.min(160,Math.round(px))); var ck=key+"@"+px; if (EXT_CV[ck]) return EXT_CV[ck];
   var cv=document.createElement("canvas"); cv.width=cv.height=px; var g=cv.getContext("2d"), gr=valTile("grass",0);
-  if (gr){ g.imageSmoothingEnabled=false; g.drawImage(gr,0,0,px,px); } else { g.fillStyle="#6f9a4c"; g.fillRect(0,0,px,px); }
+  if (gr){ kmSmooth(g, gr.width>=64); g.drawImage(gr,0,0,px,px); } else { g.fillStyle="#6f9a4c"; g.fillRect(0,0,px,px); }
   var pad=Math.max(1,px*0.03), sc=(px-2*pad)/Math.max(im.width,im.height), sp=extSprite(key, im.width*sc); g.imageSmoothingEnabled=true;
   if (sp) g.drawImage(sp, (px-sp.width)/2, px-pad-sp.height); return (EXT_CV[ck]=cv); }
 /* 0.1.198: historic cities are drawn big, 1.7 tiles wide, standing on their tile and spilling over the ones around it. The tile pass only lays the
@@ -6005,14 +6031,15 @@ function hcBigOne(g, q, z){ var dpr=(window.devicePixelRatio||1)*MAP_K; (functio
     g.imageSmoothingEnabled=true; g.drawImage(sp, x+z/2-w/2, y+z*0.98-h, w, h);
     if (mapNums() && z>=18){ var t=String(q.L), bw=Math.max(12, t.length*7+6), bh=13, bx=x+z-bw-1, by=y+z-bh-1; g.fillStyle="rgba(20,16,12,.78)"; if (g.roundRect){ g.beginPath(); g.roundRect(bx,by,bw,bh,4); g.fill(); } else g.fillRect(bx,by,bw,bh);
       g.save(); g.font="700 10px sans-serif"; g.fillStyle="#f6ecd4"; g.textAlign="center"; g.textBaseline="middle"; g.fillText(t, bx+bw/2, by+bh/2+0.5); g.restore(); } })(); }
-function setDraw(g, key, x, y, z, wash, lv){ if (!mapNums()) lv=null; var px0=Math.floor(x), py0=Math.floor(y), dw=Math.ceil(x+z)-px0, dh=Math.ceil(y+z)-py0, dpr=(window.devicePixelRatio||1)*MAP_K, ex=EXT_TILES[key]?extTile(key, dw*dpr):null, cv=ex||setTile(key); if (!cv) return false;
-  g.imageSmoothingEnabled=!!ex; g.drawImage(cv, px0, py0, dw, dh); g.imageSmoothingEnabled=true;
+function setDraw(g, key, x, y, z, wash, lv){ if (!mapNums()) lv=null; var px0=Math.floor(x), py0=Math.floor(y), dw=Math.ceil(x+z)-px0, dh=Math.ceil(y+z)-py0, dpr=(window.devicePixelRatio||1)*MAP_K, ex=EXT_TILES[key]?extTile(key, dw*dpr):null, km=ex?null:kmSetTile(key), cv=ex||km||setTile(key); if (!cv) return false;
+  kmSmooth(g, ex||km); g.drawImage(cv, px0, py0, dw, dh); g.imageSmoothingEnabled=true;
   if (wash>0){ g.fillStyle="rgba(236,228,206,.6)"; g.fillRect(x,y,z,Math.round(z*wash)); }
-  if (lv!=null && z>=18){ var t=String(lv), bw=Math.max(12, t.length*7+6), bh=13, bx=x+z-bw-1, by=y+z-bh-1; g.fillStyle="rgba(20,16,12,.78)"; if (g.roundRect){ g.beginPath(); g.roundRect(bx,by,bw,bh,4); g.fill(); } else g.fillRect(bx,by,bw,bh);
+  if (lv!=null && z>=18 && km) kmPill(g, x, y, z, lv);
+  else if (lv!=null && z>=18){ var t=String(lv), bw=Math.max(12, t.length*7+6), bh=13, bx=x+z-bw-1, by=y+z-bh-1; g.fillStyle="rgba(20,16,12,.78)"; if (g.roundRect){ g.beginPath(); g.roundRect(bx,by,bw,bh,4); g.fill(); } else g.fillRect(bx,by,bw,bh);
     g.save(); g.font="700 10px sans-serif"; g.fillStyle="#f6ecd4"; g.textAlign="center"; g.textBaseline="middle"; ctext(g,0,t, bx+bw/2, by+bh/2+0.5); g.restore(); }
   return true; }
 function pixTiles(){ return S.pixTiles!==false; }
-function valTile(k, v){ var key=k+v; if (VAL_CV[key]!==undefined) return VAL_CV[key]; var rows=VAL_TILES[k]&&VAL_TILES[k][v]; if (!rows) return (VAL_CV[key]=null);
+function valTile(k, v){ var km=kmImg("v_"+k+"_"+v); if (km) return km; var key=k+v; if (VAL_CV[key]!==undefined) return VAL_CV[key]; var rows=VAL_TILES[k]&&VAL_TILES[k][v]; if (!rows) return (VAL_CV[key]=null);
   var cv=document.createElement("canvas"); cv.width=cv.height=16; var g=cv.getContext("2d");
   for (var y=0;y<16;y++) for (var x=0;x<16;x++){ var c=VAL_PAL[rows[y].charAt(x)]; if (c){ g.fillStyle=c; g.fillRect(x,y,1,1); } }
   return (VAL_CV[key]=cv); }
@@ -6177,15 +6204,20 @@ function drawMapCore(c, OV){ var GR=!!(OV && OV.ground), OL=!!(OV && OV.overlay)
     if (bgDraw(g, q, tx, ty, x, y, z, detail)){}
     else if (q.k==="home" && myCity){ var cpl=CPAL[myCity]; g.fillStyle=cpl.bg; g.fillRect(x,y,z,z); var cim=z>=9?cosCastleImg(myCity):null; if (cim && cim.complete && cim.naturalWidth){ g.imageSmoothingEnabled=false; g.drawImage(cim,x+z*.04,y+z*.04,z*.92,z*.92); g.imageSmoothingEnabled=true; }
       if (q.city===C().id){ g.strokeStyle=brass; g.lineWidth=Math.max(1.5,z/10); g.strokeRect(x+1.5,y+1.5,z-3,z-3); } }
+    else if (q.k==="home" && z>=8 && kmSetTile(q.city===C().id?"home":"home-sub")){ var hcv=kmSetTile(q.city===C().id?"home":"home-sub"), hpx=Math.floor(x), hpy=Math.floor(y);
+      kmSmooth(g, true); g.drawImage(hcv, hpx, hpy, Math.ceil(x+z)-hpx, Math.ceil(y+z)-hpy);
+      if (q.city===C().id){ g.strokeStyle=brass; g.lineWidth=Math.max(1.5,z/10); g.strokeRect(x+1.5,y+1.5,z-3,z-3); } }
     else if (q.k==="home"){ g.fillStyle=q.city===C().id?brass:"#a88a45"; g.fillRect(x,y,z,z);
       if (detail){ g.fillStyle="#2a2210"; var u=z/30; g.fillRect(x+7*u,y+11*u,16*u,12*u); g.fillRect(x+7*u,y+7*u,4*u,4*u); g.fillRect(x+13*u,y+7*u,4*u,4*u); g.fillRect(x+19*u,y+7*u,4*u,4*u); } }
     else if (q.k==="npc" && pixTiles() && z>=8 && setDraw(g, "npc"+Math.max(1,Math.min(10,q.L)), x, y, z, (function(){ var nh2=S.map.hit[q.id]; return nh2?1-Math.max(0,Math.min(1,(S.gt-nh2.at)/REGEN_R)):0; })(), q.L)){}
     else if (q.k==="ai" && pixTiles() && z>=8 && setDraw(g, "ai"+Math.max(1,Math.min(10,q.L)), x, y, z, S.map.hit[q.id] && (S.gt-S.map.hit[q.id].at)<24*3.6e6 ? 0.35 : 0, q.L)){}
-    else if (q.k==="hc" && hcBig(q)){ var hg=valTile("grass",((tx*7919+ty*104729)>>>0)%3), hx0=Math.floor(x), hy0=Math.floor(y); if (hg){ g.imageSmoothingEnabled=false; g.drawImage(hg,hx0,hy0,Math.ceil(x+z)-hx0,Math.ceil(y+z)-hy0); g.imageSmoothingEnabled=true; } else { g.fillStyle="#6f9a4c"; g.fillRect(x,y,z,z); } } // the castle itself comes later (hcBigDraw)
+    else if (q.k==="hc" && hcBig(q)){ var hg=valTile("grass",((tx*7919+ty*104729)>>>0)%3), hx0=Math.floor(x), hy0=Math.floor(y); if (hg){ kmSmooth(g, hg.width>=64); g.drawImage(hg,hx0,hy0,Math.ceil(x+z)-hx0,Math.ceil(y+z)-hy0); g.imageSmoothingEnabled=true; } else { g.fillStyle="#6f9a4c"; g.fillRect(x,y,z,z); } } // the castle itself comes later (hcBigDraw)
     else if (q.k==="hc" && pixTiles() && z>=8 && setDraw(g, "hc"+(SET_ROWS["hc"+q.L]?q.L:12), x, y, z, 0, q.L)){}
     else if (q.k==="npc"){ var nh=S.map.hit[q.id], nf=nh?Math.max(0,Math.min(1,(S.gt-nh.at)/REGEN_R)):1;
       if (nf<1){ g.fillStyle="#a39b8e"; g.fillRect(x,y,z,z); var fh=Math.round(z*nf); g.fillStyle="#4a4541"; g.fillRect(x,y+z-fh,z,fh); } else { g.fillStyle="#4a4541"; g.fillRect(x,y,z,z); }
       if (detail){ var u2=z/30; g.fillStyle="#b9b2a6"; g.fillRect(x+6*u2,y+13*u2,18*u2,10*u2); g.fillRect(x+6*u2,y+9*u2,4*u2,4*u2); g.fillRect(x+13*u2,y+9*u2,4*u2,4*u2); g.fillRect(x+20*u2,y+9*u2,4*u2,4*u2); g.fillStyle="#fff"; numOk&&ctext(g,0,q.L,x+z/2,y+z*0.6); } }
+    else if ((q.k==="bully" || q.k==="war" || q.k==="chal" || q.k==="allycity") && z>=8 && kmSetTile(q.k==="allycity"?"ally":q.k)){ var spc=kmSetTile(q.k==="allycity"?"ally":q.k), spx=Math.floor(x), spy=Math.floor(y);
+      kmSmooth(g, true); g.drawImage(spc, spx, spy, Math.ceil(x+z)-spx, Math.ceil(y+z)-spy); }
     else if (q.k==="bully" || q.k==="war" || q.k==="chal" || q.k==="allycity"){ g.fillStyle=q.k==="allycity"?"#3f8f5a":"#b8322a"; g.fillRect(x,y,z,z);
       if (detail){ g.fillStyle="#fff"; ctext(g,0,q.k==="bully"?"!":q.k==="war"?"W":q.k==="chal"?(q.seat?"\u2605":"C"):"A",x+z/2,y+z/2+1); } }
     else if (q.k==="monster" && q.ev && VAMP_K[q.mon] && vampImg(VAMP_K[q.mon], q.ev) && z>=8){ // an event monster, idling (its own loop on every tile)
@@ -6204,10 +6236,11 @@ function drawMapCore(c, OV){ var GR=!!(OV && OV.ground), OL=!!(OV && OV.overlay)
     else if (q.k==="hc"){ g.fillStyle=HC_COL[q.L]; g.fillRect(x,y,z,z); g.fillStyle="#f3d88a"; var u3=z/30;
       g.fillRect(x+9*u3,y+5*u3,2*u3,20*u3); g.beginPath(); g.moveTo(x+11*u3,y+5*u3); g.lineTo(x+23*u3,y+9*u3); g.lineTo(x+11*u3,y+13*u3); g.fill();
       if (detail){ g.fillStyle="#fff"; numOk&&ctext(g,0,q.L,x+z*0.62,y+z*0.75); } }
-    else if (pixTiles() && z>=8 && valTile(q.k,0)){ var vh2=S.map.hit[q.id], vf2=vh2?Math.max(0,Math.min(1,(S.gt-vh2.at)/REGEN_R)):1, vv=((tx*7919+ty*104729)>>>0)%3, px0=Math.floor(x), py0=Math.floor(y);
-      g.imageSmoothingEnabled=false; g.drawImage(valTile(q.k,vv), px0, py0, Math.ceil(x+z)-px0, Math.ceil(y+z)-py0); g.imageSmoothingEnabled=true;
+    else if (pixTiles() && z>=8 && valTile(q.k,0)){ var vh2=S.map.hit[q.id], vf2=vh2?Math.max(0,Math.min(1,(S.gt-vh2.at)/REGEN_R)):1, vv=((tx*7919+ty*104729)>>>0)%3, px0=Math.floor(x), py0=Math.floor(y), vt2=valTile(q.k,vv);
+      kmSmooth(g, vt2.width>=64); g.drawImage(vt2, px0, py0, Math.ceil(x+z)-px0, Math.ceil(y+z)-py0); g.imageSmoothingEnabled=true;
       if (vf2<1){ g.fillStyle="rgba(236,228,206,.6)"; g.fillRect(x,y,z,Math.round(z*(1-vf2))); } // still refilling: the empty part is washed out
-      if (detail){ g.lineWidth=3; g.lineJoin="round"; g.miterLimit=2; g.strokeStyle="rgba(0,0,0,.6)"; numOk&&ctext(g,1,q.L,x+z/2,y+z/2+1); g.fillStyle="#fff"; numOk&&ctext(g,0,q.L,x+z/2,y+z/2+1); } }
+      if (detail && numOk && vt2.width>=64) kmValNum(g, x, y, z, q.L);
+      else if (detail){ g.lineWidth=3; g.lineJoin="round"; g.miterLimit=2; g.strokeStyle="rgba(0,0,0,.6)"; numOk&&ctext(g,1,q.L,x+z/2,y+z/2+1); g.fillStyle="#fff"; numOk&&ctext(g,0,q.L,x+z/2,y+z/2+1); } }
     else { var vh=S.map.hit[q.id], vf=vh?Math.max(0,Math.min(1,(S.gt-vh.at)/REGEN_R)):1, vcol=VTYPES[q.k].col;
       if (vf<1){ g.fillStyle=tileFade(vcol); g.fillRect(x,y,z,z); var vfh=Math.round(z*vf); g.fillStyle=vcol; g.fillRect(x,y+z-vfh,z,vfh); } else { g.fillStyle=vcol; g.fillRect(x,y,z,z); }
       if (detail){ g.fillStyle=(q.k==="desert"||q.k==="flat")?"rgba(0,0,0,.55)":"rgba(255,255,255,.8)"; numOk&&ctext(g,0,q.L,x+z/2,y+z/2+1); } }
@@ -17714,7 +17747,7 @@ function settingsSheet(){
     setRow('Style','',setSeg("uistyle","Style",[["new","New"],["old","Old"]],uiStyle()))+
     setNav("lang",'Language','<span translate="no">'+esc((I18N.langs[I18N.lang]||{}).name||"English")+'</span>'));
   h+=setGroup('Map',
-    setRow('Map tiles','',setSeg("pix-set","Map tiles",[["on","Pixel art"],["off","Plain"]],pixTiles()?"on":"off"))+
+    setRow('Map tiles','',setSeg("pix-set","Map tiles",[["on","Pixel art"],["hd","Detailed"],["off","Plain"]],!pixTiles()?"off":hdTiles()?"hd":"on"))+
     setRow('Level numbers','',setSwitch("nums-set","Level numbers",mapNums()))+
     setRow('Hide browser bars','In full-screen maps. Your browser shows a notice each time.',setSwitch("fsreal-set","Hide browser bars",!!S.fsReal))+
     setRow('Decorations','',setSeg("deco-mode","Decorations",[["show","Show all"],["under","Hide under"],["all","Hide all"]],decoMode()))+
@@ -17961,7 +17994,7 @@ document.addEventListener("click",function(e){
   if (act==="doff-set"){ S.decoOff=a.dataset.v==="on"; save(); lastSheet=""; renderSheet(); miniDirty=true; drawMap(); return; }
   if (act==="fsreal-set"){ S.fsReal=a.dataset.v==="on"; save(); lastSheet=""; renderSheet(); return; }
   if (act==="nums-set"){ S.mapNums=a.dataset.v==="on"; save(); lastSheet=""; renderSheet(); drawMap(); return; }
-  if (act==="pix-set"){ S.pixTiles=a.dataset.v==="on"; save(); lastSheet=""; renderSheet(); drawMap(); return; }
+  if (act==="pix-set"){ S.pixTiles=a.dataset.v!=="off"; S.mapHd=a.dataset.v==="hd"; kmFlush(); save(); lastSheet=""; renderSheet(); drawMap(); return; }
   if (act==="dpick"){ DPICK.on=!DPICK.on; a.setAttribute("aria-pressed", DPICK.on?"true":"false"); toastQ(DPICK.on?"Tap a decoration to see what it is and where it\u2019s placed":"Taps pick tiles again"); return; }
   if (act==="dpick-show"){ closeSheet(); MPOP.hide=false; selectTile(a.dataset.tile, true); return; }
   if (act==="deco-open"){ cosSync(); openSheet({kind:"deco", tile:a.dataset.tile}); return; }
