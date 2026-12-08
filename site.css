@@ -123,3 +123,6 @@ html[lang="ko"]{--display:"Noto Serif KR","Cinzel",serif;--body:"Noto Sans KR","
 html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
 html[lang^="zh"] *,html[lang="ja"] *,html[lang="ko"] *{letter-spacing:0!important;text-transform:none!important}
 html[lang^="zh"] body,html[lang="ja"] body,html[lang="ko"] body{line-height:1.8}
+
+/* the IboryTips link in the top bar: only where there is room (the footer has it too) */
+@media (max-width:760px){ .bar nav .tipsl{display:none} }
