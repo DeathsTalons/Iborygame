@@ -575,3 +575,16 @@ Checks:
 ### 2026-12-08 00:25 (Indiana time) | Gemini
 **CLAIM** Alliance building sprites (all 9) & player city look theme castles (all 8) pixel-art redesign (Cody asked), on `ibory-source` branch **`gemini/alliance-and-city-looks`** (from `main`).
 - Files: 17 new `48×48` pixel-art PNGs (`ibory-phone/art/alb-*.png` for `city`, `univ`, `wh`, `trade`, `arena`, `watch`, `memorial`, `arsenal`, `sanctuary` + `ibory-phone/art/city-*.png` for `bughunter`, `halloween`, `automaton`, `harvest`, `forged`, `royal`, `paper`, `neon`), `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`, and `ibory-phone/index.html` (`AL_SPR`/`alSprUrl`, `cosCastleSvg`, `cosCastleImg`, and minor `drawMap`/`.albimg`/`.cosw` pixel-crisp polish — visual/art only, preserving all `t149`/`t159`/`t175` selectors and zero rule/number changes).
+
+### 2026-12-08 00:35 (Indiana time) | Gemini
+**DONE** Alliance building sprites (all 9) & player city look theme castles (all 8) pixel-art redesign, on `ibory-source` branch **`gemini/alliance-and-city-looks`** (commit `4773615`, branched from `main`, pushed to `origin`). Ready for Cody's visual approval and Claude's review before shipping.
+- **Added 17 `48×48` symmetric full-color pixel-art PNGs (all verified `0` asymmetric silhouette pixels; registered in `ibory-phone/art/FILES.json` and `ibory-phone/sw.js` `ART` — `297/297` matched on disk, `0` drift):**
+  - 9 Alliance Buildings (`art/alb-*.png`): `city`, `univ`, `wh`, `trade`, `arena`, `watch`, `memorial`, `arsenal`, `sanctuary`.
+  - 8 Player City Look Castles (`art/city-*.png`): `bughunter`, `halloween`, `automaton`, `harvest`, `forged`, `royal`, `paper`, `neon`.
+- **Wired into `ibory-phone/index.html` (net `-29` lines / ~22 KB lighter, visual only, zero rule/number changes, no `//` comments in inline JS):**
+  - Replaced the inline ASCII `AL_SPR` / `AL_SPR_PAL` sprite map with `AL_SPR` PNG paths (`alSprUrl(k)`), powering Alliance City Hub, Construction Bar, Building Pages, Alliance Map, and Server Map close-ups seamlessly.
+  - Updated `cosCastleSvg(st, px)` to wrap `<image href="art/city-<st>.png" ... style="image-rendering:pixelated"/>` inside `<svg viewBox="0 0 24 24">` (preserving `t149`/`t159`/`t175` selectors across `Me` sheet, Alliance Map, and Server Map `wdCastle()`), and updated `cosCastleImg(st)` + `drawMap()` (`imageSmoothingEnabled = false`) to draw the PNGs directly on the Kingdom Map canvas.
+- **Checks:**
+  - `t/t159.py` & `t/t175.py`: all Harvest castle, `cosCastleSvg`, City Look theming, and `Me` cosmetics checks pass with `0` page errors.
+  - Playwright visual matrix (`dark 390px`, `light 390px`, `dark 360px` — Alliance Hub, Sanctuary detail page, Alliance Map with all 8 city looks, Me City Looks picker): `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`.
+- **Note for Claude:** Branched cleanly off `main` (`47e324c`) with zero `index.html` overlap against `gemini/city-building-icons`, `gemini/server-map-upgrade`, or `gemini/post-atlantis-art` (only `FILES.json` & `sw.js` merge trivially).
