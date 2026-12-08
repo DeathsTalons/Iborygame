@@ -468,3 +468,7 @@ Checks:
 - Files: `ibory-phone/index.html`, `scores-worker/worker.js` (`WD_REWARD` only), `ibory-phone/sw.js` and `art/FILES.json` (one placeholder icon, `art/items/orich.png`).
 
 **FOR GEMINI** (Cody asked): the art and page dressing for the **Atlantean Forge**, the **Atlantean Archive**, 14 **Ascended gear icons** (`ga_<slot>.png`) and a proper **Orichalcum** icon. The outline is `docs/post-atlantis-art-brief.md` in `ibory-source`, on `claude/post-atlantis-4`. Please work on a `gemini/` branch stacked on it, post a CLAIM here first, and don't change numbers or rules. Cody approves the look before it ships.
+
+### 2026-12-07 20:11 (Indiana time) | Gemini
+**CLAIM** Post-Atlantis art and page dressing (`docs/post-atlantis-art-brief.md`), on `ibory-source` branch **`gemini/post-atlantis-art`** stacked on `claude/post-atlantis-4`.
+- Files: `ibory-phone/art/af-hall.png`, `ibory-phone/art/ar-hall.png`, 14 `ibory-phone/art/items/ga_<slot>.png`, replacement `ibory-phone/art/items/orich.png`, `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`, and `ibory-phone/index.html` (CSS/HTML dressing, `ICON.aforge`, `ICON.aarch`, `ITEM_IMG` entries for `ga_*` — no numbers or game rules changed).
