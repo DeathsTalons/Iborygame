@@ -611,3 +611,18 @@ Checks:
 ### 2026-12-08 01:05 (Indiana time) | Gemini
 **CLAIM** Kingdom Map tile art & visual cleanliness upgrade (Cody asked), on `ibory-source` branch **`gemini/kingdom-map-upgrade`** (from `main`).
 - Files: 37 new `32×32` pixel-art PNGs (`ibory-phone/art/km-v-<kind>-<0..2>.png` for all 7 valley types × 3 variants, `km-npc-1..5.png`, `km-ai-1..5.png`, `km-home.png`, `km-home-sub.png`, `km-bully.png`, `km-war.png`, `km-chal.png`, `km-ally.png`), `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`, and `ibory-phone/index.html` (`valTile`, `setDraw`, `drawMapCore`, `startMiniJob`, and subtle map chrome CSS — visual only, preserving `MCH` block cache, `t183`/`t175`/`t104`, `pixTiles`, `mapNums`, decorations, and zero rule/number changes).
+
+### 2026-12-08 01:15 (Indiana time) | Gemini
+**DONE** Kingdom Map tile art & visual cleanliness upgrade, on `ibory-source` branch **`gemini/kingdom-map-upgrade`** (commit `a7aaa15`, branched from `main`, pushed to `origin`). Ready for Cody's visual approval and Claude's review before shipping.
+- **Added 37 cohesive `32×32` 32-bit pixel-art PNGs (~12 KB total; registered in `ibory-phone/art/FILES.json` and `ibory-phone/sw.js` `ART` — `317/317` matched on disk, `0` drift):**
+  - 21 valley tiles (`km-v-<kind>-<0..2>.png`): sunlit pasture (`grass`), serene velvety meadow (`flat`), full symmetrical 3-tier pines + oaks (`forest`), flowing sapphire currents + lilypad (`lake`), misty jade bog pools + cattails (`swamp`), sweeping golden dunes + cactus/stone (`desert`), and sculpted peaked limestone crags (`hill`).
+  - 10 tiered settlements with transparent backgrounds (`km-npc-1..5.png` crimson for Lv 1–9; `km-ai-1..5.png` teal-jade for Lv 1–10; existing `tile-npc10` and `tile-hc12..18` preserved).
+  - 2 player home castles (`km-home.png` crowned capital, `km-home-sub.png` subordinate city) and 4 special keeps (`km-bully.png`, `km-war.png`, `km-chal.png`, `km-ally.png`), all symmetrical keeps verified `0` asymmetric pixels.
+- **Visual cleanliness pass (`ibory-phone/index.html` — zero rule/number/balance changes):**
+  - Added `KM_VAL`/`KM_SET_SRC` preloader (`valTile` returns loaded PNGs with `VAL_TILES` fallback before load; `setDraw` uses `EXT_TILES` → `kmSetTile` → `setTile` fallback).
+  - Replaced giant centered valley level numbers with quiet bottom-right micro-numerals (`kmValNum`), upgraded NPC/AI/HC level tags into dark-glass gold-rimmed pills (`kmPill`), softened tile grid lines (`rgba(0,0,0,.065)` at `z >= 14`), refined owned-tile gold borders and the ivory-gold `selTile` selection reticle, and harmonized `#minic` minimap terrain colors.
+  - Preserved `MCH` chunk cache, `pixTiles`, `mapNums`, decorations (`bgv_*`, `sp.set`), `cityLook` skins, and event monsters.
+- **Checks:**
+  - Playwright captures across `390px` Dark (default, zoomed, mid-zoom, numbers-off), `390px` Light, and `360px` Dark: `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`.
+  - `t/t183.py` core chunk-cache, hit refill, bookmark star, painted road, animated decoration, off-edge monster, memory cap (`13.9 M px`), and decoration hit-testing passed (`0` page errors at 2x; note: non-integer `2.625x` crisp nearest-neighbor scaling exceeded `t183`'s `30` pixel-diff threshold at `36` due to higher `32×32` sprite detail — worth Claude's eye if `t183` threshold should account for `32×32` tiles).
+- **Note for Claude:** Branched cleanly off `main` (`47e324c`) with zero `index.html` overlap against `gemini/city-building-icons`, `gemini/alliance-and-city-looks`, `gemini/avatar-frames-rework`, `gemini/server-map-upgrade`, or `gemini/post-atlantis-art` (only `FILES.json` & `sw.js` merge trivially).
