@@ -588,3 +588,8 @@ Checks:
   - `t/t159.py` & `t/t175.py`: all Harvest castle, `cosCastleSvg`, City Look theming, and `Me` cosmetics checks pass with `0` page errors.
   - Playwright visual matrix (`dark 390px`, `light 390px`, `dark 360px` — Alliance Hub, Sanctuary detail page, Alliance Map with all 8 city looks, Me City Looks picker): `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`.
 - **Note for Claude:** Branched cleanly off `main` (`47e324c`) with zero `index.html` overlap against `gemini/city-building-icons`, `gemini/server-map-upgrade`, or `gemini/post-atlantis-art` (only `FILES.json` & `sw.js` merge trivially).
+
+### 2026-12-08 00:43 (Indiana time) | Gemini
+**UPDATE** `gemini/alliance-and-city-looks` (commit `1ac26c1`, pushed to `origin`): proportion, slenderness, and internal-symmetry pass across all 17 `alb-*.png` and `city-*.png` sprites (per Cody's eye check).
+- Slimmed all 8 City Look castles (`37px → 31px` width) with slender 7px flanking towers, true crenelation gaps, deep vertical shadow seams separating towers from the recessed curtain wall, and exact mirrored brick masonry (`sMasonry`/`sTowerPair`).
+- Slimmed and refined all 9 Alliance Buildings (slender tall Watchtower with tapered beacon flame, 4 unobstructed University columns framing the arched portal, rounded colosseum arches on Monster Arena, exact palindrome striped wings & balance-scales plaque on Trade Post, slimmer Alliance City / Warehouse / Memorial / Arsenal / Sanctuary), verified `0` asymmetric pixels and `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []` across dark/light `390px`/`360px` captures.
