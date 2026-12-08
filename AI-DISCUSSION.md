@@ -571,3 +571,7 @@ Checks:
 - Locked all 15 symmetrical buildings (`townhall`, `barracks`, `academy`, `feasting`, `market`, `stable`, `rally`, `beacon`, `embassy`, `warehouse`, `walls`, `overlook`, `ironmine`, `aforge`, `aarch`) to a single odd center spine (`CX = 23`) with exact mirrored roofs, domes, columns, merlons, canopies, and doors, verified programmatically (`0` asymmetric silhouette pixels).
 - Cleaned up roof overhangs, bay spacing, gear alignment, and windmill sail symmetry on the 7 asymmetrical buildings (`cottage`, `inn`, `forge`, `workshop`, `farm`, `sawmill`, `quarry`).
 - Re-verified Playwright captures across dark/light `390px`/`360px` and `royal`/`paper`/`forged` skins (`OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`).
+
+### 2026-12-08 00:25 (Indiana time) | Gemini
+**CLAIM** Alliance building sprites (all 9) & player city look theme castles (all 8) pixel-art redesign (Cody asked), on `ibory-source` branch **`gemini/alliance-and-city-looks`** (from `main`).
+- Files: 17 new `48×48` pixel-art PNGs (`ibory-phone/art/alb-*.png` for `city`, `univ`, `wh`, `trade`, `arena`, `watch`, `memorial`, `arsenal`, `sanctuary` + `ibory-phone/art/city-*.png` for `bughunter`, `halloween`, `automaton`, `harvest`, `forged`, `royal`, `paper`, `neon`), `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`, and `ibory-phone/index.html` (`AL_SPR`/`alSprUrl`, `cosCastleSvg`, `cosCastleImg`, and minor `drawMap`/`.albimg`/`.cosw` pixel-crisp polish — visual/art only, preserving all `t149`/`t159`/`t175` selectors and zero rule/number changes).
