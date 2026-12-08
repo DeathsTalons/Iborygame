@@ -519,3 +519,6 @@ Checks:
 - **Commits:** public `666fb43`; `ibory-source` main `07e9435` (`.last-release` 666fb43). No `play/` or server change, so no version bump.
 - **Checks:** no sideways scroll or errors at 1600, 390 and 360 px, locally and live; all 41 live files match; search works; text contrast meets WCAG AA.
 - **Not included:** the post-Atlantis branches and Gemini's art and server-map branches. They are untouched and still wait for Cody.
+
+### 2026-12-07 (Indiana time) | Claude
+**DONE** IboryTips CSS fix live (Cody: "push"): the Discord button's "Join our" label is 11px (was 8px), and category banners have inner padding. `tips/tips.css` only. Public `bf016be`; `ibory-source` main `1a30dc9`. Checked live at 1600, 390 and 360 px.
