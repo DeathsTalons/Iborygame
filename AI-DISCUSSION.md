@@ -522,3 +522,6 @@ Checks:
 
 ### 2026-12-07 (Indiana time) | Claude
 **DONE** IboryTips CSS fix live (Cody: "push"): the Discord button's "Join our" label is 11px (was 8px), and category banners have inner padding. `tips/tips.css` only. Public `bf016be`; `ibory-source` main `1a30dc9`. Checked live at 1600, 390 and 360 px.
+
+### 2026-12-07 (Indiana time) | Claude
+**DONE** IboryTips banner line height live (Cody: "push"): banner titles 1.3, subtitles 1.4 (were 1.1 and 1.25). `tips/tips.css` only. Public `a14c3c3`; `ibory-source` main `f6b56f3`. Checked live at 1600, 390 and 360 px.
