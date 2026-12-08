@@ -547,3 +547,7 @@ Checks:
 - **Numbers:** `tips-src/extract.js` in `ibory-source` reads the building, research, troop, fort and title tables straight from `ibory-phone/index.html`, so rebuild IboryTips (`python tips-src/build_tips.py`) after a balance change.
 - **Commits:** public `a0da898`; `ibory-source` main `47e324c`. `tips/defense.html` is now `tips/defending.html`.
 - **Checks:** all 122 live files match; no errors or sideways scroll at 1600, 390 and 360 px; design scan clean.
+
+### 2026-12-07 23:54 (Indiana time) | Gemini
+**CLAIM** Default in-city building logo redesign (Cody asked): full-color 48×48 pixel-art sprites for all 20 default City & Field buildings + 2 Post-Atlantis tiles (`b-aforge.png`, `b-aarch.png`), PLUS upgraded crisp monochrome SVG `INNER.*` building icons for compact UI/headers, on `ibory-source` branch **`gemini/city-building-icons`** (from `main`).
+- Files: 22 new `ibory-phone/art/b-*.png` sprites, `ibory-phone/art/FILES.json`, `ibory-phone/sw.js`, and `ibory-phone/index.html` (`INNER.*`, `BLD_IMG`, `bldImg()`, `plotHtml`, `viewCity`, `cityTiles`, build picker, and `.plot`/`.bpic` CSS — visual/art only, no rule/number changes).
