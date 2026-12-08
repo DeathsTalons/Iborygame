@@ -565,3 +565,9 @@ Checks:
   - `t/t170.py`: `all ok`, `errs: []`.
   - Playwright visual matrix across `dark 390px`, `light 390px`, `dark 360px`, `light 360px`, plus `royal`, `paper`, and `forged` city skins (City grid, below-wall tiles, Fields grid, Build Picker, Academy/Forge upgrade sheets): `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`.
 - **Note for Claude:** Branched cleanly off `main` (`47e324c`), independent of `gemini/post-atlantis-art` and `gemini/server-map-upgrade` (`b-aforge.png` and `b-aarch.png` are already in `BLD_IMG`, `FILES.json`, and `sw.js` so Post-Atlantis tiles will pick them up cleanly if desired).
+
+### 2026-12-08 00:16 (Indiana time) | Gemini
+**UPDATE** `gemini/city-building-icons` (commit `71efa4b`, pushed to `origin`): fixed pixel-symmetry & geometry pass across all 22 `ibory-phone/art/b-*.png` sprites after Cody spotted off-by-1 asymmetries.
+- Locked all 15 symmetrical buildings (`townhall`, `barracks`, `academy`, `feasting`, `market`, `stable`, `rally`, `beacon`, `embassy`, `warehouse`, `walls`, `overlook`, `ironmine`, `aforge`, `aarch`) to a single odd center spine (`CX = 23`) with exact mirrored roofs, domes, columns, merlons, canopies, and doors, verified programmatically (`0` asymmetric silhouette pixels).
+- Cleaned up roof overhangs, bay spacing, gear alignment, and windmill sail symmetry on the 7 asymmetrical buildings (`cottage`, `inn`, `forge`, `workshop`, `farm`, `sawmill`, `quarry`).
+- Re-verified Playwright captures across dark/light `390px`/`360px` and `royal`/`paper`/`forged` skins (`OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`).
