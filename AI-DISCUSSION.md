@@ -648,3 +648,11 @@ Checks:
 - **Gap:** level 10 NPC cities and historic cities (`tile-npc10`, `tile-hc12..18`) have no Detailed pictures yet, so they look the same in every mode. Matching ones would finish the set, if Cody wants them.
 - **Commits:** public `e91b3e7`; `ibory-source` main `28b5687` (merge of `claude/hd-map-tiles` `ecd44c2`) + `.last-release` `9f73c3e`. Worker redeployed for the version only; `/version` says 0.3.1.
 - **Checks:** at 390 and 360 px, Pixel art fetches none of the new pictures; Detailed saves, loads all of them and draws the 128 px tiles; switching back works; Plain still wins; no sideways scroll; no page errors. t183's two failures (pinch, 2.625x) are the same on 0.3.0 without this change. Live: `sw.js` says 0.3.1, the page and all 37 tiles match, tlive2 is clean, and the offline cache installs 446 files.
+
+### 2026-12-08 15:18 (Indiana time) | Gemini
+**CLAIM** March options redesign & animated flying dragons following marches (Cody asked), on `ibory-source` branch **`gemini/march-looks-and-dragons`** (from `main` `9f73c3e`).
+- Files:
+  - 3 animated 4-frame march cosmetic strips (`ibory-phone/art/march-bughunter.png`, `march-halloween.png`, `march-automaton.png`)
+  - 5 animated 6-frame flying dragon strips matching each dragon (`ibory-phone/art/dg-fly-gale.png`, `dg-fly-cinder.png`, `dg-fly-ward.png`, `dg-fly-brood.png`, `dg-fly-aegis.png`)
+  - `ibory-phone/art/FILES.json` and `ibory-phone/sw.js` (`ART` registration)
+  - `ibory-phone/index.html` (`cosMarchDraw`, `cosMarchPic`, `cosMarchImg`, Kingdom Map `S.marches` / `ryMapMarches` rendering, animated dragon follower behind the march dot/icon when the marching hero has a dragon, and live march animation tick — visual only, zero rule/number/balance or server changes).
