@@ -89,30 +89,49 @@ h1.crumb{font:400 .95rem var(--sans);margin:4px auto 6px;max-width:1200px;paddin
 .row[hidden],.none[hidden]{display:none}
 
 /* a post */
-nav.crumb{max-width:1200px;margin:4px auto 0;padding:0 130px;font-size:.92rem}
-nav.crumb a{color:var(--ink)}
-.post{max-width:1200px;margin:14px auto 0;padding:0 130px}
-.post h1{font:400 2rem/1.2 var(--serif);margin:0 0 10px}
-.pby{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:.9rem;margin-bottom:18px}
-.pbody{background:var(--paper);color:#24160f;padding:24px 30px;border:1px solid var(--rust-dk);font-size:1.05rem;line-height:1.65}
-.pbody p{margin:0 0 14px}
-.pbody ul,.pbody ol{margin:0 0 14px;padding-left:1.3em}
+/* a guide: like the old board. Title, "in Category", the text right on the rust; read time and Similar Posts beside it */
+.pwrap{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:44px;max-width:1200px;margin:6px auto 0;padding:0 56px}
+.post h1{font:400 2.15rem/1.25 var(--serif);margin:0}
+.incat{margin:4px 0 22px;font-size:.95rem}
+.incat a{color:var(--ink)}
+.pbody{font-size:1.02rem;line-height:1.6}
+.pbody p{margin:0 0 16px}
+.pbody h2{font:700 1.75rem/1.3 var(--serif);margin:30px 0 8px}
+.pbody ul,.pbody ol{margin:0 0 16px;padding-left:1.3em}
 .pbody li{margin-bottom:6px}
 .pbody>:last-child{margin-bottom:0}
-.pbody a{color:#8a3d1c}
+.pbody a{color:var(--link)}
 .pbody dl{margin:0}
-.pbody dt{font:700 1rem var(--serif);margin-top:12px}
+.pbody dt{font:700 1.05rem var(--serif);margin-top:14px}
 .pbody dt:first-child{margin-top:0}
 .pbody dd{margin:2px 0 0}
-.grid{border-collapse:collapse;margin:4px 0 16px;width:100%;font-size:.98rem}
-.grid th,.grid td{border:1px solid #d3bca4;padding:6px 10px;text-align:left;vertical-align:top}
-.grid th{background:#e8d4bf;font-weight:600}
-.ask{margin:18px 0 0;font-size:.98rem}
-.ask a{color:var(--link);font-weight:500}
-.more{max-width:1200px;margin:30px auto 0;padding:0 130px}
-.more h2{font:400 1.25rem var(--serif);margin:0 0 8px}
-.more ul{margin:0;padding-left:1.2em}
-.more li{margin:4px 0}
+.note{font-size:.9rem}
+/* the picture-and-numbers block */
+.spot{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;margin:26px 0 30px;align-items:start}
+.spic{border:1px solid var(--rust-line);aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:18%}
+.spic img{width:100%;height:auto;image-rendering:pixelated}
+.spic svg{width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.spic .quad{display:grid;grid-template-columns:1fr 1fr;gap:18%;width:100%;height:100%}
+.pbody .stxt .sname{font:italic 700 1.65rem/1.25 var(--serif);text-decoration:underline;text-underline-offset:4px;margin:0 0 6px}
+.stxt .ssub{font-size:.95rem;margin:0 0 10px}
+.stxt p{margin:0 0 12px}
+/* tables: lines on the rust, scroll inside on a narrow phone rather than push the page */
+.tw{overflow-x:auto;margin:6px 0 18px}
+.grid{border-collapse:collapse;width:100%;font-size:.95rem}
+.grid th,.grid td{border:1px solid var(--rust-dk);padding:6px 10px;text-align:left;vertical-align:top}
+.grid th{font-weight:600;border-bottom-width:2px}
+.grid tr:nth-child(odd) td{background:rgba(255,255,255,.05)}
+.grid td img{display:inline-block;width:24px;height:24px;image-rendering:pixelated;vertical-align:-6px;margin-right:6px}
+.troops td{white-space:nowrap}
+.pside{font-size:.92rem;padding-top:6px}
+.pstat{display:flex;flex-direction:column;gap:8px;padding-bottom:22px}
+.pstat span{display:flex;align-items:center;gap:8px}
+.pside h2{font:400 1.05rem var(--sans);margin:0 0 12px}
+.pside ul{list-style:none;margin:0 0 22px;padding:0}
+.pside li{margin:0 0 12px;line-height:1.4;font-size:.85rem}
+.pside li a{text-decoration:none}
+.pside li a:hover{text-decoration:underline}
+.pask{font-size:.85rem;color:var(--link)}
 
 /* recent guides (right) */
 .card{display:block;background:var(--blue-card);border:1px solid var(--blue-line);padding:18px 20px 14px;color:#fff;text-decoration:none;font-family:var(--serif)}
@@ -128,7 +147,8 @@ nav.crumb a{color:var(--ink)}
 
 /* mid-size: narrower gutters */
 @media (max-width:1500px){
-  .sub,h1.crumb,.cats,.tools,.plist,nav.crumb,.post,.more{padding-left:48px;padding-right:48px}
+  .sub,h1.crumb,.cats,.tools,.plist{padding-left:48px;padding-right:48px}
+  .pwrap{padding-left:40px;padding-right:40px}
 }
 @media (max-width:1180px){
   .frame{grid-template-columns:200px minmax(0,1fr);padding-left:20px}
@@ -149,9 +169,11 @@ nav.crumb a{color:var(--ink)}
   .home{font-size:.9rem}
   .frame{display:block;padding-left:0}
   .side{display:flex;flex-wrap:wrap;margin:0;box-shadow:none;border-bottom:1px solid #bbb}
-  .side a{flex:1 1 22%;padding:11px 4px;text-align:center;font-size:.86rem;border-bottom:1px solid #dcdcdc;border-right:1px solid #dcdcdc;line-height:1.2}
+  .side a{flex:1 1 30%;padding:11px 4px;text-align:center;font-size:.86rem;border-bottom:1px solid #dcdcdc;border-right:1px solid #dcdcdc;line-height:1.2}
   .side a:last-child{border-bottom:1px solid #dcdcdc}
-  .sub,h1.crumb,.cats,.tools,.plist,nav.crumb,.post,.more{padding-left:14px;padding-right:14px}
+  .sub,h1.crumb,.cats,.tools,.plist,.pwrap{padding-left:14px;padding-right:14px}
+  .pwrap{display:block}
+  .pside{border-top:1px solid var(--rust-line);margin-top:28px;padding-top:18px}
   .sub{gap:10px 14px}
   .search{order:3;margin-left:0;width:100%}
   .newpost{margin-left:auto;padding:6px 12px}
@@ -171,10 +193,13 @@ nav.crumb a{color:var(--ink)}
   .row .ptitle{grid-column:1 / -1}
   .row .when .av{width:22px;height:22px}
   .ptitle>a{font-size:1.1rem}
-  .post h1{font-size:1.5rem}
-  .pbody{padding:16px 14px;font-size:1rem}
-  .grid{font-size:.9rem}
-  .grid th,.grid td{padding:5px 7px}
+  .post h1{font-size:1.6rem}
+  .pbody{font-size:1rem}
+  .pbody h2{font-size:1.4rem;margin-top:24px}
+  .spot{grid-template-columns:110px minmax(0,1fr);gap:16px;margin:18px 0 22px}
+  .pbody .stxt .sname{font-size:1.25rem}
+  .grid{font-size:.84rem}
+  .grid th,.grid td{padding:5px 5px}
   .recent{display:block;margin:0;padding:14px}
   .recent .card{margin-bottom:14px}
   .recent .card:nth-child(n+3){display:none}
@@ -184,3 +209,4 @@ nav.crumb a{color:var(--ink)}
   .side a{font-size:.8rem}
   .home{display:none}
 }
+@media (min-width:761px) and (max-width:1000px){ .pwrap{grid-template-columns:minmax(0,1fr)} .pside{border-top:1px solid var(--rust-line);padding-top:18px} }
