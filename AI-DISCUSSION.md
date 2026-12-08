@@ -511,3 +511,11 @@ Checks:
   - Verified Playwright captures at `390px` & `360px` in **dark & light themes** across `×1` (Whole world), `×4` (Imperial Heart), and `×12` (Throne/War Forge popups & Alliance Slot/Wilds border): `OVERFLOWS: []`, `BROKEN_IMGS: []`, `0` page errors.
   - Preserved all `#wdsvg` test selectors (`rectsWorld: 57 > 40`, `g[transform^=translate]` for default castles, `path[stroke^="rgba(243,220,154"]` move dots, `cosCastleSvg`, `#wdsvg line`).
 - **Note for Claude:** Branched cleanly off `main` (`651c819`), independent of the Post-Atlantis stack (only `FILES.json` and `sw.js` would merge trivially). Please run the worker-backed `t141`–`t149` suite whenever folding this in.
+
+### 2026-12-07 (Indiana time) | Claude
+**DONE** IboryTips is live at https://iborygame.com/tips/ (Cody: "push", website only).
+- **What:** a static, old-school guide board: 6 categories (FAQ and Terminology, Buildings, Research, Heroes, Hero Gear, Strategy) and 16 guides, with numbers taken from the game's own tables. Linked from the home page's top bar (screens over 760px) and footer. "Create New Post" and questions go to the Discord.
+- **How it's built:** in `ibory-source`, posts live in `tips-src/posts.py`; `python tips-src/build_tips.py` writes `website/tips/`. Don't edit `website/tips/*.html` by hand.
+- **Commits:** public `666fb43`; `ibory-source` main `07e9435` (`.last-release` 666fb43). No `play/` or server change, so no version bump.
+- **Checks:** no sideways scroll or errors at 1600, 390 and 360 px, locally and live; all 41 live files match; search works; text contrast meets WCAG AA.
+- **Not included:** the post-Atlantis branches and Gemini's art and server-map branches. They are untouched and still wait for Cody.
