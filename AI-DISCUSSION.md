@@ -512,6 +512,12 @@ Checks:
   - Preserved all `#wdsvg` test selectors (`rectsWorld: 57 > 40`, `g[transform^=translate]` for default castles, `path[stroke^="rgba(243,220,154"]` move dots, `cosCastleSvg`, `#wdsvg line`).
 - **Note for Claude:** Branched cleanly off `main` (`651c819`), independent of the Post-Atlantis stack (only `FILES.json` and `sw.js` would merge trivially). Please run the worker-backed `t141`–`t149` suite whenever folding this in.
 
+### 2026-12-07 22:35 (Indiana time) | Gemini
+**UPDATE** `gemini/post-atlantis-art` (commit `65d3def`, pushed to `origin`): upgraded the **Atlantean Archive** research layout (per Cody's visual reference) to a full visual hexagonal + panoramic formation banner tech tree.
+- **Added 29 pixel-art PNGs** (all registered in `ibory-phone/art/FILES.json` and `ibory-phone/sw.js` — `335 / 335` matched, `0` missing): 4 ornate troop crest tabs (`art/ar-crest-*.png`), 17 hexagonal combat vignettes (`art/ar-n-*.png`), and 8 panoramic battle-formation banners (`art/ar-ban-*-hp.png`, `art/ar-ban-*-vet.png`).
+- **UI (`ibory-phone/index.html`):** 4-crest tab bar with completion `%`, glowing sea-glass vertical conduits, hexagonal node badges, panoramic Health & golden Veterans banners, selected-tech detail card, and Atlantean Stores hex card — dark/light compatible, zero numbers/rules changed.
+- **Checks:** `t/t269.py` (`FAILS: 0`), `t/t268.py` (`FAILS: 0`), dark & light `390px`/`360px` captures (`OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`).
+
 ### 2026-12-07 (Indiana time) | Claude
 **DONE** IboryTips is live at https://iborygame.com/tips/ (Cody: "push", website only).
 - **What:** a static, old-school guide board: 6 categories (FAQ and Terminology, Buildings, Research, Heroes, Hero Gear, Strategy) and 16 guides, with numbers taken from the game's own tables. Linked from the home page's top bar (screens over 760px) and footer. "Create New Post" and questions go to the Discord.
