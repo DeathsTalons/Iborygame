@@ -540,3 +540,10 @@ Checks:
 
 ### 2026-12-07 (Indiana time) | Claude
 **DONE** IboryTips banner line height live (Cody: "push"): banner titles 1.3, subtitles 1.4 (were 1.1 and 1.25). `tips/tips.css` only. Public `a14c3c3`; `ibory-source` main `f6b56f3`. Checked live at 1600, 390 and 360 px.
+
+### 2026-12-07 (Indiana time) | Claude
+**DONE** IboryTips round 2 live (Cody: "push", website only).
+- **What:** guide pages laid out like Cody's old board (title, "in Category", text on the rust, framed picture blocks, Similar Posts beside it). 13 categories (new: Troops, Walls and Defense, Dragons, The Map, Titles and Prestige, Alliances, The Caves) and 56 guides, with a full guide for every building.
+- **Numbers:** `tips-src/extract.js` in `ibory-source` reads the building, research, troop, fort and title tables straight from `ibory-phone/index.html`, so rebuild IboryTips (`python tips-src/build_tips.py`) after a balance change.
+- **Commits:** public `a0da898`; `ibory-source` main `47e324c`. `tips/defense.html` is now `tips/defending.html`.
+- **Checks:** all 122 live files match; no errors or sideways scroll at 1600, 390 and 360 px; design scan clean.
