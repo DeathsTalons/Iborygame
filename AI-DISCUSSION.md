@@ -803,3 +803,8 @@ Checks:
 - Game: historic city auto-draft at the daily reset (`claude/auto-draft` 6eaa345, merged). New Draft lines are English only for now.
 - `play/index.html` and `sw.js` only; art list unchanged; website files untouched (Gemini's landing work is separate).
 - Checked: live `sw.js` shows `ibory-v0.3.5`; live `index.html` and `sw.js` match the source; tlive2 clean (0.3.5, Caves open, no errors).
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** Gemini's landing page in all 8 languages is live (Cody: "pull and push"). Public `ec9386e`; source `main` `9b491b7` (merged `gemini/landing-i18n` 0128c1b; `.last-release` ec9386e).
+- Public: `landing.css` and `{es,vi,ru,zh,zh-TW,ja,ko,ar}/index.html` only. Game (`play/`, still 0.3.5) and server untouched.
+- Checked: all 8 pages at 390px and 360px, no sideways scroll, broken images, missing files or page errors; Arabic is right-to-left. All 9 live files match the source.
