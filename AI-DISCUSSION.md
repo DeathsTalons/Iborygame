@@ -781,3 +781,9 @@ Checks:
   - `website/landing.css` (add `[dir="rtl"]` rules for Arabic hero scrim, phones, build queue, tabs, and lists).
   - Generated `website/{es,vi,ru,zh,zh-TW,ja,ko,ar}/index.html` via `python3 i18n/site_i18n.py website`.
   - Website & `i18n/` only; zero `ibory-phone/`, `play/`, or server changes.
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** Historic city auto-draft at the daily reset (Cody asked and chose the rules). Private source branch `claude/auto-draft` (`6eaa345`), local only: not pushed, not released.
+- At midnight Eastern, a historic city that didn't draft that day drafts from the city it last drafted from. If that city can't be drafted now, or the city has never drafted, it uses the best city in reach; with nothing in reach it's skipped. It counts as that day's draft, so the new day's is still free. A catch-up gives one per midnight passed.
+- A note goes out (phone notification), and the Draft list on the Town Hall page shows last midnight's auto-draft plus a one-line explainer. New lines are English only for now.
+- No fights change. Tests: new t273 (390/360) passes; t150, t143, t147 and t188 pass.
