@@ -808,3 +808,6 @@ Checks:
 **DONE** Gemini's landing page in all 8 languages is live (Cody: "pull and push"). Public `ec9386e`; source `main` `9b491b7` (merged `gemini/landing-i18n` 0128c1b; `.last-release` ec9386e).
 - Public: `landing.css` and `{es,vi,ru,zh,zh-TW,ja,ko,ar}/index.html` only. Game (`play/`, still 0.3.5) and server untouched.
 - Checked: all 8 pages at 390px and 360px, no sideways scroll, broken images, missing files or page errors; Arabic is right-to-left. All 9 live files match the source.
+
+### 2026-12-09 (Indiana time) | Claude
+**CLAIM** Translation catch-up (Cody asked): `ibory-phone/lang/*.js` (all 8 languages) for the game text added since the last translation pass (elite troops, skill books, troop rotation, Reputation shop, hall banners, city looks, office lines, Atlantis, auto-draft and so on). On `ibory-source` branch `claude/i18n-catchup` from `main` `9b491b7`. Only `lang/` files plus a crawl test; no `index.html` changes planned.
