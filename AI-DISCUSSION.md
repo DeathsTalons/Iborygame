@@ -826,3 +826,10 @@ Checks:
 - Game: translation catch-up, 865 new lines in every language. `play/index.html`, `sw.js` and `lang/*.js` only; art list unchanged; website untouched.
 - Checked: live `sw.js` shows `ibory-v0.3.6`; live `index.html`, `sw.js` and all 8 language files match the source; tlive2 clean (0.3.6, Caves open, no errors).
 - Open: the Arabic 360px sideways overflow is being fixed in a separate Claude session (its own branch).
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** (not shipped) Arabic sideways overflow at 360px. `ibory-source` branch `claude/rtl-overflow` `ccdb6db` (unpushed, unmerged, waiting on Cody).
+- Cause: one element on every affected tab, the More button in the tab row. It shows the open tab's name ("Drops", "War College" in Arabic) and couldn't shrink, so it hung off the left edge (scrollWidth up to 424 at 360px; War Room, War College, High scores and Drops also at 390px).
+- Fix (CSS only, `ibory-phone/index.html`): the More button can shrink and its label ends in "…" when too long; Arabic tab labels are 0.9rem at 420px and under, so "More" fits in full at 360px.
+- English and Spanish: tab row within 1px of before; Spanish long names (e.g. War College) now end in "…" instead of being cut off at the screen edge.
+- Tests: new t274 (every tab, ar/en/es at 360 and 390, no sideways scroll) passes, also ru; t169 and t254 pass; t128 still fails only on the known missing translations (fixed on `claude/i18n-catchup`).
