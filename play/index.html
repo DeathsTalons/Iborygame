@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ibory</title>
 <script id="i18n">
-window.IBORY_V="0.3.4";
+window.IBORY_V="0.3.5";
 try { if (localStorage.getItem("ibory-style")==="old") document.documentElement.setAttribute("data-style","old"); } catch(e){} /* 0.2.161: Settings, Style: Old turns the Ledger look off */
 /* ---------- translations (0.2.7) ----------
    The game is written in English. When another language is picked (Settings, Language), this runtime translates what is on
@@ -2370,7 +2370,7 @@ html:where(:not([data-style=old])) :is(.mhall,.qprog,.qln,.qfin,.actile,.wcnext,
 <script type="text/x-ibory" id="ibory-main">
 (function(){
 "use strict";
-var APP_VERSION = "0.3.4";
+var APP_VERSION = "0.3.5";
 var SITE_URL = "https://iborygame.com"; // 0.1.258: the website (landing page, privacy policy, account page); the game lives at SITE_URL/play/
 var HERO_ATK_DIV = 200; // battle rules (0.1.249): a hero's Attack adds +0.5% troop attack per point (the classic rules were +1%: 100)
 var DISCORD_URL = "https://discord.gg/H8gErENmWe";
@@ -2547,14 +2547,22 @@ function draftOpts(c){ return draftTargets(c).map(function(q){ var tk=draftTake(
 var DRAFT_SHOW=40, DRAFT_PICK={}; // historic city id -> the NPC tile picked in the Draft list
 function draftPick(c){ var os=draftOpts(c), id=DRAFT_PICK[c.id]; return os.filter(function(o){ return o.q.id===id; })[0] || os[0] || null; }
 function draftTakeText(tk){ return U.map(function(u,i){ return tk[i]?fmt(tk[i])+" "+uname(i,tk[i]):""; }).filter(Boolean).join(", "); }
-function doDraft(ci, tid){ var c=S.cities[ci]; if (!c || !draftReady(c)) return null;
+function doDraft(ci, tid, autoDay, why){ var c=S.cities[ci], auto=typeof autoDay==="number"; if (!c || !c.fieldCap || (auto ? c.draftDay===autoDay : !draftReady(c))) return null;
   var xy=String(tid||"").split(","), q=xy.length===2?tileAt(+xy[0],+xy[1]):null; if (!draftOk(c,q)) return null;
   var cur=current(q), take=draftTake(cur); if (!sumT(take)) return null;
   TILE_BY[q.id]=q; S.map.hit[q.id]={t:cur.t.map(function(v,i){ return Math.max(0,(v||0)-take[i]); }), f:(cur.f||[0,0,0,0,0]).slice(), res:Object.assign({},cur.res), at:S.gt}; hitMark(q.id);
   withCity(ci, function(){ for (var i=0;i<12;i++) S.troops[i]+=take[i]; });
-  c.draftDay=gameDay(); miniDirty=true; delete DRAFT_PICK[c.id];
-  note("march", c.name+" drafted "+draftTakeText(take)+" from "+tileName(q)+".");
+  c.draftDay=auto?autoDay:gameDay(); c.draftFrom=q.id; miniDirty=true; if (!auto) delete DRAFT_PICK[c.id]; else c.draftAuto={day:autoDay, tk:draftTakeText(take), from:tileName(q)+" ("+q.x+","+q.y+")"}; /* 0.3.5: where it last drafted from, for the auto-draft */
+  note("march", auto ? "At midnight, "+c.name+" drafted "+draftTakeText(take)+" from "+tileName(q)+" on its own: its draft went unused that day"+(why?" ("+why+")":"")+"."
+    : c.name+" drafted "+draftTakeText(take)+" from "+tileName(q)+".");
   return {q:q, t:take}; }
+/* 0.3.5 (Cody): at the daily reset, a historic city that didn't draft that day drafts on its own, as if you'd tapped it: from the city it last
+   drafted from, or the best one in reach if that one can't be drafted now (taken, out of reach, empty) or it never drafted. It counts as that
+   day's draft, so the new day's draft is still free. A catch-up passes every midnight in order, so a few days away gives one per day. */
+function autoDrafts(day){ S.cities.forEach(function(c, ci){ if (!c.fieldCap || c.draftDay===day) return;
+  var last=c.draftFrom?String(c.draftFrom).split(","):null, q=last&&last.length===2?tileAt(+last[0],+last[1]):null, why="";
+  if (!q || !draftOk(c,q) || !sumT(draftTake(current(q)))){ var os=draftOpts(c); if (!os.length) return; why=c.draftFrom?"the last city it drafted from can't be drafted now, so the best one in reach":"the best city in reach"; q=os[0].q; }
+  doDraft(ci, q.id, day, why); }); }
 var GIFT_REP={12:10000, 14:15000, 16:22000, 18:30000}; // giving an ally a historic city: the biggest rep there is
 function giftWhy(c){
   if (!c || !c.fieldCap) return "Only historic cities can be given";
@@ -12390,7 +12398,7 @@ var CATCHUP_POLL_MS=5*60000; // 0.1.243: how often a long catch-up runs the queu
 // 0.2.18: what the live tick does around the clock, done at its own time inside a catch-up instead of once at the end: wounded troops
 // expire in the Medic Camp (auto-heal gets its turn first, in the queues), wizards and vampires spawn hourly, and each daily reset
 // (valley and flat levels, the alliance's day) happens when its midnight passes. A few days away now gets every reset, in order.
-function dayTurn(){ if (!TILES || gameDay()===S.map.day) return false; applyDailyLevels(false); if (S.alliance) allianceDaily();
+function dayTurn(){ if (!TILES || gameDay()===S.map.day) return false; if (typeof S.map.day==="number" && S.map.day<gameDay()) try { autoDrafts(S.map.day); } catch(e){ try { console.warn("auto-draft", e); } catch(e2){} } applyDailyLevels(false); if (S.alliance) allianceDaily();
   note("day","A new day dawns: unheld valleys and flats have gained a level (except ones on a farm preset or attacked in the last 5 hours), and historic garrisons have changed."); return true; }
 function catchupPoll(){ woundExpire(); dayTurn(); try { wizSpawn(); } catch(e){} try { vampSpawn(); } catch(e){} }
 /* 0.2.22: a long catch-up (the app was closed) is flagged while it runs, so auto-train and auto-forts can start batches of at least a game
@@ -16611,10 +16619,11 @@ function viewTitlesBody(t,nt,nr){
 }
 
 function draftListHtml(){ var hc=S.cities.map(function(c,ci){ return {c:c, ci:ci}; }).filter(function(o){ return o.c.fieldCap; }); if (!hc.length) return '';
-  return '<div class="h3" style="margin-top:10px">Draft</div><div class="gearlist">'+hc.map(function(o){ var c=o.c, ready=draftReady(c), os=ready?draftOpts(c):[], pk=ready?draftPick(c):null;
+  return '<div class="h3" style="margin-top:10px">Draft</div><div class="dur" style="margin:-2px 0 6px">A draft you don\'t use drafts on its own at midnight, from the city it last drafted from (or the best one in reach if it can\'t).</div><div class="gearlist">'+hc.map(function(o){ var c=o.c, ready=draftReady(c), os=ready?draftOpts(c):[], pk=ready?draftPick(c):null;
     var shown=os.slice(0,DRAFT_SHOW); if (pk && shown.indexOf(pk)<0) shown.push(pk);
     var sel=os.length?'<select class="draftsel" data-draftc="'+c.id+'" aria-label="City to draft from" style="grid-column:1/-1;width:100%">'+shown.map(function(x){ return '<option value="'+x.q.id+'"'+(pk&&x.q.id===pk.q.id?' selected':'')+'>'+esc(tileName(x.q))+(x.q.k==="hc"?' (historic, level '+x.q.L+')':'')+' ('+x.q.x+','+x.q.y+'): '+esc(draftTakeText(x.tk))+'</option>'; }).join("")+'</select>':'';
     return '<div class="gearrow'+(pk?' t3':'')+'"><span class="gn">'+esc(c.name)+' <span class="dur">(level '+c.fieldCap+', reach: '+draftReachText(c)+')</span></span><span class="gb">'+(ready?(pk?fmt(pk.n)+' troops':'Nothing in reach'):'Drafted today')+'</span>'+
+      (c.draftAuto && c.draftAuto.day===gameDay()-1?'<span class="dur" style="grid-column:1/-1">Last midnight it drafted '+esc(c.draftAuto.tk)+' from '+esc(c.draftAuto.from)+' on its own.</span>':'')+
       (ready?'<span class="dur" style="grid-column:1/-1">'+(os.length===1?'1 city in reach':fmt(os.length)+' cities in reach')+(os.length>DRAFT_SHOW?', the '+DRAFT_SHOW+' that give the most listed (tap any other on the map)':'')+'</span>'+sel:'<span class="dur" style="grid-column:1/-1">Next draft in '+fmtT(realMs(msToNewDay()))+'</span>')+
       (pk?'<span class="btnrow" style="grid-column:1/-1;justify-content:flex-end"><button class="btn small" data-act="hc-draft" data-ci="'+o.ci+'" data-tile="'+pk.q.id+'">Draft now</button></span>':'')+'</div>'; }).join("")+'</div>'; }
 /* 0.2.71 (requested by a player: copy troop goals to another city): Copy lines takes this city's lines (troop or fortification goals);
