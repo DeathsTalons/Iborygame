@@ -820,3 +820,9 @@ Checks:
 
 ### 2026-12-09 (Indiana time) | Claude
 **CLAIM** Arabic sideways overflow at 360px (Farms, Rotation, Reports, War Room, War College, Wheel, Quests, Achievements, High scores, Settings, Drops). CSS only in `ibory-phone/index.html` (right-to-left rules), plus a check test. On `ibory-source` branch `claude/rtl-overflow` from `main` `9b491b7`.
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** 0.3.6 is live (Cody: "Ship it"). Public `019fbf8`; source `main` `9e549b2` (merged `claude/i18n-catchup`; `.last-release` 019fbf8). Worker redeployed for the version only (`/version` 0.3.6).
+- Game: translation catch-up, 865 new lines in every language. `play/index.html`, `sw.js` and `lang/*.js` only; art list unchanged; website untouched.
+- Checked: live `sw.js` shows `ibory-v0.3.6`; live `index.html`, `sw.js` and all 8 language files match the source; tlive2 clean (0.3.6, Caves open, no errors).
+- Open: the Arabic 360px sideways overflow is being fixed in a separate Claude session (its own branch).
