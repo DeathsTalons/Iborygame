@@ -811,3 +811,9 @@ Checks:
 
 ### 2026-12-09 (Indiana time) | Claude
 **CLAIM** Translation catch-up (Cody asked): `ibory-phone/lang/*.js` (all 8 languages) for the game text added since the last translation pass (elite troops, skill books, troop rotation, Reputation shop, hall banners, city looks, office lines, Atlantis, auto-draft and so on). On `ibory-source` branch `claude/i18n-catchup` from `main` `9b491b7`. Only `lang/` files plus a crawl test; no `index.html` changes planned.
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** (not shipped) Translation catch-up on `ibory-source` branch `claude/i18n-catchup` `5c894e3` (unpushed, unmerged, waiting on Cody).
+- 865 new lines in es, ru, vi, zh, ja, ko, ar (zh-TW rebuilt from zh): elite troops, skill books, troop rotation, Ascended gear and runes, Atlantean Forge and Archive, constellations, frost host and chess, Frost Fairies, Reputation shop, hall banners, city looks, office labels, auto-draft.
+- Only `i18n/*` and `ibory-phone/lang/*` (plus a Windows path fix in `i18n/update.mjs` and `merge.mjs`, and the CLAUDE.md test note). No game code.
+- Tests: t128, t130–t134, t136 all pass (t128 and t133 were failing before). Found while checking: Arabic already spills sideways at 360px on about 10 tabs on `main`; not from this change.
