@@ -409,3 +409,42 @@ body{overflow-x:clip}
     to{transform:scale(1.09) translate(-1.8%,-1.2%)}
   }
 }
+
+/* Arabic RTL layout support (iborygame.com/ar/) */
+[dir="rtl"] .hero .ground{background-position:32% 36%;transform:scaleX(-1) scale(1.03)}
+[dir="rtl"] .hero::after{
+  background:
+    linear-gradient(268deg,rgba(12,16,19,.96) 0%,rgba(12,16,19,.86) 38%,rgba(12,16,19,.44) 68%,rgba(12,16,19,.24) 100%),
+    linear-gradient(0deg,var(--obs) 0%,rgba(14,18,21,.45) 18%,rgba(14,18,21,0) 44%),
+    radial-gradient(ellipse at 26% 38%,rgba(224,148,54,.14),transparent 54%);
+}
+[dir="rtl"] .queue{border-left:1px solid rgba(214,172,78,.42);border-right:3px solid #e5bd60}
+[dir="rtl"] .queue .left{text-align:left}
+[dir="rtl"] .phone-back{right:auto;left:4px;transform:rotate(-5deg) translateY(8px)}
+[dir="rtl"] .phone-front{transform:translateX(42px) rotate(2deg)}
+[dir="rtl"] .rtab{text-align:right;border-left:1px solid var(--obs-line);border-right:3px solid transparent}
+[dir="rtl"] .rtab[aria-selected="true"]{
+  background:linear-gradient(265deg,rgba(214,172,78,.16),rgba(24,30,34,.95) 75%);
+  border-left-color:rgba(214,172,78,.56);border-right-color:#ecc76b;
+}
+[dir="rtl"] .rpts li,[dir="rtl"] .mode li{padding-left:0;padding-right:18px}
+[dir="rtl"] .rpts li::before,[dir="rtl"] .mode li::before{left:auto;right:0}
+[dir="rtl"] .last-card::after{
+  background:linear-gradient(268deg,rgba(14,18,21,.96) 0%,rgba(14,18,21,.84) 52%,rgba(14,18,21,.56) 100%);
+}
+@media (max-width:980px){
+  [dir="rtl"] .rtab{border-right:1px solid var(--obs-line);border-bottom:3px solid transparent}
+  [dir="rtl"] .rtab[aria-selected="true"]{border-right-color:rgba(214,172,78,.56);border-bottom-color:#ecc76b}
+}
+@media (max-width:560px){
+  [dir="rtl"] .hero::after{
+    background:linear-gradient(0deg,var(--obs) 0%,rgba(14,18,21,.92) 48%,rgba(14,18,21,.46) 100%);
+  }
+}
+@media (prefers-reduced-motion:no-preference){
+  [dir="rtl"] .hero .ground{animation:herodriftrtl 55s ease-in-out infinite alternate}
+  @keyframes herodriftrtl{
+    from{transform:scaleX(-1) scale(1.03) translate(0,0)}
+    to{transform:scaleX(-1) scale(1.09) translate(-1.8%,-1.2%)}
+  }
+}

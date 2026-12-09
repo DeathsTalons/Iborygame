@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ibory</title>
-<meta name="description" content="Ibory 是一款節奏緩慢、硬核的即時中世紀策略遊戲。建設城市，招募歷史英雄，掠奪山谷，圍攻名城——獨自一人或與聯盟並肩。">
-<meta name="theme-color" content="#252a27">
+<title>Ibory — 暗黑中世紀即時戰略</title>
+<meta name="description" content="Ibory 是一款慢節奏、硬核的中世紀即時戰略遊戲。建造城池、招募歷史名將、深入洞窟探險、攻佔歷史名城——免費遊玩、無廣告、零氪金變強。">
+<meta name="theme-color" content="#0e1215">
 <link rel="icon" href="/img/icon-192.png">
-<meta property="og:title" content="Ibory">
-<meta property="og:description" content="節奏緩慢、硬核的即時中世紀策略遊戲。免費，無廣告，沒有任何讓你變強的付費內容。">
-<meta property="og:image" content="https://iborygame.com/img/icon-512.png">
+<meta property="og:title" content="Ibory — 暗黑中世紀即時戰略">
+<meta property="og:description" content="一款慢節奏、硬核的中世紀即時戰略遊戲。免費遊玩、無廣告、沒有任何能讓你變強的付費專案。">
+<meta property="og:image" content="https://iborygame.com/img/hero-bg.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -23,72 +23,16 @@
 <link rel="alternate" hreflang="ko" href="https://iborygame.com/ko/">
 <link rel="alternate" hreflang="ar" href="https://iborygame.com/ar/">
 <link rel="stylesheet" href="/site.css">
-<style>
-/* hero: the game's own map, full bleed, with the title held on its left */
-.hero{position:relative;min-height:min(84vh,720px);display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--rule)}
-.hero .ground{position:absolute;inset:0;background:url(/img/map.webp) center/cover no-repeat;image-rendering:pixelated;transform:scale(1.04)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,32,30,.96) 0%,rgba(28,32,30,.86) 38%,rgba(28,32,30,.35) 72%,rgba(28,32,30,.15) 100%),linear-gradient(0deg,rgba(28,32,30,.9) 0%,rgba(28,32,30,0) 40%)}
-.hero .in{position:relative;z-index:1;max-width:1120px;width:100%;margin:0 auto;padding:56px 24px 64px}
-.hero h1{font:700 clamp(2.3rem,5.2vw,3.9rem)/1.08 var(--display);margin:0;max-width:13ch;letter-spacing:.01em}
-.hero p.lede{font-size:1.2rem;max-width:34ch;color:var(--ink);margin:20px 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-
-/* the build queue: Ibory's real-time clock, ticking */
-.queue{margin-top:40px;display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:4px 18px;background:rgba(28,32,30,.88);border:1px solid #4a534d;border-radius:10px;padding:14px 18px}
-.queue .what{font-size:.98rem;color:var(--dim)}
-.queue .left{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums;color:var(--gold-hi);grid-row:span 2;text-align:right;min-width:9.5ch}
-.queue .why{font-size:.92rem;color:var(--dim)}
-.queue .why b{color:var(--ink);font-weight:500}
-
-/* how it plays */
-.plays{max-width:1120px;margin:0 auto;padding:72px 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:start}
-.plays h2,.heroes h2{font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--display);margin:0 0 14px}
-.plays h3{font:700 1.15rem var(--display);color:var(--gold-hi);margin:28px 0 4px}
-.plays p{margin:0;max-width:52ch;color:#d9ddd6}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0 -4px}
-.strip figure{flex:0 0 min(62%,250px);margin:0;scroll-snap-align:start}
-.strip img{width:100%;height:auto;border-radius:14px;border:1px solid #4a534d;background:var(--slate-deep)}
-.strip figcaption{font-size:.92rem;color:var(--dim);margin-top:8px}
-
-/* heroes from history */
-.heroes{max-width:1120px;margin:0 auto;padding:56px 24px 24px}
-.heroes p{max-width:60ch;color:#d9ddd6;margin:0 0 22px}
-.faces{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
-.faces li{font-size:.85rem;color:var(--dim);line-height:1.25}
-.faces img{width:100%;height:auto;aspect-ratio:1;border-radius:8px;border:2px solid #6b5a2c;margin-bottom:6px}
-
-/* closing */
-.last{max-width:1120px;margin:0 auto;padding:56px 24px 8px}
-.last p{max-width:56ch;color:#d9ddd6}
-
-@media (max-width:860px){
-  .plays{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:56px}
-  .faces{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-@media (max-width:560px){
-  .hero{min-height:88vh}
-  .hero::after{background:linear-gradient(0deg,rgba(28,32,30,.97) 0%,rgba(28,32,30,.9) 46%,rgba(28,32,30,.45) 100%)}
-  .hero{align-items:flex-end}
-  .hero .in{padding:40px 16px 40px}
-  .hero p.lede{font-size:1.1rem}
-  .queue{display:grid;margin-top:28px}
-  .queue .left{font-size:1.3rem}
-  .plays,.heroes,.last{padding-left:16px;padding-right:16px}
-  .faces{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .faces li:nth-child(n+9){display:none}
-}
-@media (prefers-reduced-motion:no-preference){
-  .hero .ground{animation:drift 60s ease-in-out infinite alternate}
-  @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.1) translate(-2%,-1.5%)}}
-}
-</style>
+<link rel="stylesheet" href="/landing.css">
 </head>
 <body>
+<div class="topbar">
 <header class="bar">
-  <a class="brand" href="/zh-TW/"><img src="/img/icon-192.png" alt="">Ibory</a>
+  <a class="brand" href="/zh-TW/"><img src="/img/icon-192.png" alt=""><span class="bn">Ibory</span></a>
   <nav aria-label="主選單">
-    <a href="/play/?lang=zh-TW">開始遊戲</a>
+    <a class="nav-play" href="/play/?lang=zh-TW">開始遊戲</a>
     <a href="https://discord.gg/H8gErENmWe" rel="noopener">Discord</a>
+    <a class="tipsl" href="/tips/"><span class="tl">Ibory</span>Tips</a>
     <details class="more">
       <summary>其他遊戲</summary>
       <div class="menu">
@@ -101,88 +45,316 @@
     <a class="wide" href="/zh-TW/account.html">帳號</a>
   </nav>
 </header>
+</div>
 
 <main>
 <section class="hero">
-  <div class="ground" role="img" aria-label="Ibory 世界地圖：隕落王國中的山谷、NPC城市和一座名城"></div>
+  <div class="ground" role="img" aria-label="火把照耀的哥特式石砌城堡俯瞰著薄霧籠罩的中世紀山谷，騎兵正沿山路行軍"></div>
   <div class="in">
-    <h1>國王已逝，王國由你執掌。</h1>
-    <p class="lede">一款節奏緩慢的即時中世紀策略遊戲。免費遊玩，無廣告，沒有任何讓你變強的付費內容。</p>
-    <div class="cta">
-      <a class="btn main" href="/play/?lang=zh-TW">在瀏覽器中遊玩</a>
-      <a class="btn quiet" href="https://discord.gg/H8gErENmWe" rel="noopener">加入 Discord</a>
+    <div>
+      <span class="kicker"><i></i>暗黑中世紀戰略 · 零氪金變強</span>
+      <h1>國王已逝，<span>王國由你掌管。</span></h1>
+      <p class="lede">一款慢節奏、硬核的中世紀即時戰略遊戲。耗時數日營建城池，統率歷史名將，深入洞窟激戰，圍攻歷史名城——免費遊玩、無廣告、沒有任何能讓你變強的付費項。</p>
+      <div class="cta">
+        <a class="btn main" href="/play/?lang=zh-TW">在瀏覽器中遊玩</a>
+        <a class="btn quiet" href="https://discord.gg/H8gErENmWe" rel="noopener">加入 Discord</a>
+        <a class="btn subtle" href="/tips/">玩家攻略</a>
+      </div>
+      <div class="queue" aria-live="off">
+        <span class="qtop"><span class="qdot" aria-hidden="true"></span>市政廳升至10級</span>
+        <span class="left" id="left">3天 22時 14分</span>
+        <span class="why">現實時間流逝。關閉遊戲，工匠依然<b>繼續建造</b>。</span>
+        <div class="qtrack" aria-hidden="true"><i></i></div>
+      </div>
     </div>
-    <div class="queue" aria-live="off">
-      <span class="what">市政廳升至10級</span>
-      <span class="left" id="left">3d 22h 14m</span>
-      <span class="why">即時進行。關掉遊戲，工匠也<b>照常施工</b>。</span>
+
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone phone-back">
+        <img src="/img/screen-map.webp" width="540" height="1169" alt="">
+      </div>
+      <div class="phone phone-front">
+        <img src="/img/screen-city.webp" width="540" height="1169" alt="">
+        <span class="phone-tag">瀏覽器即開即玩</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="plays">
-  <div>
-    <h2>玩法</h2>
-    <h3>長線經營</h3>
-    <p>把一座小鎮發展成城市林立的王國。建築和研究要花幾小時，之後是幾天，每座城市都有自己的科技樹。沒有加速按鈕。</p>
-    <h3>用資料打仗</h3>
-    <p>所有戰鬥都在同一個引擎上執行，你、NPC城市和其他玩家遵循同樣的規則。兵種、城防工事、研究和英雄屬性都會起作用，戰爭巫師可以逐回合回放任何一場戰鬥。在戰鬥模擬器和軍事學院關卡中檢驗你的戰術。</p>
-    <h3>獨行，或結盟</h3>
-    <p>單人模式想玩多久就玩多久。註冊免費帳號即可使用雲端存檔、排行榜、世界頻道、聯盟集結與增援、自願參加的入侵和PvP戰場。</p>
-  </div>
-  <div class="strip" tabindex="0" aria-label="遊戲截圖">
-    <figure><img src="/img/screen-city.webp" width="540" height="1168" alt="城市介面：資源、工匠和城內建築地塊" loading="lazy"><figcaption>你的城鎮和工匠</figcaption></figure>
-    <figure><img src="/img/screen-map.webp" width="540" height="1168" alt="世界地圖，每個地塊上標有山谷和NPC城市的等級" loading="lazy"><figcaption>隕落王國地圖</figcaption></figure>
-    <figure><img src="/img/screen-college.webp" width="540" height="1168" alt="軍事學院的戰鬥關卡列表" loading="lazy"><figcaption>軍事學院關卡</figcaption></figure>
-    <figure><img src="/img/screen-war.webp" width="540" height="1168" alt="顯示雙方兵力的戰鬥模擬器" loading="lazy"><figcaption>戰鬥模擬器</figcaption></figure>
+<section class="pillars-sec" aria-label="核心理念">
+  <div class="wrap">
+    <div class="pillars">
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>100% 零氪金變強</h3>
+        <p>不賣加速道具、沒有VIP等級、沒有廣告，商店裡沒有任何加屬性的物品，僅提供外觀裝扮。</p>
+        <a href="/tips/pay-to-win.html">閱讀我們的承諾 ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>真即時間持續運轉</h3>
+        <p>建造與研究耗時數小時乃至數日，每座城池都有獨立的科技樹。即便在你安睡時，王國仍在運轉。</p>
+        <a href="/tips/why-slow.html">為何 Ibory 如此慢熱 ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/></svg></span>
+        <h3>一套公正的戰鬥引擎</h3>
+        <p>你、NPC要塞與其他玩家遵循完全相同的戰鬥公式，並在戰爭巫師中逐回合回放每一場大戰。</p>
+        <a href="/tips/strategy.html">戰鬥與戰術 ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>
+        <h3>瀏覽器即刻暢玩</h3>
+        <p>在手機與電腦上均可作為可安裝網頁應用流暢執行——無需下載，點開即戰。</p>
+        <a href="/play/?lang=zh-TW">啟動 Ibory ›</a>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="heroes">
-  <h2>歷史英雄</h2>
-  <p>轉動轉盤獲取英雄，讓他們率軍出征、治理城市、鎮守城牆。最偉大的英雄坐鎮地圖上的名城：瓦解一座城市的忠誠度，它的英雄就會加入你。</p>
-  <ul class="faces">
-    <li><img src="/img/hero-joan-of-arc.webp" alt="" loading="lazy">聖女貞德</li>
-    <li><img src="/img/hero-genghis-khan.webp" alt="" loading="lazy">成吉思汗</li>
-    <li><img src="/img/hero-saladin.webp" alt="" loading="lazy">薩拉丁</li>
-    <li><img src="/img/hero-boudica.webp" alt="" loading="lazy">布狄卡</li>
-    <li><img src="/img/hero-charlemagne.webp" alt="" loading="lazy">查理曼</li>
-    <li><img src="/img/hero-leonidas.webp" alt="" loading="lazy">列奧尼達</li>
-    <li><img src="/img/hero-tomyris.webp" alt="" loading="lazy">托米麗司</li>
-    <li><img src="/img/hero-sun-tzu.webp" alt="" loading="lazy">孫子</li>
-    <li><img src="/img/hero-julius-caesar.webp" alt="" loading="lazy">尤利烏斯·愷撒</li>
-    <li><img src="/img/hero-cleopatra-2.webp" alt="" loading="lazy">克利奧帕特拉</li>
-  </ul>
+<section class="realm-sec" id="gameplay">
+  <div class="wrap">
+    <div class="sechead-row">
+      <div class="sechead">
+        <h2>步入失落王國</h2>
+        <p>深度城建、硬核戰術博弈、歷史名將與即時地牢探索——一切都在同一個鮮活的王國中交織。</p>
+      </div>
+      <a class="textlink" href="/tips/getting-started.html">新手入門指南 →</a>
+    </div>
+
+    <div class="realm-grid">
+      <div class="realm-tabs" role="tablist" aria-label="遊戲特色">
+        <button class="rtab" role="tab" id="rt-city" aria-selected="true" aria-controls="rp-city" data-rtab="city">
+          <b>城池與帝國</b>
+          <span>多城發展、獨立科技與亞特蘭蒂斯鍛爐</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-map" aria-selected="false" aria-controls="rp-map" data-rtab="map">
+          <b>王國與伺服器地圖</b>
+          <span>山谷、NPC要塞、野怪與王座之戰</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-heroes" aria-selected="false" aria-controls="rp-heroes" data-rtab="heroes">
+          <b>歷史名將與巨龍</b>
+          <span>80+位傳奇名將、官職、神話裝備與巨龍</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-caves" aria-selected="false" aria-controls="rp-caves" data-rtab="caves">
+          <b>洞窟小遊戲</b>
+          <span>地下即時英雄自走棋激戰</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-college" aria-selected="false" aria-controls="rp-college" data-rtab="college">
+          <b>軍事學院關卡</b>
+          <span>200+道固定戰術謎題，零真實戰損</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-war" aria-selected="false" aria-controls="rp-war" data-rtab="war">
+          <b>作戰室模擬器</b>
+          <span>1:1戰鬥演算、配兵最佳化與戰爭巫師</span>
+        </button>
+      </div>
+
+      <div class="realm-stage">
+        <div class="rpanel" role="tabpanel" id="rp-city" aria-labelledby="rt-city">
+          <div class="rshot"><img src="/img/screen-city.webp" width="540" height="1169" alt="城池介面展示像素風建築、市政廳、民居、兵營與資源總覽"></div>
+          <div class="rcopy">
+            <h3>著眼長遠的營建</h3>
+            <p>將一座孤城發展成各司其職的龐大王國。統籌民居、兵營、資源田與各城獨立的學院科技——並在後期邁入亞特蘭蒂斯鍛爐與檔案館。</p>
+            <ul class="rpts">
+              <li>每座城池都擁有獨立的城牆、官職任命與研究等級。</li>
+              <li>委任市長、教官、學者與守城將領，獲得實打實的加成。</li>
+              <li>解鎖專屬城池外觀主題，絕不影響任何戰鬥數值。</li>
+            </ul>
+            <a class="textlink" href="/tips/buildings.html">探索建築與城池佈局 →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-map" aria-labelledby="rt-map" hidden>
+          <div class="rshot"><img src="/img/screen-map.webp" width="540" height="1169" alt="精細暗黑中世紀王國地圖，展示森林、丘陵、湖泊、NPC要塞與玩家城堡" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>征服失落的王國</h3>
+            <p>偵察山谷獲取資源加成，掃蕩1至10級NPC城池，狩獵野外魔物收集稀有鍛造材料，並集結大軍圍攻宏偉的歷史名城。</p>
+            <ul class="rpts">
+              <li>自由切換精細手繪暗黑風、經典像素風或簡潔檢視。</li>
+              <li>在即時伺服器地圖上發起聯盟集結，爭奪至高王座。</li>
+              <li>即時追蹤每一支行軍部隊——更有飛龍隨行在名將身側。</li>
+            </ul>
+            <a class="textlink" href="/tips/map.html">閱讀王國與伺服器地圖指南 →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-heroes" aria-labelledby="rt-heroes" hidden>
+          <div class="rshot"><img src="/img/screen-heroes.webp" width="540" height="1169" alt="英雄介面展示聖女貞德、成吉思汗、薩拉丁與布狄卡擔任官職並齊聚招賢館" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>招募歷史傳奇名將</h3>
+            <p>轉動幸運之輪或攻佔地圖上的歷史名城，招攬聖女貞德、成吉思汗、薩拉丁、布狄卡等傳奇統帥，為他們配備鍛造神裝、星宿與元素巨龍。</p>
+            <ul class="rpts">
+              <li>超過80位歷史名將，配有公有領域藝術肖像與鮮明屬性。</li>
+              <li>鍛造星辰套裝、在亞特蘭蒂斯鍛爐昇華神話裝備並解鎖技能書。</li>
+              <li>孵化疾風、餘燼、壁壘、育巢與聖盾巨龍，伴隨大軍出征。</li>
+            </ul>
+            <a class="textlink" href="/tips/historic-heroes.html">瀏覽全部歷史名將 →</a>
+          </div>
+        </div>
+
+        <div class="rpanel land" role="tabpanel" id="rp-caves" aria-labelledby="rt-caves" hidden>
+          <div class="rshot"><img src="/img/screen-caves.webp" width="920" height="520" alt="洞窟即時地下自走棋畫面，展示英雄在網格戰場中交鋒" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>深入洞窟探險</h3>
+            <p>在軍隊行軍、工匠施工的間隙，率領你的名將陣容潛入洞窟——一款內建的即時英雄自走棋小遊戲，包含羈絆、遺物、戰旗以及帶回帝國的永久加成。</p>
+            <ul class="rpts">
+              <li>招募歷史名將、構築陣營羈絆，並在層層深入中鍛造遺物。</li>
+              <li>贏取永久兵種增益、代幣與稀有材料，反哺你的城池。</li>
+              <li>沒有體力條限制樂趣——隨時都能投身爽快的即時戰鬥。</li>
+            </ul>
+            <a class="textlink" href="/tips/caves.html">瞭解洞窟玩法 →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-college" aria-labelledby="rt-college" hidden>
+          <div class="rshot"><img src="/img/screen-college.webp" width="540" height="1169" alt="軍事學院介面展示分級戰鬥謎題與星級進度" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>在軍事學院錘鍊戰術</h3>
+            <p>挑戰200餘道結果完全確定的戰術謎題——從零損佔谷到多波次攻克歷史名城與守城佈陣——使用你城中真實的兵力與名將，卻不會損失一兵一卒。</p>
+            <ul class="rpts">
+              <li>相同方案永遠得出相同結果，方便你精細打磨每一層兵種。</li>
+              <li>贏得勝利、大捷與宗師星級評價，領取一次性豐厚獎勵。</li>
+              <li>在戰爭巫師中逐回合覆盤，看清陣型為何固若金湯或土崩瓦解。</li>
+            </ul>
+            <a class="textlink" href="/tips/strategy.html">研習戰鬥戰術 →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-war" aria-labelledby="rt-war" hidden>
+          <div class="rshot"><img src="/img/screen-war.webp" width="540" height="1169" alt="作戰室1:1戰鬥模擬器，帶有大廳插畫與已載入的軍隊" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>出征之前運籌帷幄</h3>
+            <p>內建作戰室與真實戰鬥引擎1:1完全一致——涵蓋科技、英雄屬性、星辰套裝、星宿、巨龍、城防與精銳部隊——在一兵一卒踏出城門前就能胸有成竹。</p>
+            <ul class="rpts">
+              <li>一鍵載入你自己的軍隊、研究等級或城池防線。</li>
+              <li>執行20次蒙特卡洛模擬，或自動最佳化炮灰層以將戰損降至最低。</li>
+              <li>絕無黑箱隨機或隱藏修正——每個數值都任你親手檢驗。</li>
+            </ul>
+            <a class="textlink" href="/tips/troops.html">檢視兵種資料與戰鬥公式 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="last">
-  <h2 style="font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--display);margin:0 0 12px">慢慢來，才是重點</h2>
-  <p>勳章的掉落率不到勝利場次的1%。裝備要用極其稀有的材料打造，獲得一位歷史英雄是真正的里程碑。如果你覺得這很對胃口，那這裡就適合你。</p>
-  <div class="cta" style="margin-top:22px"><a class="btn main" href="/play/?lang=zh-TW">在瀏覽器中遊玩</a></div>
+<section class="heroes-sec">
+  <div class="wrap">
+    <div class="sechead-row">
+      <div class="sechead">
+        <h2>歷史名將</h2>
+        <p>最偉大的統帥正靜候在地圖上的歷史名城之中：瓦解城池的忠誠，其名將便會向你的招賢館效忠。</p>
+      </div>
+      <a class="textlink" href="/tips/historic-heroes.html">檢視全部80+位歷史名將 →</a>
+    </div>
+    <ul class="faces">
+      <li><div class="fpic"><img src="/img/hero-joan-of-arc.webp" alt="聖女貞德" loading="lazy"></div><span class="fname">聖女貞德</span><span class="fsub">奧爾良少女</span></li>
+      <li><div class="fpic"><img src="/img/hero-genghis-khan.webp" alt="成吉思汗" loading="lazy"></div><span class="fname">成吉思汗</span><span class="fsub">蒙古大汗</span></li>
+      <li><div class="fpic"><img src="/img/hero-saladin.webp" alt="薩拉丁" loading="lazy"></div><span class="fname">薩拉丁</span><span class="fsub">埃及蘇丹</span></li>
+      <li><div class="fpic"><img src="/img/hero-boudica.webp" alt="布狄卡" loading="lazy"></div><span class="fname">布狄卡</span><span class="fsub">愛西尼女王</span></li>
+      <li><div class="fpic"><img src="/img/hero-charlemagne.webp" alt="查理曼" loading="lazy"></div><span class="fname">查理曼</span><span class="fsub">西方皇帝</span></li>
+      <li><div class="fpic"><img src="/img/hero-leonidas.webp" alt="列奧尼達" loading="lazy"></div><span class="fname">列奧尼達</span><span class="fsub">斯巴達之王</span></li>
+      <li><div class="fpic"><img src="/img/hero-tomyris.webp" alt="托米麗司" loading="lazy"></div><span class="fname">托米麗司</span><span class="fsub">馬薩格泰女王</span></li>
+      <li><div class="fpic"><img src="/img/hero-sun-tzu.webp" alt="孫子" loading="lazy"></div><span class="fname">孫子</span><span class="fsub">兵家至聖</span></li>
+      <li><div class="fpic"><img src="/img/hero-julius-caesar.webp" alt="尤利烏斯·愷撒" loading="lazy"></div><span class="fname">尤利烏斯·愷撒</span><span class="fsub">羅馬統帥</span></li>
+      <li><div class="fpic"><img src="/img/hero-cleopatra-2.webp" alt="克利奧帕特拉" loading="lazy"></div><span class="fname">克利奧帕特拉</span><span class="fsub">尼羅河女王</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="modes-sec" aria-label="單人遊玩與多人聯機">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>孤軍奮戰，或結盟共進</h2>
+      <p>絕不會在剛上手時就被清零——想單人玩多久就玩多久，準備好了再踏入多人戰場。</p>
+    </div>
+    <div class="modes">
+      <article class="mode">
+        <span class="mtag">單人模式</span>
+        <h3>按自己的節奏稱王</h3>
+        <p>無需註冊帳號，幾秒即可開局。存檔儲存在你的本地裝置中，完整體驗核心王國內容。</p>
+        <ul>
+          <li>征服山谷、NPC城池、野外魔物與歷史名城。</li>
+          <li>通關200+道軍事學院謎題，並不斷深入洞窟。</li>
+          <li>建造王國期間絕無強制PvP或半夜被偷襲清零。</li>
+        </ul>
+      </article>
+      <article class="mode ally">
+        <span class="mtag">多人與聯盟</span>
+        <h3>逐鹿至高王座</h3>
+        <p>隨時免費建立帳號，將王國備份至雲端，加入全服即時的聯盟爭霸。</p>
+        <ul>
+          <li>跨裝置雲端存檔、全球排行榜與即時世界聊天。</li>
+          <li>聯盟集結、盟友駐防支援與聯盟專屬建築。</li>
+          <li>即時伺服器地圖王座之戰、自選入侵與PvP戰場。</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="last-sec">
+  <div class="wrap">
+    <div class="last-card">
+      <div class="last-in">
+        <h2>生來就是一場持久戰</h2>
+        <p>勳章掉率不足1%，神裝需以珍稀材料千錘百煉，攻下一座歷史名城更是真正的里程碑。如果你嚮往一款慢節奏、公正、值得玩上數月的策略遊戲，這裡正是你的歸宿。</p>
+        <div class="cta">
+          <a class="btn main" href="/play/?lang=zh-TW">在瀏覽器中遊玩</a>
+          <a class="btn quiet" href="/tips/">瀏覽 IboryTips</a>
+          <a class="btn subtle" href="https://discord.gg/H8gErENmWe" rel="noopener">加入 Discord</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
 <footer class="foot"><div>
   <a href="/play/?lang=zh-TW">開始遊戲</a>
   <a href="https://discord.gg/H8gErENmWe" rel="noopener">Discord</a>
+  <a href="/tips/">IboryTips 攻略</a>
   <a href="/zh-TW/account.html">你的帳號</a>
   <a href="/zh-TW/privacy.html">隱私政策</a>
   <span>© 2026 Ibory。英雄肖像均為公有領域藝術作品。</span>
 </div></footer>
 
 <script>
-// the build queue counts down in real time, like the game's own timers
+/* Live ticking build queue clock */
 (function(){
   var el=document.getElementById("left"); if (!el) return;
   var end=Date.now()+((3*24+22)*3600+14*60+6)*1000;
   function pad(n){ return (n<10?"0":"")+n; }
-  function tick(){ var s=Math.max(0,Math.floor((end-Date.now())/1000)), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
-    el.textContent=d+"d "+h+"h "+pad(m)+"m "+pad(s%60)+"s"; }
+  function tick(){
+    var s=Math.max(0,Math.floor((end-Date.now())/1000)),
+        d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
+    el.textContent=d+"天 "+h+"時 "+pad(m)+"分 "+pad(s%60)+"秒";
+  }
   tick(); setInterval(tick,1000);
 })();
-</script>
-<script>
-// the Other games menu closes when you tap anywhere else, or press Escape
+/* Interactive 6-feature gameplay showcase tabs */
+(function(){
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".rtab"));
+  if (!tabs.length) return;
+  function pick(k){
+    tabs.forEach(function(b){
+      var on=b.getAttribute("data-rtab")===k;
+      b.setAttribute("aria-selected", on?"true":"false");
+      var p=document.getElementById("rp-"+b.getAttribute("data-rtab"));
+      if (p) p.hidden=!on;
+    });
+  }
+  tabs.forEach(function(b,idx){
+    b.addEventListener("click", function(){ pick(b.getAttribute("data-rtab")); });
+    b.addEventListener("keydown", function(e){
+      var n=null;
+      if (e.key==="ArrowDown"||e.key==="ArrowRight") n=tabs[(idx+1)%tabs.length];
+      else if (e.key==="ArrowUp"||e.key==="ArrowLeft") n=tabs[(idx-1+tabs.length)%tabs.length];
+      if (n){ e.preventDefault(); n.focus(); pick(n.getAttribute("data-rtab")); }
+    });
+  });
+})();
+/* Top-bar dropdowns close on outside click or Escape */
 (function(){ document.querySelectorAll(".bar details.more").forEach(function(d){
   document.addEventListener("click", function(e){ if (d.open && !d.contains(e.target)) d.open=false; });
   document.addEventListener("keydown", function(e){ if (e.key==="Escape" && d.open){ d.open=false; d.querySelector("summary").focus(); } }); });

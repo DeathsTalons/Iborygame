@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ibory</title>
-<meta name="description" content="Ibory — медленная и беспощадная средневековая стратегия в реальном времени. Строй города, собирай героев из истории, грабь долины и осаждай исторические города — в одиночку или с альянсом.">
-<meta name="theme-color" content="#252a27">
+<title>Ibory — Мрачная средневековая стратегия в реальном времени</title>
+<meta name="description" content="Ibory — медленная, суровая средневековая стратегия в реальном времени. Строй города, собирай героев истории, спускайся в Пещеры и осаждай исторические твердыни — бесплатно, без рекламы и без доната на силу.">
+<meta name="theme-color" content="#0e1215">
 <link rel="icon" href="/img/icon-192.png">
-<meta property="og:title" content="Ibory">
-<meta property="og:description" content="Медленная и беспощадная средневековая стратегия в реальном времени. Бесплатно, без рекламы и без покупок, дающих силу.">
-<meta property="og:image" content="https://iborygame.com/img/icon-512.png">
+<meta property="og:title" content="Ibory — Мрачная средневековая стратегия в реальном времени">
+<meta property="og:description" content="Медленная, суровая средневековая стратегия в реальном времени. Бесплатно, без рекламы и без покупок, дающих силу.">
+<meta property="og:image" content="https://iborygame.com/img/hero-bg.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Cormorant+SC:wght@600;700&display=swap" rel="stylesheet">
@@ -23,72 +23,16 @@
 <link rel="alternate" hreflang="ko" href="https://iborygame.com/ko/">
 <link rel="alternate" hreflang="ar" href="https://iborygame.com/ar/">
 <link rel="stylesheet" href="/site.css">
-<style>
-/* hero: the game's own map, full bleed, with the title held on its left */
-.hero{position:relative;min-height:min(84vh,720px);display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--rule)}
-.hero .ground{position:absolute;inset:0;background:url(/img/map.webp) center/cover no-repeat;image-rendering:pixelated;transform:scale(1.04)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,32,30,.96) 0%,rgba(28,32,30,.86) 38%,rgba(28,32,30,.35) 72%,rgba(28,32,30,.15) 100%),linear-gradient(0deg,rgba(28,32,30,.9) 0%,rgba(28,32,30,0) 40%)}
-.hero .in{position:relative;z-index:1;max-width:1120px;width:100%;margin:0 auto;padding:56px 24px 64px}
-.hero h1{font:700 clamp(2.3rem,5.2vw,3.9rem)/1.08 var(--display);margin:0;max-width:13ch;letter-spacing:.01em}
-.hero p.lede{font-size:1.2rem;max-width:34ch;color:var(--ink);margin:20px 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-
-/* the build queue: Ibory's real-time clock, ticking */
-.queue{margin-top:40px;display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:4px 18px;background:rgba(28,32,30,.88);border:1px solid #4a534d;border-radius:10px;padding:14px 18px}
-.queue .what{font-size:.98rem;color:var(--dim)}
-.queue .left{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums;color:var(--gold-hi);grid-row:span 2;text-align:right;min-width:9.5ch}
-.queue .why{font-size:.92rem;color:var(--dim)}
-.queue .why b{color:var(--ink);font-weight:500}
-
-/* how it plays */
-.plays{max-width:1120px;margin:0 auto;padding:72px 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:start}
-.plays h2,.heroes h2{font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--display);margin:0 0 14px}
-.plays h3{font:700 1.15rem var(--display);color:var(--gold-hi);margin:28px 0 4px}
-.plays p{margin:0;max-width:52ch;color:#d9ddd6}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0 -4px}
-.strip figure{flex:0 0 min(62%,250px);margin:0;scroll-snap-align:start}
-.strip img{width:100%;height:auto;border-radius:14px;border:1px solid #4a534d;background:var(--slate-deep)}
-.strip figcaption{font-size:.92rem;color:var(--dim);margin-top:8px}
-
-/* heroes from history */
-.heroes{max-width:1120px;margin:0 auto;padding:56px 24px 24px}
-.heroes p{max-width:60ch;color:#d9ddd6;margin:0 0 22px}
-.faces{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
-.faces li{font-size:.85rem;color:var(--dim);line-height:1.25}
-.faces img{width:100%;height:auto;aspect-ratio:1;border-radius:8px;border:2px solid #6b5a2c;margin-bottom:6px}
-
-/* closing */
-.last{max-width:1120px;margin:0 auto;padding:56px 24px 8px}
-.last p{max-width:56ch;color:#d9ddd6}
-
-@media (max-width:860px){
-  .plays{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:56px}
-  .faces{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-@media (max-width:560px){
-  .hero{min-height:88vh}
-  .hero::after{background:linear-gradient(0deg,rgba(28,32,30,.97) 0%,rgba(28,32,30,.9) 46%,rgba(28,32,30,.45) 100%)}
-  .hero{align-items:flex-end}
-  .hero .in{padding:40px 16px 40px}
-  .hero p.lede{font-size:1.1rem}
-  .queue{display:grid;margin-top:28px}
-  .queue .left{font-size:1.3rem}
-  .plays,.heroes,.last{padding-left:16px;padding-right:16px}
-  .faces{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .faces li:nth-child(n+9){display:none}
-}
-@media (prefers-reduced-motion:no-preference){
-  .hero .ground{animation:drift 60s ease-in-out infinite alternate}
-  @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.1) translate(-2%,-1.5%)}}
-}
-</style>
+<link rel="stylesheet" href="/landing.css">
 </head>
 <body>
+<div class="topbar">
 <header class="bar">
-  <a class="brand" href="/ru/"><img src="/img/icon-192.png" alt="">Ibory</a>
+  <a class="brand" href="/ru/"><img src="/img/icon-192.png" alt=""><span class="bn">Ibory</span></a>
   <nav aria-label="Главное меню">
-    <a href="/play/?lang=ru">Играть</a>
+    <a class="nav-play" href="/play/?lang=ru">Играть</a>
     <a href="https://discord.gg/H8gErENmWe" rel="noopener">Discord</a>
+    <a class="tipsl" href="/tips/"><span class="tl">Ibory</span>Tips</a>
     <details class="more">
       <summary>Другие игры</summary>
       <div class="menu">
@@ -101,88 +45,316 @@
     <a class="wide" href="/ru/account.html">Аккаунт</a>
   </nav>
 </header>
+</div>
 
 <main>
 <section class="hero">
-  <div class="ground" role="img" aria-label="Карта мира Ibory: долины, города NPC и исторический город в павшем королевстве"></div>
+  <div class="ground" role="img" aria-label="Готическая каменная цитадель в свете факелов над туманной средневековой долиной с всадниками на дороге"></div>
   <div class="in">
-    <h1>Короля больше нет. Королевство — твоё.</h1>
-    <p class="lede">Медленная средневековая стратегия в реальном времени. Бесплатно, без рекламы и без покупок, которые делают тебя сильнее.</p>
-    <div class="cta">
-      <a class="btn main" href="/play/?lang=ru">Играть в браузере</a>
-      <a class="btn quiet" href="https://discord.gg/H8gErENmWe" rel="noopener">Наш Discord</a>
+    <div>
+      <span class="kicker"><i></i>Мрачная средневековая стратегия · Без Pay-to-Win</span>
+      <h1>Короля больше нет. <span>Королевство в твоих руках.</span></h1>
+      <p class="lede">Медленная, суровая средневековая стратегия в реальном времени. Строй города днями, веди в бой героев истории, спускайся в Пещеры и осаждай исторические крепости — бесплатно, без рекламы и без покупок, делающих сильнее.</p>
+      <div class="cta">
+        <a class="btn main" href="/play/?lang=ru">Играть в браузере</a>
+        <a class="btn quiet" href="https://discord.gg/H8gErENmWe" rel="noopener">Зайти в Discord</a>
+        <a class="btn subtle" href="/tips/">Руководства</a>
+      </div>
+      <div class="queue" aria-live="off">
+        <span class="qtop"><span class="qdot" aria-hidden="true"></span>Ратуша до 10-го уровня</span>
+        <span class="left" id="left">3д 22ч 14м</span>
+        <span class="why">Реальное время. Закрой игру — и строители <b>продолжат работу</b>.</span>
+        <div class="qtrack" aria-hidden="true"><i></i></div>
+      </div>
     </div>
-    <div class="queue" aria-live="off">
-      <span class="what">Ратуша до 10-го уровня</span>
-      <span class="left" id="left">3d 22h 14m</span>
-      <span class="why">Реальное время. Закрой игру — строители <b>продолжат работу</b>.</span>
+
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone phone-back">
+        <img src="/img/screen-map.webp" width="540" height="1169" alt="">
+      </div>
+      <div class="phone phone-front">
+        <img src="/img/screen-city.webp" width="540" height="1169" alt="">
+        <span class="phone-tag">Живая игра прямо в браузере</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="plays">
-  <div>
-    <h2>Как играть</h2>
-    <h3>Строй на годы вперёд</h3>
-    <p>Преврати один город в королевство. Постройки и исследования идут часами, потом днями, и у каждого города своё древо технологий. Кнопки ускорения нет.</p>
-    <h3>Бой по цифрам</h3>
-    <p>Все битвы идут на одном движке с одинаковыми правилами для тебя, городов NPC и других игроков. Важны типы войск, укрепления, исследования и характеристики героев, а Маг войны покажет любой бой раунд за раундом. Проверяй планы в симуляторе битв и в задачах Военной академии.</p>
-    <h3>Один или с альянсом</h3>
-    <p>Играй в одиночку сколько угодно. Создай бесплатный аккаунт ради облачных сохранений, рейтинга, мирового чата, сборов и подкреплений альянса, вторжений по желанию и полей битвы PvP.</p>
-  </div>
-  <div class="strip" tabindex="0" aria-label="Скриншоты игры">
-    <figure><img src="/img/screen-city.webp" width="540" height="1168" alt="Экран города: ресурсы, строители и участки под постройки" loading="lazy"><figcaption>Твой город и его строители</figcaption></figure>
-    <figure><img src="/img/screen-map.webp" width="540" height="1168" alt="Карта мира с уровнями долин и городов NPC на каждой клетке" loading="lazy"><figcaption>Карта павшего королевства</figcaption></figure>
-    <figure><img src="/img/screen-college.webp" width="540" height="1168" alt="Список боевых задач Военной академии" loading="lazy"><figcaption>Задачи Военной академии</figcaption></figure>
-    <figure><img src="/img/screen-war.webp" width="540" height="1168" alt="Симулятор битв с численностью войск обеих сторон" loading="lazy"><figcaption>Симулятор битв</figcaption></figure>
+<section class="pillars-sec" aria-label="Главные принципы">
+  <div class="wrap">
+    <div class="pillars">
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>100% Без Pay-to-Win</h3>
+        <p>Никаких ускорителей в продаже, никаких VIP-уровней, рекламы и покупок ради статов. В магазине только косметика.</p>
+        <a href="/tips/pay-to-win.html">Наше обещание ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>Настоящее реальное время</h3>
+        <p>Постройки и исследования занимают часы, затем дни, и у каждого города своё древо технологий. Прогресс идёт, пока ты спишь.</p>
+        <a href="/tips/why-slow.html">Почему Ibory не спешит ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/></svg></span>
+        <h3>Один честный боевой движок</h3>
+        <p>Одинаковые формулы для тебя, крепостей NPC и других игроков. Пересматривай каждый раунд в Маге войны.</p>
+        <a href="/tips/strategy.html">Бой и тактика ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>
+        <h3>Мгновенный запуск в браузере</h3>
+        <p>Отлично работает на телефоне и ПК как устанавливаемое веб-приложение — запускай сразу без скачивания.</p>
+        <a href="/play/?lang=ru">Открыть Ibory ›</a>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="heroes">
-  <h2>Герои истории</h2>
-  <p>Крути колесо, чтобы получить героев: они поведут твои походы, будут управлять городами и защищать стены. Величайшие ждут в исторических городах на карте: сломи лояльность города, и его герой перейдёт к тебе.</p>
-  <ul class="faces">
-    <li><img src="/img/hero-joan-of-arc.webp" alt="" loading="lazy">Жанна д'Арк</li>
-    <li><img src="/img/hero-genghis-khan.webp" alt="" loading="lazy">Чингисхан</li>
-    <li><img src="/img/hero-saladin.webp" alt="" loading="lazy">Саладин</li>
-    <li><img src="/img/hero-boudica.webp" alt="" loading="lazy">Боудикка</li>
-    <li><img src="/img/hero-charlemagne.webp" alt="" loading="lazy">Карл Великий</li>
-    <li><img src="/img/hero-leonidas.webp" alt="" loading="lazy">Леонид</li>
-    <li><img src="/img/hero-tomyris.webp" alt="" loading="lazy">Томирис</li>
-    <li><img src="/img/hero-sun-tzu.webp" alt="" loading="lazy">Сунь-цзы</li>
-    <li><img src="/img/hero-julius-caesar.webp" alt="" loading="lazy">Юлий Цезарь</li>
-    <li><img src="/img/hero-cleopatra-2.webp" alt="" loading="lazy">Клеопатра</li>
-  </ul>
+<section class="realm-sec" id="gameplay">
+  <div class="wrap">
+    <div class="sechead-row">
+      <div class="sechead">
+        <h2>Внутри павшего королевства</h2>
+        <p>Глубокое градостроительство, тактические войны, исторические герои и подземелья в реальном времени — всё в одном живом мире.</p>
+      </div>
+      <a class="textlink" href="/tips/getting-started.html">Гайд для новичков →</a>
+    </div>
+
+    <div class="realm-grid">
+      <div class="realm-tabs" role="tablist" aria-label="Особенности игры">
+        <button class="rtab" role="tab" id="rt-city" aria-selected="true" aria-controls="rp-city" data-rtab="city">
+          <b>Город и Империя</b>
+          <span>Несколько городов, свои технологии и Кузница Атлантиды</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-map" aria-selected="false" aria-controls="rp-map" data-rtab="map">
+          <b>Карты Королевства и Сервера</b>
+          <span>Долины, крепости NPC, монстры и войны за Трон</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-heroes" aria-selected="false" aria-controls="rp-heroes" data-rtab="heroes">
+          <b>Герои истории и Драконы</b>
+          <span>Более 80 легенд, должности, мифическая экипировка и драконы</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-caves" aria-selected="false" aria-controls="rp-caves" data-rtab="caves">
+          <b>Мини-игра «Пещеры»</b>
+          <span>Подземный автобаттлер героев в реальном времени</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-college" aria-selected="false" aria-controls="rp-college" data-rtab="college">
+          <b>Задачи Военной академии</b>
+          <span>Более 200 точных тактических испытаний без потерь</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-war" aria-selected="false" aria-controls="rp-war" data-rtab="war">
+          <b>Симулятор Военного зала</b>
+          <span>Расчёт боя 1:1, подбор слоёв и Маг войны</span>
+        </button>
+      </div>
+
+      <div class="realm-stage">
+        <div class="rpanel" role="tabpanel" id="rp-city" aria-labelledby="rt-city">
+          <div class="rshot"><img src="/img/screen-city.webp" width="540" height="1169" alt="Экран города с пиксельными постройками, Ратушей, домами, казармами и ресурсами"></div>
+          <div class="rcopy">
+            <h3>Строй на долгую перспективу</h3>
+            <p>Преврати одно укреплённое поселение в обширное королевство специализированных городов. Балансируй дома, казармы, поля ресурсов и отдельные академии, а в эндгейме открой Кузницу и Архив Атлантиды.</p>
+            <ul class="rpts">
+              <li>У каждого города собственные стены, должности и уровни исследований.</li>
+              <li>Назначай мэров, наставников, учёных и защитников стен ради реальных бонусов.</li>
+              <li>Открывай визуальные темы городов без какого-либо влияния на характеристики.</li>
+            </ul>
+            <a class="textlink" href="/tips/buildings.html">Изучить постройки и планировку →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-map" aria-labelledby="rt-map" hidden>
+          <div class="rshot"><img src="/img/screen-map.webp" width="540" height="1169" alt="Детализированная средневековая карта королевства с лесами, холмами, озёрами, крепостями NPC и твоим замком" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Покори павшее королевство</h3>
+            <p>Разведуй долины ради бонусов к ресурсам, фарми города NPC с 1-го по 10-й уровень, охоться на монстров ради редких материалов и веди слаженные осады великих исторических твердынь.</p>
+            <ul class="rpts">
+              <li>Выбирай между детализированной живописной картой, пиксель-артом и простым видом.</li>
+              <li>Координируй сборы альянса на живой Карте Сервера в борьбе за Трон.</li>
+              <li>Наблюдай за походами в реальном времени — с крылатыми драконами за спинами героев.</li>
+            </ul>
+            <a class="textlink" href="/tips/map.html">Гайд по картам Королевства и Сервера →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-heroes" aria-labelledby="rt-heroes" hidden>
+          <div class="rshot"><img src="/img/screen-heroes.webp" width="540" height="1169" alt="Экран героев с Жанной д'Арк, Чингисханом, Саладином и Боудиккой на должностях и в Пиршественном зале" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Собирай легенды истории</h3>
+            <p>Крути Колесо фортуны или осаждай исторические города на карте, чтобы привлечь на свою сторону Жанну д'Арк, Чингисхана, Саладина и Боудикку. Снаряжай их кованой бронёй, созвездиями и стихийными драконами.</p>
+            <ul class="rpts">
+              <li>Более 80 исторических героев с портретами из общественного достояния и уникальными статами.</li>
+              <li>Куй звёздные комплекты, возвышай мифическое снаряжение в Кузнице Атлантиды и открывай книги навыков.</li>
+              <li>Выводи драконов Гейл, Синдер, Вард, Бруд и Эгиду, чтобы они летели рядом с армией.</li>
+            </ul>
+            <a class="textlink" href="/tips/historic-heroes.html">Все исторические герои →</a>
+          </div>
+        </div>
+
+        <div class="rpanel land" role="tabpanel" id="rp-caves" aria-labelledby="rt-caves" hidden>
+          <div class="rshot"><img src="/img/screen-caves.webp" width="920" height="520" alt="Мини-игра Пещеры в реальном времени: герои сражаются на подземной сетке" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Спустись в Пещеры</h3>
+            <p>Пока армии идут в поход, а строители возводят стены, отправь героев под землю в «Пещеры» — полноценный автобаттлер в реальном времени с синергиями, реликвиями, знамёнами и постоянными бонусами для всей империи.</p>
+            <ul class="rpts">
+              <li>Набирай исторических героев, собирай синергии фракций и куй реликвии на всё более глубоких уровнях.</li>
+              <li>Получай постоянные усиления войск, жетоны и редкие материалы для своих городов.</li>
+              <li>Никакой энергии и таймеров — спускайся в бой, когда захочется живого экшена.</li>
+            </ul>
+            <a class="textlink" href="/tips/caves.html">Как устроены Пещеры →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-college" aria-labelledby="rt-college" hidden>
+          <div class="rshot"><img src="/img/screen-college.webp" width="540" height="1169" alt="Экран Военной академии со списком тактических задач и звёздами" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Отточи тактику в Военной академии</h3>
+            <p>Проверь своё мастерство в более чем 200 детерминированных боевых задачах — от чистых атак на долины до многоволновых осад исторических городов и обороны стен — используя свои реальные войска без реальных потерь.</p>
+            <ul class="rpts">
+              <li>Один и тот же план всегда даёт один и тот же результат, позволяя отточить каждый слой войск.</li>
+              <li>Зарабатывай звёзды Победы, Уверенной и Мастерской победы за разовые награды.</li>
+              <li>Разбирай каждый раунд в Маге войны, чтобы видеть, почему строй выстоял или дрогнул.</li>
+            </ul>
+            <a class="textlink" href="/tips/strategy.html">Изучить тактику боя →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-war" aria-labelledby="rt-war" hidden>
+          <div class="rshot"><img src="/img/screen-war.webp" width="540" height="1169" alt="Симулятор 1:1 Военного зала с иллюстрацией зала и загруженной армией" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Просчитай всё до похода</h3>
+            <p>Встроенный Военный зал работает 1:1 на живом боевом движке — учитывая исследования, статы героев, звёздные сеты, созвездия, драконов, укрепления и элитные войска — ещё до того, как первый солдат выйдет за ворота.</p>
+            <ul class="rpts">
+              <li>Загружай свою армию, исследования или оборону города в одно касание.</li>
+              <li>Запускай 20 прогонов Монте-Карло или автооптимизацию слоёв ради минимальных потерь.</li>
+              <li>Никакого скрытого рандома или тайных модификаторов — каждая цифра проверяема.</li>
+            </ul>
+            <a class="textlink" href="/tips/troops.html">Характеристики войск и математика боя →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="last">
-  <h2 style="font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--display);margin:0 0 12px">Это надолго</h2>
-  <p>Медали выпадают меньше чем в 1% побед. Снаряжение куётся из очень редких материалов, а исторический герой — настоящее достижение. Если тебе это по душе, ты здесь свой.</p>
-  <div class="cta" style="margin-top:22px"><a class="btn main" href="/play/?lang=ru">Играть в браузере</a></div>
+<section class="heroes-sec">
+  <div class="wrap">
+    <div class="sechead-row">
+      <div class="sechead">
+        <h2>Герои истории</h2>
+        <p>Величайшие полководцы ждут в исторических городах на карте: сломи верность города, и его герой присягнёт твоему залу.</p>
+      </div>
+      <a class="textlink" href="/tips/historic-heroes.html">Все 80+ исторических героев →</a>
+    </div>
+    <ul class="faces">
+      <li><div class="fpic"><img src="/img/hero-joan-of-arc.webp" alt="Жанна д'Арк" loading="lazy"></div><span class="fname">Жанна д'Арк</span><span class="fsub">Орлеанская дева</span></li>
+      <li><div class="fpic"><img src="/img/hero-genghis-khan.webp" alt="Чингисхан" loading="lazy"></div><span class="fname">Чингисхан</span><span class="fsub">Великий хан</span></li>
+      <li><div class="fpic"><img src="/img/hero-saladin.webp" alt="Саладин" loading="lazy"></div><span class="fname">Саладин</span><span class="fsub">Султан Египта</span></li>
+      <li><div class="fpic"><img src="/img/hero-boudica.webp" alt="Боудикка" loading="lazy"></div><span class="fname">Боудикка</span><span class="fsub">Царица иценов</span></li>
+      <li><div class="fpic"><img src="/img/hero-charlemagne.webp" alt="Карл Великий" loading="lazy"></div><span class="fname">Карл Великий</span><span class="fsub">Император Запада</span></li>
+      <li><div class="fpic"><img src="/img/hero-leonidas.webp" alt="Леонид" loading="lazy"></div><span class="fname">Леонид</span><span class="fsub">Царь Спарты</span></li>
+      <li><div class="fpic"><img src="/img/hero-tomyris.webp" alt="Томирис" loading="lazy"></div><span class="fname">Томирис</span><span class="fsub">Царица массагетов</span></li>
+      <li><div class="fpic"><img src="/img/hero-sun-tzu.webp" alt="Сунь-цзы" loading="lazy"></div><span class="fname">Сунь-цзы</span><span class="fsub">Мастер войны</span></li>
+      <li><div class="fpic"><img src="/img/hero-julius-caesar.webp" alt="Юлий Цезарь" loading="lazy"></div><span class="fname">Юлий Цезарь</span><span class="fsub">Полководец Рима</span></li>
+      <li><div class="fpic"><img src="/img/hero-cleopatra-2.webp" alt="Клеопатра" loading="lazy"></div><span class="fname">Клеопатра</span><span class="fsub">Царица Нила</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="modes-sec" aria-label="Одиночная игра и мультиплеер">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>В одиночку или в верном альянсе</h2>
+      <p>Тебя не разгромят, пока ты осваиваешься — играй в одиночку сколько угодно, а в мультиплеер переходи, когда будешь готов.</p>
+    </div>
+    <div class="modes">
+      <article class="mode">
+        <span class="mtag">Одиночная игра</span>
+        <h3>Правь в своём темпе</h3>
+        <p>Начни игру за секунды, даже не создавая аккаунт. Сохранение хранится на твоём устройстве с полным доступом ко всему королевству.</p>
+        <ul>
+          <li>Захватывай долины, города NPC, бродячих монстров и исторические твердыни.</li>
+          <li>Пройди более 200 задач Военной академии и спустись в глубины Пещер.</li>
+          <li>Никакого принудительного PvP и ночных разгромов, пока ты строишь державу.</li>
+        </ul>
+      </article>
+      <article class="mode ally">
+        <span class="mtag">Мультиплеер и Альянсы</span>
+        <h3>Сражайся за Трон</h3>
+        <p>Создай бесплатный аккаунт в любой момент, чтобы хранить королевство в облаке и вступить в живые войны сервера.</p>
+        <ul>
+          <li>Облачные сохранения между устройствами, глобальные рейтинги и мировой чат.</li>
+          <li>Совместные сборы альянса, подкрепления городам и постройки альянса.</li>
+          <li>Войны за Трон на Карте Сервера, добровольные вторжения и поля битв PvP.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="last-sec">
+  <div class="wrap">
+    <div class="last-card">
+      <div class="last-in">
+        <h2>Рассчитана на долгий путь</h2>
+        <p>Медали выпадают реже чем в 1% побед. Снаряжение куётся из редчайших материалов, а взятие исторического города — настоящее событие. Если тебе по душе неспешная, честная стратегия на месяцы вперёд — ты по адресу.</p>
+        <div class="cta">
+          <a class="btn main" href="/play/?lang=ru">Играть в браузере</a>
+          <a class="btn quiet" href="/tips/">Открыть IboryTips</a>
+          <a class="btn subtle" href="https://discord.gg/H8gErENmWe" rel="noopener">Зайти в Discord</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
 <footer class="foot"><div>
   <a href="/play/?lang=ru">Играть</a>
   <a href="https://discord.gg/H8gErENmWe" rel="noopener">Discord</a>
+  <a href="/tips/">Руководства IboryTips</a>
   <a href="/ru/account.html">Твой аккаунт</a>
   <a href="/ru/privacy.html">Политика конфиденциальности</a>
   <span>© 2026 Ibory. Портреты героев — произведения, перешедшие в общественное достояние.</span>
 </div></footer>
 
 <script>
-// the build queue counts down in real time, like the game's own timers
+/* Live ticking build queue clock */
 (function(){
   var el=document.getElementById("left"); if (!el) return;
   var end=Date.now()+((3*24+22)*3600+14*60+6)*1000;
   function pad(n){ return (n<10?"0":"")+n; }
-  function tick(){ var s=Math.max(0,Math.floor((end-Date.now())/1000)), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
-    el.textContent=d+"d "+h+"h "+pad(m)+"m "+pad(s%60)+"s"; }
+  function tick(){
+    var s=Math.max(0,Math.floor((end-Date.now())/1000)),
+        d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
+    el.textContent=d+"д "+h+"ч "+pad(m)+"м "+pad(s%60)+"с";
+  }
   tick(); setInterval(tick,1000);
 })();
-</script>
-<script>
-// the Other games menu closes when you tap anywhere else, or press Escape
+/* Interactive 6-feature gameplay showcase tabs */
+(function(){
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".rtab"));
+  if (!tabs.length) return;
+  function pick(k){
+    tabs.forEach(function(b){
+      var on=b.getAttribute("data-rtab")===k;
+      b.setAttribute("aria-selected", on?"true":"false");
+      var p=document.getElementById("rp-"+b.getAttribute("data-rtab"));
+      if (p) p.hidden=!on;
+    });
+  }
+  tabs.forEach(function(b,idx){
+    b.addEventListener("click", function(){ pick(b.getAttribute("data-rtab")); });
+    b.addEventListener("keydown", function(e){
+      var n=null;
+      if (e.key==="ArrowDown"||e.key==="ArrowRight") n=tabs[(idx+1)%tabs.length];
+      else if (e.key==="ArrowUp"||e.key==="ArrowLeft") n=tabs[(idx-1+tabs.length)%tabs.length];
+      if (n){ e.preventDefault(); n.focus(); pick(n.getAttribute("data-rtab")); }
+    });
+  });
+})();
+/* Top-bar dropdowns close on outside click or Escape */
 (function(){ document.querySelectorAll(".bar details.more").forEach(function(d){
   document.addEventListener("click", function(e){ if (d.open && !d.contains(e.target)) d.open=false; });
   document.addEventListener("keydown", function(e){ if (e.key==="Escape" && d.open){ d.open=false; d.querySelector("summary").focus(); } }); });

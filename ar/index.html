@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ibory | إيبوري</title>
-<meta name="description" content="إيبوري لعبة استراتيجية من العصور الوسطى، بطيئة وقاسية وتجري في الوقت الحقيقي. ابنِ المدن، واجمع أبطالًا من التاريخ، وأغِر على الوديان، وحاصر المدن التاريخية، وحدك أو مع تحالف.">
-<meta name="theme-color" content="#252a27">
+<title>Ibory — استراتيجية من العصور الوسطى بالوقت الحقيقي</title>
+<meta name="description" content="إيبوري لعبة استراتيجية من العصور الوسطى، بطيئة وقاسية وتجري في الوقت الحقيقي. ابنِ المدن، واجمع أبطالًا من التاريخ، وتوغّل في الكهوف، وحاصر المدن التاريخية — مجانية، بلا إعلانات، وبلا دفع للفوز.">
+<meta name="theme-color" content="#0e1215">
 <link rel="icon" href="/img/icon-192.png">
-<meta property="og:title" content="Ibory">
+<meta property="og:title" content="Ibory — استراتيجية من العصور الوسطى بالوقت الحقيقي">
 <meta property="og:description" content="لعبة استراتيجية من العصور الوسطى، بطيئة وقاسية وتجري في الوقت الحقيقي. مجانية، بلا إعلانات، ولا شيء للشراء يجعلك أقوى.">
-<meta property="og:image" content="https://iborygame.com/img/icon-512.png">
+<meta property="og:image" content="https://iborygame.com/img/hero-bg.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
@@ -23,72 +23,16 @@
 <link rel="alternate" hreflang="ko" href="https://iborygame.com/ko/">
 <link rel="alternate" hreflang="ar" href="https://iborygame.com/ar/">
 <link rel="stylesheet" href="/site.css">
-<style>
-/* hero: the game's own map, full bleed, with the title held on its left */
-.hero{position:relative;min-height:min(84vh,720px);display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--rule)}
-.hero .ground{position:absolute;inset:0;background:url(/img/map.webp) center/cover no-repeat;image-rendering:pixelated;transform:scale(1.04)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,32,30,.96) 0%,rgba(28,32,30,.86) 38%,rgba(28,32,30,.35) 72%,rgba(28,32,30,.15) 100%),linear-gradient(0deg,rgba(28,32,30,.9) 0%,rgba(28,32,30,0) 40%)}
-.hero .in{position:relative;z-index:1;max-width:1120px;width:100%;margin:0 auto;padding:56px 24px 64px}
-.hero h1{font:700 clamp(2.3rem,5.2vw,3.9rem)/1.08 var(--display);margin:0;max-width:13ch;letter-spacing:.01em}
-.hero p.lede{font-size:1.2rem;max-width:34ch;color:var(--ink);margin:20px 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-
-/* the build queue: Ibory's real-time clock, ticking */
-.queue{margin-top:40px;display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:4px 18px;background:rgba(28,32,30,.88);border:1px solid #4a534d;border-radius:10px;padding:14px 18px}
-.queue .what{font-size:.98rem;color:var(--dim)}
-.queue .left{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums;color:var(--gold-hi);grid-row:span 2;text-align:right;min-width:9.5ch}
-.queue .why{font-size:.92rem;color:var(--dim)}
-.queue .why b{color:var(--ink);font-weight:500}
-
-/* how it plays */
-.plays{max-width:1120px;margin:0 auto;padding:72px 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:start}
-.plays h2,.heroes h2{font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--display);margin:0 0 14px}
-.plays h3{font:700 1.15rem var(--display);color:var(--gold-hi);margin:28px 0 4px}
-.plays p{margin:0;max-width:52ch;color:#d9ddd6}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0 -4px}
-.strip figure{flex:0 0 min(62%,250px);margin:0;scroll-snap-align:start}
-.strip img{width:100%;height:auto;border-radius:14px;border:1px solid #4a534d;background:var(--slate-deep)}
-.strip figcaption{font-size:.92rem;color:var(--dim);margin-top:8px}
-
-/* heroes from history */
-.heroes{max-width:1120px;margin:0 auto;padding:56px 24px 24px}
-.heroes p{max-width:60ch;color:#d9ddd6;margin:0 0 22px}
-.faces{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
-.faces li{font-size:.85rem;color:var(--dim);line-height:1.25}
-.faces img{width:100%;height:auto;aspect-ratio:1;border-radius:8px;border:2px solid #6b5a2c;margin-bottom:6px}
-
-/* closing */
-.last{max-width:1120px;margin:0 auto;padding:56px 24px 8px}
-.last p{max-width:56ch;color:#d9ddd6}
-
-@media (max-width:860px){
-  .plays{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:56px}
-  .faces{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-@media (max-width:560px){
-  .hero{min-height:88vh}
-  .hero::after{background:linear-gradient(0deg,rgba(28,32,30,.97) 0%,rgba(28,32,30,.9) 46%,rgba(28,32,30,.45) 100%)}
-  .hero{align-items:flex-end}
-  .hero .in{padding:40px 16px 40px}
-  .hero p.lede{font-size:1.1rem}
-  .queue{display:grid;margin-top:28px}
-  .queue .left{font-size:1.3rem}
-  .plays,.heroes,.last{padding-left:16px;padding-right:16px}
-  .faces{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .faces li:nth-child(n+9){display:none}
-}
-@media (prefers-reduced-motion:no-preference){
-  .hero .ground{animation:drift 60s ease-in-out infinite alternate}
-  @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.1) translate(-2%,-1.5%)}}
-}
-</style>
+<link rel="stylesheet" href="/landing.css">
 </head>
 <body>
+<div class="topbar">
 <header class="bar">
-  <a class="brand" href="/ar/"><img src="/img/icon-192.png" alt="">Ibory</a>
+  <a class="brand" href="/ar/"><img src="/img/icon-192.png" alt=""><span class="bn">Ibory</span></a>
   <nav aria-label="القائمة الرئيسية">
-    <a href="/play/?lang=ar">العب</a>
+    <a class="nav-play" href="/play/?lang=ar">العب</a>
     <a href="https://discord.gg/H8gErENmWe" rel="noopener">Discord</a>
+    <a class="tipsl" href="/tips/"><span class="tl">Ibory</span>Tips</a>
     <details class="more">
       <summary>ألعاب أخرى</summary>
       <div class="menu">
@@ -101,88 +45,316 @@
     <a class="wide" href="/ar/account.html">الحساب</a>
   </nav>
 </header>
+</div>
 
 <main>
 <section class="hero">
-  <div class="ground" role="img" aria-label="خريطة عالم إيبوري: وديان ومدن NPC ومدينة تاريخية في المملكة الساقطة"></div>
+  <div class="ground" role="img" aria-label="قلعة حجرية قوطية مضاءة بالمشاعل تطل على وادٍ ضبابي من العصور الوسطى مع فرسان يسيرون على الطريق"></div>
   <div class="in">
-    <h1>رحل الملك. والمملكة لك لتحكمها.</h1>
-    <p class="lede">لعبة استراتيجية بطيئة من العصور الوسطى تجري في الوقت الحقيقي. مجانية، بلا إعلانات، ولا شيء للشراء يجعلك أقوى.</p>
-    <div class="cta">
-      <a class="btn main" href="/play/?lang=ar">العب في متصفحك</a>
-      <a class="btn quiet" href="https://discord.gg/H8gErENmWe" rel="noopener">انضم إلى ديسكورد</a>
+    <div>
+      <span class="kicker"><i></i>استراتيجية قوطية من العصور الوسطى · بلا دفع للفوز</span>
+      <h1>رحل الملك. <span>والمملكة لك لتحكمها.</span></h1>
+      <p class="lede">لعبة استراتيجية بطيئة وقاسية من العصور الوسطى تجري في الوقت الحقيقي. ابنِ المدن على مدى أيام، وقد أبطال التاريخ، وتوغّل في الكهوف، وحاصر الحصون التاريخية — مجانية، بلا إعلانات، ولا شيء للشراء يجعلك أقوى.</p>
+      <div class="cta">
+        <a class="btn main" href="/play/?lang=ar">العب في متصفحك</a>
+        <a class="btn quiet" href="https://discord.gg/H8gErENmWe" rel="noopener">انضم إلى ديسكورد</a>
+        <a class="btn subtle" href="/tips/">أدلة اللاعبين</a>
+      </div>
+      <div class="queue" aria-live="off">
+        <span class="qtop"><span class="qdot" aria-hidden="true"></span>قاعة البلدة إلى المستوى 10</span>
+        <span class="left" id="left">3ي 22س 14د</span>
+        <span class="why">وقت حقيقي. أغلق اللعبة و<b>يواصل البنّاؤون العمل</b>.</span>
+        <div class="qtrack" aria-hidden="true"><i></i></div>
+      </div>
     </div>
-    <div class="queue" aria-live="off">
-      <span class="what">قاعة البلدة إلى المستوى 10</span>
-      <span class="left" id="left">3ي 22س 14د</span>
-      <span class="why">وقت حقيقي. أغلق اللعبة و<b>يواصل البنّاؤون العمل</b>.</span>
+
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone phone-back">
+        <img src="/img/screen-map.webp" width="540" height="1169" alt="">
+      </div>
+      <div class="phone phone-front">
+        <img src="/img/screen-city.webp" width="540" height="1169" alt="">
+        <span class="phone-tag">لعب مباشر في المتصفح</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="plays">
-  <div>
-    <h2>كيف تُلعب</h2>
-    <h3>ابنِ للمدى الطويل</h3>
-    <p>حوّل بلدة واحدة إلى مملكة من المدن. تستغرق المباني والأبحاث ساعات، ثم أيامًا، ولكل مدينة شجرة تقنياتها الخاصة. لا يوجد زر للتسريع.</p>
-    <h3>قاتل بالأرقام</h3>
-    <p>تجري كل معركة على محرّك واحد بالقواعد نفسها لك ولمدن NPC وللاعبين الآخرين. أنواع القوات والتحصينات والأبحاث وإحصاءات الأبطال كلها تُحسب، ويعيد ساحر الحرب عرض أي معركة جولةً بجولة. جرّب خططك في محاكي المعارك وألغاز الكلية الحربية.</p>
-    <h3>وحدك، أو مع تحالف</h3>
-    <p>العب فرديًا ما شئت. أنشئ حسابًا مجانيًا للحفظ السحابي ولوحة الصدارة ودردشة العالم وحشود التحالف وتعزيزاته، والغزوات الاختيارية وساحات معارك PvP.</p>
-  </div>
-  <div class="strip" tabindex="0" aria-label="لقطات من اللعبة">
-    <figure><img src="/img/screen-city.webp" width="540" height="1168" alt="شاشة المدينة: الموارد والبنّاؤون وقطع البناء في البلدة" loading="lazy"><figcaption>بلدتك وبنّاؤوها</figcaption></figure>
-    <figure><img src="/img/screen-map.webp" width="540" height="1168" alt="خريطة العالم، مع مستويات الوديان ومدن NPC على كل مربّع" loading="lazy"><figcaption>خريطة المملكة الساقطة</figcaption></figure>
-    <figure><img src="/img/screen-college.webp" width="540" height="1168" alt="قائمة ألغاز المعارك في الكلية الحربية" loading="lazy"><figcaption>ألغاز الكلية الحربية</figcaption></figure>
-    <figure><img src="/img/screen-war.webp" width="540" height="1168" alt="محاكي المعارك مع أعداد القوات للطرفين" loading="lazy"><figcaption>محاكي المعارك</figcaption></figure>
+<section class="pillars-sec" aria-label="المبادئ الأساسية">
+  <div class="wrap">
+    <div class="pillars">
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>100% بلا دفع للفوز</h3>
+        <p>لا مسرّعات للبيع، ولا رتب VIP، ولا إعلانات، ولا شيء في المتجر يمنح قوّة. مظاهر تجميلية فقط.</p>
+        <a href="/tips/pay-to-win.html">اقرأ تعهّدنا ‹</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>استمرارية في الوقت الحقيقي</h3>
+        <p>تستغرق المباني والأبحاث ساعات ثم أيامًا، ولكل مدينة شجرة تقنياتها الخاصة. يستمر التقدّم وأنت نائم.</p>
+        <a href="/tips/why-slow.html">لماذا إيبوري بطيئة ‹</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/></svg></span>
+        <h3>محرّك معارك واحد عادل</h3>
+        <p>القواعد الرياضية نفسها تحكمك وتحكم حصون NPC واللاعبين الآخرين. أعد مشاهدة كل جولة في ساحر الحرب.</p>
+        <a href="/tips/strategy.html">القتال والتكتيكات ‹</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>
+        <h3>لعب فوري عبر المتصفح</h3>
+        <p>تعمل بسلاسة على الهواتف والحواسيب كتطبيق ويب قابل للتثبيت — ابدأ فورًا دون أي تحميل.</p>
+        <a href="/play/?lang=ar">افتح إيبوري ‹</a>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="heroes">
-  <h2>أبطال من التاريخ</h2>
-  <p>أدر العجلة لتحصل على أبطال يقودون مسيراتك ويديرون مدنك ويحرسون أسوارك. أعظمهم محتجَزون في المدن التاريخية على الخريطة: اكسر ولاء المدينة فينضمّ إليك بطلها.</p>
-  <ul class="faces">
-    <li><img src="/img/hero-joan-of-arc.webp" alt="" loading="lazy">جان دارك</li>
-    <li><img src="/img/hero-genghis-khan.webp" alt="" loading="lazy">جنكيز خان</li>
-    <li><img src="/img/hero-saladin.webp" alt="" loading="lazy">صلاح الدين الأيوبي</li>
-    <li><img src="/img/hero-boudica.webp" alt="" loading="lazy">بوديكا</li>
-    <li><img src="/img/hero-charlemagne.webp" alt="" loading="lazy">شارلمان</li>
-    <li><img src="/img/hero-leonidas.webp" alt="" loading="lazy">ليونيداس</li>
-    <li><img src="/img/hero-tomyris.webp" alt="" loading="lazy">توميريس</li>
-    <li><img src="/img/hero-sun-tzu.webp" alt="" loading="lazy">سون تزو</li>
-    <li><img src="/img/hero-julius-caesar.webp" alt="" loading="lazy">يوليوس قيصر</li>
-    <li><img src="/img/hero-cleopatra-2.webp" alt="" loading="lazy">كليوباترا</li>
-  </ul>
+<section class="realm-sec" id="gameplay">
+  <div class="wrap">
+    <div class="sechead-row">
+      <div class="sechead">
+        <h2>داخل المملكة الساقطة</h2>
+        <p>بناء مدن عميق، وحروب تكتيكية، وأبطال تاريخيون، ومغامرات زنزانات بالوقت الحقيقي — كلها تنبض بالحياة في مملكة واحدة.</p>
+      </div>
+      <a class="textlink" href="/tips/getting-started.html">دليل اللاعب الجديد ←</a>
+    </div>
+
+    <div class="realm-grid">
+      <div class="realm-tabs" role="tablist" aria-label="مزايا اللعبة">
+        <button class="rtab" role="tab" id="rt-city" aria-selected="true" aria-controls="rp-city" data-rtab="city">
+          <b>المدينة والإمبراطورية</b>
+          <span>توسّع متعدد المدن، أبحاث مستقلة، ومصهر أطلنطس</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-map" aria-selected="false" aria-controls="rp-map" data-rtab="map">
+          <b>خرائط المملكة والخادم</b>
+          <span>وديان، وحصون NPC، ووحوش، وحروب العرش</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-heroes" aria-selected="false" aria-controls="rp-heroes" data-rtab="heroes">
+          <b>أبطال التاريخ والتنانين</b>
+          <span>أكثر من 80 أسطورة، ومناصب، وعتاد أسطوري وتنانين</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-caves" aria-selected="false" aria-controls="rp-caves" data-rtab="caves">
+          <b>لعبة الكهوف المصغّرة</b>
+          <span>معارك أبطال تلقائية بالوقت الحقيقي تحت الأرض</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-college" aria-selected="false" aria-controls="rp-college" data-rtab="college">
+          <b>ألغاز الكلية الحربية</b>
+          <span>أكثر من 200 تحدٍ تكتيكي حتمي بلا خسائر حقيقية</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-war" aria-selected="false" aria-controls="rp-war" data-rtab="war">
+          <b>محاكي غرفة الحرب</b>
+          <span>حسابات قتال 1:1، ومُحسّن الطبقات، وساحر الحرب</span>
+        </button>
+      </div>
+
+      <div class="realm-stage">
+        <div class="rpanel" role="tabpanel" id="rp-city" aria-labelledby="rt-city">
+          <div class="rshot"><img src="/img/screen-city.webp" width="540" height="1169" alt="شاشة المدينة تعرض مباني البكسل وقاعة البلدة والمساكن والثكنات وسجل الموارد"></div>
+          <div class="rcopy">
+            <h3>ابنِ للمدى الطويل</h3>
+            <p>حوّل مستوطنة محصّنة واحدة إلى مملكة واسعة من المدن المتخصّصة. وازن بين المساكن والثكنات وحقول الموارد وأشجار الأكاديمية المستقلة — ثم انطلق نحو مصهر وأرشيف أطلنطس في المراحل المتقدمة.</p>
+            <ul class="rpts">
+              <li>تحتفظ كل مدينة بأسوارها ومناصبها ومستويات أبحاثها الخاصة.</li>
+              <li>عيّن عمدةً ومدرّبًا وباحثًا وحارسًا للأسوار لتحصل على مكافآت حقيقية.</li>
+              <li>افتح مظاهر بصرية مخصّصة لمدينتك دون أن تغيّر الإحصاءات أبدًا.</li>
+            </ul>
+            <a class="textlink" href="/tips/buildings.html">استكشف المباني وتخطيط المدينة ←</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-map" aria-labelledby="rt-map" hidden>
+          <div class="rshot"><img src="/img/screen-map.webp" width="540" height="1169" alt="خريطة مملكة قوطية مفصّلة بالغابات والتلال والبحيرات وحصون NPC وقلعتك" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>افتح المملكة الساقطة</h3>
+            <p>استكشف الوديان لزيادة الموارد، وأغِر على مدن NPC من المستوى 1 إلى 10، واصطد وحوش الخريطة لجمع مواد الصياغة النادرة، ونسّق الحصارات على الحصون التاريخية الضخمة.</p>
+            <ul class="rpts">
+              <li>اختر بين الخريطة المرسومة المفصّلة، أو فن البكسل، أو العرض البسيط.</li>
+              <li>نسّق حشود التحالف على خريطة الخادم المباشرة للظفر بالعرش.</li>
+              <li>تتبّع المسيرات بالوقت الحقيقي — مع تنانين تحلّق خلف أبطالها.</li>
+            </ul>
+            <a class="textlink" href="/tips/map.html">اقرأ دليل خريطتي المملكة والخادم ←</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-heroes" aria-labelledby="rt-heroes" hidden>
+          <div class="rshot"><img src="/img/screen-heroes.webp" width="540" height="1169" alt="شاشة الأبطال تعرض جان دارك وجنكيز خان وصلاح الدين وبوديكا في مناصب المدينة وقاعة الولائم" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>اجذب أساطير التاريخ</h3>
+            <p>أدر عجلة الحظ أو حاصر المدن التاريخية على الخريطة لتجنيد شخصيات مثل جان دارك وجنكيز خان وصلاح الدين وبوديكا. جهّزهم بالعتاد المصوغ والكوكبات والتنانين العنصرية.</p>
+            <ul class="rpts">
+              <li>أكثر من 80 بطلًا تاريخيًا بصور من الملك العام وإحصاءات مميّزة.</li>
+              <li>اصنع أطقم النجوم، وارتقِ بالعتاد الأسطوري في مصهر أطلنطس، وافتح كتب المهارات.</li>
+              <li>فقّس تنانين غيل وسيندر ووارد وبرود وإيجيس لترافق مسيراتك.</li>
+            </ul>
+            <a class="textlink" href="/tips/historic-heroes.html">تصفّح جميع الأبطال التاريخيين ←</a>
+          </div>
+        </div>
+
+        <div class="rpanel land" role="tabpanel" id="rp-caves" aria-labelledby="rt-caves" hidden>
+          <div class="rshot"><img src="/img/screen-caves.webp" width="920" height="520" alt="لعبة الكهوف التلقائية بالوقت الحقيقي تعرض أبطالًا يتصادمون على شبكة تحت الأرض" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>توغّل في الكهوف</h3>
+            <p>بينما تسير جيوشك ويعمل البنّاؤون، خذ أبطالك تحت الأرض في «الكهوف» — لعبة معارك تلقائية كاملة بالوقت الحقيقي بتناغمات الفصائل والآثار والرايات ومكافآت دائمة لإمبراطوريتك.</p>
+            <ul class="rpts">
+              <li>جنّد أبطال التاريخ، وابنِ تناغمات الفصائل، واصغ الآثار عبر طبقات أعمق.</li>
+              <li>اربح تعزيزات دائمة للقوات ورموزًا ومواد نادرة تعود بها إلى مدنك.</li>
+              <li>لا عدّادات طاقة تقف في طريق المتعة — ادخل للقتال متى شئت.</li>
+            </ul>
+            <a class="textlink" href="/tips/caves.html">تعرّف على كيفية عمل الكهوف ←</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-college" aria-labelledby="rt-college" hidden>
+          <div class="rshot"><img src="/img/screen-college.webp" width="540" height="1169" alt="شاشة الكلية الحربية تعرض ألغاز المعارك المتدرجة وتقدّم النجوم" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>أتقن القتال في الكلية الحربية</h3>
+            <p>اختبر براعتك التكتيكية عبر أكثر من 200 لغز قتالي حتمي — من غارات الوديان بلا خسائر إلى حصارات المدن التاريخية متعددة الموجات والدفاع عن الأسوار — بقوات وأبطال مدينتك الفعليين دون خسارة جندي واحد.</p>
+            <ul class="rpts">
+              <li>الخطة نفسها تعطي النتيجة نفسها دائمًا لتصقل كل طبقة من قواتك.</li>
+              <li>اكسب تقييمات النصر والنصر الساحق والإتقان لمكافآت تُمنح لمرة واحدة.</li>
+              <li>افحص كل جولة في ساحر الحرب لترى لماذا صمد التشكيل أو انهار.</li>
+            </ul>
+            <a class="textlink" href="/tips/strategy.html">ادرس تكتيكات المعارك ←</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-war" aria-labelledby="rt-war" hidden>
+          <div class="rshot"><img src="/img/screen-war.webp" width="540" height="1169" alt="محاكي غرفة الحرب 1:1 مع صورة القاعة وجيشك محمّلًا فيه" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>خطّط قبل أن تزحف</h3>
+            <p>تعمل غرفة الحرب المدمجة بنسبة 1:1 على محرّك القتال الحي — بما في ذلك الأبحاث وإحصاءات الأبطال وأطقم النجوم والكوكبات والتنانين والتحصينات وقوات النخبة — قبل أن يغادر جندي واحد أسوارك.</p>
+            <ul class="rpts">
+              <li>حمّل جيشك أو أبحاثك أو دفاعات مدينتك بضغطة واحدة.</li>
+              <li>أجرِ 20 محاكاة مونت كارلو أو حسّن الطبقات تلقائيًا لأقل خسائر ممكنة.</li>
+              <li>لا عشوائية خفية ولا معدّلات سرية — كل رقم متاح لتختبره بنفسك.</li>
+            </ul>
+            <a class="textlink" href="/tips/troops.html">اطّلع على إحصاءات القوات ومعادلات القتال ←</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="last">
-  <h2 style="font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--display);margin:0 0 12px">صُمّمت لتستغرق وقتًا طويلًا</h2>
-  <p>تسقط الأوسمة في أقل من 1% من الانتصارات. يُصنع العتاد من مواد نادرة جدًا، والبطل التاريخي إنجاز حقيقي. إن بدا لك هذا جيدًا، فستجد مكانك هنا.</p>
-  <div class="cta" style="margin-top:22px"><a class="btn main" href="/play/?lang=ar">العب في متصفحك</a></div>
+<section class="heroes-sec">
+  <div class="wrap">
+    <div class="sechead-row">
+      <div class="sechead">
+        <h2>أبطال من التاريخ</h2>
+        <p>أعظم القادة ينتظرون داخل المدن التاريخية على الخريطة: اكسر ولاء المدينة فيقسم بطلها بالولاء لقاعتك.</p>
+      </div>
+      <a class="textlink" href="/tips/historic-heroes.html">شاهد جميع الأبطال التاريخيين (+80) ←</a>
+    </div>
+    <ul class="faces">
+      <li><div class="fpic"><img src="/img/hero-joan-of-arc.webp" alt="جان دارك" loading="lazy"></div><span class="fname">جان دارك</span><span class="fsub">عذراء أورليان</span></li>
+      <li><div class="fpic"><img src="/img/hero-genghis-khan.webp" alt="جنكيز خان" loading="lazy"></div><span class="fname">جنكيز خان</span><span class="fsub">الخان الأعظم</span></li>
+      <li><div class="fpic"><img src="/img/hero-saladin.webp" alt="صلاح الدين الأيوبي" loading="lazy"></div><span class="fname">صلاح الدين الأيوبي</span><span class="fsub">سلطان مصر</span></li>
+      <li><div class="fpic"><img src="/img/hero-boudica.webp" alt="بوديكا" loading="lazy"></div><span class="fname">بوديكا</span><span class="fsub">ملكة الإيسيني</span></li>
+      <li><div class="fpic"><img src="/img/hero-charlemagne.webp" alt="شارلمان" loading="lazy"></div><span class="fname">شارلمان</span><span class="fsub">إمبراطور الغرب</span></li>
+      <li><div class="fpic"><img src="/img/hero-leonidas.webp" alt="ليونيداس" loading="lazy"></div><span class="fname">ليونيداس</span><span class="fsub">ملك إسبرطة</span></li>
+      <li><div class="fpic"><img src="/img/hero-tomyris.webp" alt="توميريس" loading="lazy"></div><span class="fname">توميريس</span><span class="fsub">ملكة الماساغيت</span></li>
+      <li><div class="fpic"><img src="/img/hero-sun-tzu.webp" alt="سون تزو" loading="lazy"></div><span class="fname">سون تزو</span><span class="fsub">سيد فن الحرب</span></li>
+      <li><div class="fpic"><img src="/img/hero-julius-caesar.webp" alt="يوليوس قيصر" loading="lazy"></div><span class="fname">يوليوس قيصر</span><span class="fsub">قائد روما</span></li>
+      <li><div class="fpic"><img src="/img/hero-cleopatra-2.webp" alt="كليوباترا" loading="lazy"></div><span class="fname">كليوباترا</span><span class="fsub">ملكة النيل</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="modes-sec" aria-label="اللعب الفردي والجماعي">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>وحدك، أو مع تحالف مُقسم</h2>
+      <p>لن تُسحق بينما تتعلّم الأساسيات — العب فرديًا ما شئت، ثم انتقل إلى اللعب الجماعي حين تكون مستعدًا.</p>
+    </div>
+    <div class="modes">
+      <article class="mode">
+        <span class="mtag">لعب فردي</span>
+        <h3>احكم بإيقاعك الخاص</h3>
+        <p>ابدأ اللعب في ثوانٍ حتى دون إنشاء حساب. يبقى حفظك على جهازك مع وصول كامل إلى جوهر المملكة.</p>
+        <ul>
+          <li>افتح الوديان ومدن NPC والوحوش المتجولة والمدن التاريخية.</li>
+          <li>أتقن أكثر من 200 لغز في الكلية الحربية وتعمّق في الكهوف.</li>
+          <li>لا قتال PvP مفروض ولا تدمير ليلي بينما تبني مملكتك.</li>
+        </ul>
+      </article>
+      <article class="mode ally">
+        <span class="mtag">لعب جماعي وتحالفات</span>
+        <h3>تنافس على العرش</h3>
+        <p>أنشئ حسابًا مجانيًا في أي وقت لحفظ مملكتك سحابيًا والانضمام إلى الحروب الحية عبر الخادم.</p>
+        <ul>
+          <li>حفظ سحابي عبر الأجهزة، ولوحات صدارة عالمية، ودردشة عالمية حية.</li>
+          <li>حشود التحالف وتعزيزات المدن المشتركة ومباني التحالف.</li>
+          <li>حروب العرش على خريطة الخادم، والغزوات الاختيارية، وساحات معارك PvP.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="last-sec">
+  <div class="wrap">
+    <div class="last-card">
+      <div class="last-in">
+        <h2>صُمّمت لتستغرق وقتًا طويلًا</h2>
+        <p>تسقط الأوسمة في أقل من 1% من الانتصارات. يُصنع العتاد من مواد نادرة، والاستيلاء على مدينة تاريخية إنجاز حقيقي. إن كانت لعبة استراتيجية بطيئة ونزيهة تدوم لأشهر تروق لك، فستجد مكانك هنا.</p>
+        <div class="cta">
+          <a class="btn main" href="/play/?lang=ar">العب في متصفحك</a>
+          <a class="btn quiet" href="/tips/">تصفّح IboryTips</a>
+          <a class="btn subtle" href="https://discord.gg/H8gErENmWe" rel="noopener">انضم إلى ديسكورد</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
 <footer class="foot"><div>
   <a href="/play/?lang=ar">العب</a>
   <a href="https://discord.gg/H8gErENmWe" rel="noopener">Discord</a>
+  <a href="/tips/">أدلة IboryTips</a>
   <a href="/ar/account.html">حسابك</a>
   <a href="/ar/privacy.html">سياسة الخصوصية</a>
   <span>© 2026 Ibory. صور الأبطال أعمال فنية في الملك العام.</span>
 </div></footer>
 
 <script>
-// the build queue counts down in real time, like the game's own timers (Arabic units)
+/* Live ticking build queue clock */
 (function(){
   var el=document.getElementById("left"); if (!el) return;
   var end=Date.now()+((3*24+22)*3600+14*60+6)*1000;
   function pad(n){ return (n<10?"0":"")+n; }
-  function tick(){ var s=Math.max(0,Math.floor((end-Date.now())/1000)), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
-    el.textContent=d+"ي "+h+"س "+pad(m)+"د "+pad(s%60)+"ث"; }
+  function tick(){
+    var s=Math.max(0,Math.floor((end-Date.now())/1000)),
+        d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
+    el.textContent=d+"ي "+h+"س "+pad(m)+"د "+pad(s%60)+"ث";
+  }
   tick(); setInterval(tick,1000);
 })();
-</script>
-<script>
-// the Other games menu closes when you tap anywhere else, or press Escape
+/* Interactive 6-feature gameplay showcase tabs */
+(function(){
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".rtab"));
+  if (!tabs.length) return;
+  function pick(k){
+    tabs.forEach(function(b){
+      var on=b.getAttribute("data-rtab")===k;
+      b.setAttribute("aria-selected", on?"true":"false");
+      var p=document.getElementById("rp-"+b.getAttribute("data-rtab"));
+      if (p) p.hidden=!on;
+    });
+  }
+  tabs.forEach(function(b,idx){
+    b.addEventListener("click", function(){ pick(b.getAttribute("data-rtab")); });
+    b.addEventListener("keydown", function(e){
+      var n=null;
+      if (e.key==="ArrowDown"||e.key==="ArrowRight") n=tabs[(idx+1)%tabs.length];
+      else if (e.key==="ArrowUp"||e.key==="ArrowLeft") n=tabs[(idx-1+tabs.length)%tabs.length];
+      if (n){ e.preventDefault(); n.focus(); pick(n.getAttribute("data-rtab")); }
+    });
+  });
+})();
+/* Top-bar dropdowns close on outside click or Escape */
 (function(){ document.querySelectorAll(".bar details.more").forEach(function(d){
   document.addEventListener("click", function(e){ if (d.open && !d.contains(e.target)) d.open=false; });
   document.addEventListener("keydown", function(e){ if (e.key==="Escape" && d.open){ d.open=false; d.querySelector("summary").focus(); } }); });

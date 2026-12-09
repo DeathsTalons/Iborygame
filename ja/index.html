@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ibory</title>
-<meta name="description" content="Ibory は、じっくり進む手ごわいリアルタイム中世ストラテジーゲームです。都市を築き、歴史の英雄を集め、渓谷を略奪し、名城を包囲する。ひとりでも、同盟とともにでも。">
-<meta name="theme-color" content="#252a27">
+<title>Ibory — ダーク中世リアルタイム戦略</title>
+<meta name="description" content="Iboryは、じっくりと進む骨太な中世リアルタイム戦略ゲームです。都市を築き、歴史上の英雄を率い、洞窟へ挑み、歴史都市を攻め落とせ。基本無料、広告なし、課金による強さの差は一切なし。">
+<meta name="theme-color" content="#0e1215">
 <link rel="icon" href="/img/icon-192.png">
-<meta property="og:title" content="Ibory">
-<meta property="og:description" content="じっくり進む手ごわいリアルタイム中世ストラテジー。無料、広告なし、強くなるための課金なし。">
-<meta property="og:image" content="https://iborygame.com/img/icon-512.png">
+<meta property="og:title" content="Ibory — ダーク中世リアルタイム戦略">
+<meta property="og:description" content="じっくりと進む骨太な中世リアルタイム戦略ゲーム。無料、広告なし、強くなるための課金要素は一切ありません。">
+<meta property="og:image" content="https://iborygame.com/img/hero-bg.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
@@ -23,72 +23,16 @@
 <link rel="alternate" hreflang="ko" href="https://iborygame.com/ko/">
 <link rel="alternate" hreflang="ar" href="https://iborygame.com/ar/">
 <link rel="stylesheet" href="/site.css">
-<style>
-/* hero: the game's own map, full bleed, with the title held on its left */
-.hero{position:relative;min-height:min(84vh,720px);display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--rule)}
-.hero .ground{position:absolute;inset:0;background:url(/img/map.webp) center/cover no-repeat;image-rendering:pixelated;transform:scale(1.04)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,32,30,.96) 0%,rgba(28,32,30,.86) 38%,rgba(28,32,30,.35) 72%,rgba(28,32,30,.15) 100%),linear-gradient(0deg,rgba(28,32,30,.9) 0%,rgba(28,32,30,0) 40%)}
-.hero .in{position:relative;z-index:1;max-width:1120px;width:100%;margin:0 auto;padding:56px 24px 64px}
-.hero h1{font:700 clamp(2.3rem,5.2vw,3.9rem)/1.08 var(--display);margin:0;max-width:13ch;letter-spacing:.01em}
-.hero p.lede{font-size:1.2rem;max-width:34ch;color:var(--ink);margin:20px 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-
-/* the build queue: Ibory's real-time clock, ticking */
-.queue{margin-top:40px;display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:4px 18px;background:rgba(28,32,30,.88);border:1px solid #4a534d;border-radius:10px;padding:14px 18px}
-.queue .what{font-size:.98rem;color:var(--dim)}
-.queue .left{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums;color:var(--gold-hi);grid-row:span 2;text-align:right;min-width:9.5ch}
-.queue .why{font-size:.92rem;color:var(--dim)}
-.queue .why b{color:var(--ink);font-weight:500}
-
-/* how it plays */
-.plays{max-width:1120px;margin:0 auto;padding:72px 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:start}
-.plays h2,.heroes h2{font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--display);margin:0 0 14px}
-.plays h3{font:700 1.15rem var(--display);color:var(--gold-hi);margin:28px 0 4px}
-.plays p{margin:0;max-width:52ch;color:#d9ddd6}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0 -4px}
-.strip figure{flex:0 0 min(62%,250px);margin:0;scroll-snap-align:start}
-.strip img{width:100%;height:auto;border-radius:14px;border:1px solid #4a534d;background:var(--slate-deep)}
-.strip figcaption{font-size:.92rem;color:var(--dim);margin-top:8px}
-
-/* heroes from history */
-.heroes{max-width:1120px;margin:0 auto;padding:56px 24px 24px}
-.heroes p{max-width:60ch;color:#d9ddd6;margin:0 0 22px}
-.faces{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
-.faces li{font-size:.85rem;color:var(--dim);line-height:1.25}
-.faces img{width:100%;height:auto;aspect-ratio:1;border-radius:8px;border:2px solid #6b5a2c;margin-bottom:6px}
-
-/* closing */
-.last{max-width:1120px;margin:0 auto;padding:56px 24px 8px}
-.last p{max-width:56ch;color:#d9ddd6}
-
-@media (max-width:860px){
-  .plays{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:56px}
-  .faces{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-@media (max-width:560px){
-  .hero{min-height:88vh}
-  .hero::after{background:linear-gradient(0deg,rgba(28,32,30,.97) 0%,rgba(28,32,30,.9) 46%,rgba(28,32,30,.45) 100%)}
-  .hero{align-items:flex-end}
-  .hero .in{padding:40px 16px 40px}
-  .hero p.lede{font-size:1.1rem}
-  .queue{display:grid;margin-top:28px}
-  .queue .left{font-size:1.3rem}
-  .plays,.heroes,.last{padding-left:16px;padding-right:16px}
-  .faces{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .faces li:nth-child(n+9){display:none}
-}
-@media (prefers-reduced-motion:no-preference){
-  .hero .ground{animation:drift 60s ease-in-out infinite alternate}
-  @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.1) translate(-2%,-1.5%)}}
-}
-</style>
+<link rel="stylesheet" href="/landing.css">
 </head>
 <body>
+<div class="topbar">
 <header class="bar">
-  <a class="brand" href="/ja/"><img src="/img/icon-192.png" alt="">Ibory</a>
+  <a class="brand" href="/ja/"><img src="/img/icon-192.png" alt=""><span class="bn">Ibory</span></a>
   <nav aria-label="メインメニュー">
-    <a href="/play/?lang=ja">プレイ</a>
+    <a class="nav-play" href="/play/?lang=ja">プレイ</a>
     <a href="https://discord.gg/H8gErENmWe" rel="noopener">Discord</a>
+    <a class="tipsl" href="/tips/"><span class="tl">Ibory</span>Tips</a>
     <details class="more">
       <summary>ほかのゲーム</summary>
       <div class="menu">
@@ -101,88 +45,316 @@
     <a class="wide" href="/ja/account.html">アカウント</a>
   </nav>
 </header>
+</div>
 
 <main>
 <section class="hero">
-  <div class="ground" role="img" aria-label="Ibory のワールドマップ：滅びし王国の渓谷、NPC都市、そして名城"></div>
+  <div class="ground" role="img" aria-label="霧に包まれた中世の谷を見下ろす、松明が灯るゴシック石造城塞と道を進む騎馬隊"></div>
   <div class="in">
-    <h1>王は去った。王国はあなたの手に。</h1>
-    <p class="lede">じっくり進むリアルタイム中世ストラテジー。基本無料、広告なし、強くなるための課金は一切ありません。</p>
-    <div class="cta">
-      <a class="btn main" href="/play/?lang=ja">ブラウザでプレイ</a>
-      <a class="btn quiet" href="https://discord.gg/H8gErENmWe" rel="noopener">Discord に参加</a>
+    <div>
+      <span class="kicker"><i></i>ダーク中世戦略 · 完全無課金バランス</span>
+      <h1>王は去った。<span>王国はあなたのものだ。</span></h1>
+      <p class="lede">じっくりと進む骨太な中世リアルタイム戦略ゲーム。数日かけて都市を築き、歴史の英雄を率い、洞窟を攻略し、歴史都市を包囲せよ。無料・広告なし・強さに影響する課金は一切ありません。</p>
+      <div class="cta">
+        <a class="btn main" href="/play/?lang=ja">ブラウザでプレイ</a>
+        <a class="btn quiet" href="https://discord.gg/H8gErENmWe" rel="noopener">Discordに参加</a>
+        <a class="btn subtle" href="/tips/">攻略ガイド</a>
+      </div>
+      <div class="queue" aria-live="off">
+        <span class="qtop"><span class="qdot" aria-hidden="true"></span>市庁舎をLv.10へ</span>
+        <span class="left" id="left">3日 22時間 14分</span>
+        <span class="why">リアルタイム進行。ゲームを閉じても職人たちは<b>働き続けます</b>。</span>
+        <div class="qtrack" aria-hidden="true"><i></i></div>
+      </div>
     </div>
-    <div class="queue" aria-live="off">
-      <span class="what">市庁舎をLv.10へ</span>
-      <span class="left" id="left">3d 22h 14m</span>
-      <span class="why">リアルタイム進行。ゲームを閉じても職人は<b>働き続けます</b>。</span>
+
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone phone-back">
+        <img src="/img/screen-map.webp" width="540" height="1169" alt="">
+      </div>
+      <div class="phone phone-front">
+        <img src="/img/screen-city.webp" width="540" height="1169" alt="">
+        <span class="phone-tag">ブラウザでそのままプレイ</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="plays">
-  <div>
-    <h2>遊び方</h2>
-    <h3>長い目で築く</h3>
-    <p>小さな町を、いくつもの都市を抱える王国へ。建設と研究には数時間、やがて数日かかり、都市ごとに技術ツリーがあります。スピードアップボタンはありません。</p>
-    <h3>数字で戦う</h3>
-    <p>すべての戦闘は同じエンジンで動き、あなたにもNPC都市にも他のプレイヤーにも同じルールが適用されます。兵種、防衛設備、研究、英雄の能力値がすべて効き、戦術魔導師がどの戦いもラウンドごとに再生します。作戦は戦闘シミュレーターと士官学校の課題で試せます。</p>
-    <h3>ひとりで、または同盟で</h3>
-    <p>シングルプレイは好きなだけ。無料アカウントを作れば、クラウドセーブ、ランキング、ワールドチャット、同盟の集結と援軍、参加自由の侵攻、PvP戦場が使えます。</p>
-  </div>
-  <div class="strip" tabindex="0" aria-label="ゲーム画面">
-    <figure><img src="/img/screen-city.webp" width="540" height="1168" alt="都市画面：資源、職人、建設区画" loading="lazy"><figcaption>あなたの町と職人</figcaption></figure>
-    <figure><img src="/img/screen-map.webp" width="540" height="1168" alt="各マスに渓谷とNPC都市のレベルが表示されたワールドマップ" loading="lazy"><figcaption>滅びし王国のマップ</figcaption></figure>
-    <figure><img src="/img/screen-college.webp" width="540" height="1168" alt="士官学校の戦闘課題一覧" loading="lazy"><figcaption>士官学校の課題</figcaption></figure>
-    <figure><img src="/img/screen-war.webp" width="540" height="1168" alt="両軍の兵数を入れた戦闘シミュレーター" loading="lazy"><figcaption>戦闘シミュレーター</figcaption></figure>
+<section class="pillars-sec" aria-label="基本理念">
+  <div class="wrap">
+    <div class="pillars">
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>100% 非Pay-to-Win</h3>
+        <p>時短アイテム販売も、VIPランクも、広告もなし。ショップにステータスを上げる商品は一切なく、見た目装備のみです。</p>
+        <a href="/tips/pay-to-win.html">私たちの誓いを読む ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>リアルタイムで動く世界</h3>
+        <p>建設や研究には数時間から数日かかり、都市ごとに独自の技術ツリーを持ちます。眠っている間も王国は進み続けます。</p>
+        <a href="/tips/why-slow.html">なぜIboryはスローなのか ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/></svg></span>
+        <h3>ひとつの誠実な戦闘エンジン</h3>
+        <p>あなたにもNPC要塞にも他のプレイヤーにも全く同じ計算式が適用されます。戦術魔導師で全ラウンドを再生可能です。</p>
+        <a href="/tips/strategy.html">戦闘と戦術 ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>
+        <h3>ブラウザですぐ開始</h3>
+        <p>スマホでもPCでもインストール可能なPWAとして快適に動作。ダウンロード不要ですぐに始められます。</p>
+        <a href="/play/?lang=ja">Iboryを起動 ›</a>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="heroes">
-  <h2>歴史の英雄</h2>
-  <p>ルーレットを回して英雄を集め、行軍を率いさせ、都市を治めさせ、城壁を守らせましょう。最も偉大な英雄はマップ上の名城にいます。都市の忠誠度を崩せば、その英雄が仲間になります。</p>
-  <ul class="faces">
-    <li><img src="/img/hero-joan-of-arc.webp" alt="" loading="lazy">ジャンヌ・ダルク</li>
-    <li><img src="/img/hero-genghis-khan.webp" alt="" loading="lazy">チンギス・ハン</li>
-    <li><img src="/img/hero-saladin.webp" alt="" loading="lazy">サラディン</li>
-    <li><img src="/img/hero-boudica.webp" alt="" loading="lazy">ブーディカ</li>
-    <li><img src="/img/hero-charlemagne.webp" alt="" loading="lazy">カール大帝</li>
-    <li><img src="/img/hero-leonidas.webp" alt="" loading="lazy">レオニダス</li>
-    <li><img src="/img/hero-tomyris.webp" alt="" loading="lazy">トミュリス</li>
-    <li><img src="/img/hero-sun-tzu.webp" alt="" loading="lazy">孫子</li>
-    <li><img src="/img/hero-julius-caesar.webp" alt="" loading="lazy">ユリウス・カエサル</li>
-    <li><img src="/img/hero-cleopatra-2.webp" alt="" loading="lazy">クレオパトラ</li>
-  </ul>
+<section class="realm-sec" id="gameplay">
+  <div class="wrap">
+    <div class="sechead-row">
+      <div class="sechead">
+        <h2>滅びた王国のすべて</h2>
+        <p>奥深い都市運営、緻密な戦術戦、歴史上の英雄たち、リアルタイムの地下迷宮——すべてがひとつの王国に息づいています。</p>
+      </div>
+      <a class="textlink" href="/tips/getting-started.html">初心者ガイド →</a>
+    </div>
+
+    <div class="realm-grid">
+      <div class="realm-tabs" role="tablist" aria-label="ゲームの特徴">
+        <button class="rtab" role="tab" id="rt-city" aria-selected="true" aria-controls="rp-city" data-rtab="city">
+          <b>都市と帝国</b>
+          <span>複数都市の運営、都市別研究、アトランティスの鍛冶場</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-map" aria-selected="false" aria-controls="rp-map" data-rtab="map">
+          <b>王国・サーバーマップ</b>
+          <span>谷、NPC要塞、魔物討伐、王座をめぐる戦争</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-heroes" aria-selected="false" aria-controls="rp-heroes" data-rtab="heroes">
+          <b>歴史の英雄とドラゴン</b>
+          <span>80人以上の英雄、官職、神話装備、ドラゴン</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-caves" aria-selected="false" aria-controls="rp-caves" data-rtab="caves">
+          <b>洞窟ミニゲーム</b>
+          <span>地下で繰り広げるリアルタイム英雄オートバトラー</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-college" aria-selected="false" aria-controls="rp-college" data-rtab="college">
+          <b>士官学校の課題</b>
+          <span>実損ゼロで挑む200以上の確定戦術パズル</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-war" aria-selected="false" aria-controls="rp-war" data-rtab="war">
+          <b>作戦室シミュレーター</b>
+          <span>1:1実戦計算、編成最適化、戦術魔導師</span>
+        </button>
+      </div>
+
+      <div class="realm-stage">
+        <div class="rpanel" role="tabpanel" id="rp-city" aria-labelledby="rt-city">
+          <div class="rshot"><img src="/img/screen-city.webp" width="540" height="1169" alt="ピクセルアートの建物、市庁舎、民家、兵舎、資源が表示された都市画面"></div>
+          <div class="rcopy">
+            <h3>長期戦を見据えた国づくり</h3>
+            <p>ひとつの砦から役割分担された複数都市の王国へ。民家・兵舎・資源地・都市ごとの研究を整え、終盤にはアトランティスの鍛冶場と大書庫へ挑みましょう。</p>
+            <ul class="rpts">
+              <li>すべての都市が独自の城壁・官職・研究レベルを保持します。</li>
+              <li>市長・訓練官・研究者・城壁防衛官を任命し、確かな恩恵を獲得。</li>
+              <li>能力値に一切影響しない都市の外観テーマもアンロック可能。</li>
+            </ul>
+            <a class="textlink" href="/tips/buildings.html">施設と都市レイアウトを見る →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-map" aria-labelledby="rt-map" hidden>
+          <div class="rshot"><img src="/img/screen-map.webp" width="540" height="1169" alt="森や丘、湖、NPC要塞と自城が描かれた精緻なダーク中世王国マップ" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>滅びた王国を制覇せよ</h3>
+            <p>資源ボーナスのために谷を偵察し、Lv.1〜10のNPC都市を攻略。マップ上の魔物を狩って希少素材を集め、巨大な歴史都市へ包囲攻撃を仕掛けましょう。</p>
+            <ul class="rpts">
+              <li>描き込みの深い詳細マップ、ピクセルアート、シンプル表示から選択可能。</li>
+              <li>ライブのサーバーマップで同盟集結を指揮し、王座を目指せ。</li>
+              <li>行軍をリアルタイムで追跡——英雄の背後には翼を広げるドラゴンも。</li>
+            </ul>
+            <a class="textlink" href="/tips/map.html">王国・サーバーマップガイドを読む →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-heroes" aria-labelledby="rt-heroes" hidden>
+          <div class="rshot"><img src="/img/screen-heroes.webp" width="540" height="1169" alt="ジャンヌ・ダルク、チンギス・ハン、サラディン、ブーディカが官職と宴会場に並ぶ英雄画面" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>歴史の伝説を味方に</h3>
+            <p>運命の輪を回すか、マップ上の歴史都市を攻め落として、ジャンヌ・ダルク、チンギス・ハン、サラディン、ブーディカなどの英雄を迎え入れましょう。鍛造装備や星座、属性ドラゴンで強化できます。</p>
+            <ul class="rpts">
+              <li>パブリックドメイン絵画の肖像を持つ80人以上の歴史英雄。</li>
+              <li>星セットを鍛え、アトランティスの鍛冶場で神話装備を昇華し、スキル書を解放。</li>
+              <li>ゲイル、シンダー、ワード、ブルード、イージスのドラゴンを孵化させ行軍に同行。</li>
+            </ul>
+            <a class="textlink" href="/tips/historic-heroes.html">全歴史英雄の一覧を見る →</a>
+          </div>
+        </div>
+
+        <div class="rpanel land" role="tabpanel" id="rp-caves" aria-labelledby="rt-caves" hidden>
+          <div class="rshot"><img src="/img/screen-caves.webp" width="920" height="520" alt="地下のグリッド上で英雄たちが戦うリアルタイム洞窟オートバトラー画面" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>洞窟へ挑め</h3>
+            <p>軍の行軍や建設を待つあいだ、手持ちの英雄たちと地下の「洞窟」へ。シナジー、遺物、戦旗を駆使する本格リアルタイム・オートバトラーで、帝国全体への恒久ボーナスを獲得できます。</p>
+            <ul class="rpts">
+              <li>歴史英雄を編成し、勢力シナジーを組んで深層で遺物を鍛造。</li>
+              <li>都市に持ち帰れる恒久的な兵士バフ、トークン、希少素材を獲得。</li>
+              <li>スタミナ制限なし——遊びたい時にいつでもアクションを楽しめます。</li>
+            </ul>
+            <a class="textlink" href="/tips/caves.html">洞窟の仕組みを学ぶ →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-college" aria-labelledby="rt-college" hidden>
+          <div class="rshot"><img src="/img/screen-college.webp" width="540" height="1169" alt="段階別の戦闘パズルと評価進捗が並ぶ士官学校画面" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>士官学校で戦術を極める</h3>
+            <p>無傷の谷攻略から多段波状攻撃の歴史都市包囲、城壁防衛まで200以上の確定パズルに挑戦。自都市の実際の兵士と英雄を使いながら、実損ゼロで何度でも試せます。</p>
+            <ul class="rpts">
+              <li>同じ作戦なら必ず同じ結果になるため、各兵種の層を徹底的に磨けます。</li>
+              <li>勝利・圧勝・達人の星評価を集めて初回報酬を獲得。</li>
+              <li>戦術魔導師で全ラウンドを検証し、陣形が耐えた理由・崩れた理由を把握。</li>
+            </ul>
+            <a class="textlink" href="/tips/strategy.html">戦闘戦術を学ぶ →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-war" aria-labelledby="rt-war" hidden>
+          <div class="rshot"><img src="/img/screen-war.webp" width="540" height="1169" alt="作戦室のホール画像と自軍が読み込まれた1:1戦闘シミュレーター" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>進軍の前に勝利を描く</h3>
+            <p>内蔵の作戦室は実戦と1:1で完全一致——研究、英雄能力、星セット、星座、ドラゴン、防衛設備、精鋭兵まで忠実に再現し、一兵も動かす前に結果を確かめられます。</p>
+            <ul class="rpts">
+              <li>自軍・研究・都市防衛をワンタップで読み込み可能。</li>
+              <li>20回のモンテカルロ試行や、損失最小化のための自動レイヤー最適化に対応。</li>
+              <li>隠れた乱数補正やブラックボックスは一切なし——すべての数値を検証可能。</li>
+            </ul>
+            <a class="textlink" href="/tips/troops.html">兵種データと戦闘計算を見る →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="last">
-  <h2 style="font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--display);margin:0 0 12px">時間をかけてこそ</h2>
-  <p>勲章が手に入るのは勝利の1%未満。装備は非常に希少な素材から作られ、歴史の英雄を得ることは大きな節目です。これが楽しそうに思えたなら、きっと気に入るはずです。</p>
-  <div class="cta" style="margin-top:22px"><a class="btn main" href="/play/?lang=ja">ブラウザでプレイ</a></div>
+<section class="heroes-sec">
+  <div class="wrap">
+    <div class="sechead-row">
+      <div class="sechead">
+        <h2>歴史上の英雄たち</h2>
+        <p>偉大な名将たちはマップ上の歴史都市に待っています。都市の忠誠を砕けば、その英雄があなたの宴会場へ忠誠を誓います。</p>
+      </div>
+      <a class="textlink" href="/tips/historic-heroes.html">80人以上の歴史英雄をすべて見る →</a>
+    </div>
+    <ul class="faces">
+      <li><div class="fpic"><img src="/img/hero-joan-of-arc.webp" alt="ジャンヌ・ダルク" loading="lazy"></div><span class="fname">ジャンヌ・ダルク</span><span class="fsub">オルレアンの乙女</span></li>
+      <li><div class="fpic"><img src="/img/hero-genghis-khan.webp" alt="チンギス・ハン" loading="lazy"></div><span class="fname">チンギス・ハン</span><span class="fsub">大ハーン</span></li>
+      <li><div class="fpic"><img src="/img/hero-saladin.webp" alt="サラディン" loading="lazy"></div><span class="fname">サラディン</span><span class="fsub">エジプトのスルタン</span></li>
+      <li><div class="fpic"><img src="/img/hero-boudica.webp" alt="ブーディカ" loading="lazy"></div><span class="fname">ブーディカ</span><span class="fsub">イケニ族の女王</span></li>
+      <li><div class="fpic"><img src="/img/hero-charlemagne.webp" alt="カール大帝" loading="lazy"></div><span class="fname">カール大帝</span><span class="fsub">西方の皇帝</span></li>
+      <li><div class="fpic"><img src="/img/hero-leonidas.webp" alt="レオニダス" loading="lazy"></div><span class="fname">レオニダス</span><span class="fsub">スパルタ王</span></li>
+      <li><div class="fpic"><img src="/img/hero-tomyris.webp" alt="トミュリス" loading="lazy"></div><span class="fname">トミュリス</span><span class="fsub">マッサゲタイの女王</span></li>
+      <li><div class="fpic"><img src="/img/hero-sun-tzu.webp" alt="孫子" loading="lazy"></div><span class="fname">孫子</span><span class="fsub">兵法の達人</span></li>
+      <li><div class="fpic"><img src="/img/hero-julius-caesar.webp" alt="ユリウス・カエサル" loading="lazy"></div><span class="fname">ユリウス・カエサル</span><span class="fsub">ローマの将軍</span></li>
+      <li><div class="fpic"><img src="/img/hero-cleopatra-2.webp" alt="クレオパトラ" loading="lazy"></div><span class="fname">クレオパトラ</span><span class="fsub">ナイルの女王</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="modes-sec" aria-label="シングルプレイとマルチプレイ">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>ひとりでも、誓いを結んだ同盟とでも</h2>
+      <p>慣れる前に襲われて全滅することはありません。好きなだけソロで遊び、準備ができたらマルチプレイへ踏み出しましょう。</p>
+    </div>
+    <div class="modes">
+      <article class="mode">
+        <span class="mtag">シングルプレイ</span>
+        <h3>自分のペースで統治する</h3>
+        <p>アカウント登録なしですぐ開始できます。セーブデータは端末に保存され、王国のコア要素を余すところなく遊べます。</p>
+        <ul>
+          <li>谷、NPC都市、徘徊する魔物、そして歴史都市を攻略。</li>
+          <li>200以上の士官学校パズルを制覇し、洞窟の深淵へ挑戦。</li>
+          <li>王国を育てる間、強制PvPや夜間の奇襲で失う心配はありません。</li>
+        </ul>
+      </article>
+      <article class="mode ally">
+        <span class="mtag">マルチプレイ＆同盟</span>
+        <h3>王座をめぐって競う</h3>
+        <p>いつでも無料アカウントを作成して王国をクラウド保存し、サーバー全体のライブ戦争へ参加できます。</p>
+        <ul>
+          <li>複数端末でのクラウドセーブ、世界ランキング、リアルタイム全体チャット。</li>
+          <li>同盟集結、都市への増援派遣、同盟施設の建設。</li>
+          <li>サーバーマップでの王座戦、参加選択式の侵攻イベント、PvP戦場。</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="last-sec">
+  <div class="wrap">
+    <div class="last-card">
+      <div class="last-in">
+        <h2>長い時間をかけて楽しむために</h2>
+        <p>勲章のドロップ率は勝利の1%未満。装備は希少素材から鍛え上げ、歴史都市の陥落は本物の節目となります。何ヶ月もかけて楽しむ誠実な戦略ゲームが好きなら、きっと馴染めるはずです。</p>
+        <div class="cta">
+          <a class="btn main" href="/play/?lang=ja">ブラウザでプレイ</a>
+          <a class="btn quiet" href="/tips/">IboryTipsを見る</a>
+          <a class="btn subtle" href="https://discord.gg/H8gErENmWe" rel="noopener">Discordに参加</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
 <footer class="foot"><div>
   <a href="/play/?lang=ja">プレイ</a>
   <a href="https://discord.gg/H8gErENmWe" rel="noopener">Discord</a>
+  <a href="/tips/">IboryTips ガイド</a>
   <a href="/ja/account.html">アカウント</a>
   <a href="/ja/privacy.html">プライバシーポリシー</a>
   <span>© 2026 Ibory。英雄の肖像画はパブリックドメインの作品です。</span>
 </div></footer>
 
 <script>
-// the build queue counts down in real time, like the game's own timers
+/* Live ticking build queue clock */
 (function(){
   var el=document.getElementById("left"); if (!el) return;
   var end=Date.now()+((3*24+22)*3600+14*60+6)*1000;
   function pad(n){ return (n<10?"0":"")+n; }
-  function tick(){ var s=Math.max(0,Math.floor((end-Date.now())/1000)), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
-    el.textContent=d+"d "+h+"h "+pad(m)+"m "+pad(s%60)+"s"; }
+  function tick(){
+    var s=Math.max(0,Math.floor((end-Date.now())/1000)),
+        d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
+    el.textContent=d+"日 "+h+"時間 "+pad(m)+"分 "+pad(s%60)+"秒";
+  }
   tick(); setInterval(tick,1000);
 })();
-</script>
-<script>
-// the Other games menu closes when you tap anywhere else, or press Escape
+/* Interactive 6-feature gameplay showcase tabs */
+(function(){
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".rtab"));
+  if (!tabs.length) return;
+  function pick(k){
+    tabs.forEach(function(b){
+      var on=b.getAttribute("data-rtab")===k;
+      b.setAttribute("aria-selected", on?"true":"false");
+      var p=document.getElementById("rp-"+b.getAttribute("data-rtab"));
+      if (p) p.hidden=!on;
+    });
+  }
+  tabs.forEach(function(b,idx){
+    b.addEventListener("click", function(){ pick(b.getAttribute("data-rtab")); });
+    b.addEventListener("keydown", function(e){
+      var n=null;
+      if (e.key==="ArrowDown"||e.key==="ArrowRight") n=tabs[(idx+1)%tabs.length];
+      else if (e.key==="ArrowUp"||e.key==="ArrowLeft") n=tabs[(idx-1+tabs.length)%tabs.length];
+      if (n){ e.preventDefault(); n.focus(); pick(n.getAttribute("data-rtab")); }
+    });
+  });
+})();
+/* Top-bar dropdowns close on outside click or Escape */
 (function(){ document.querySelectorAll(".bar details.more").forEach(function(d){
   document.addEventListener("click", function(e){ if (d.open && !d.contains(e.target)) d.open=false; });
   document.addEventListener("keydown", function(e){ if (e.key==="Escape" && d.open){ d.open=false; d.querySelector("summary").focus(); } }); });

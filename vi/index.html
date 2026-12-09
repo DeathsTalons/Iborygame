@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ibory</title>
-<meta name="description" content="Ibory là game chiến thuật trung cổ thời gian thực, chậm rãi và khắc nghiệt. Xây thành, chiêu mộ các danh tướng lịch sử, đột kích thung lũng và công phá thành lịch sử, một mình hoặc cùng liên minh.">
-<meta name="theme-color" content="#252a27">
+<title>Ibory — Chiến thuật trung cổ thời gian thực</title>
+<meta name="description" content="Ibory là game chiến thuật trung cổ thời gian thực, chậm rãi và khắc nghiệt. Xây dựng thành trì, chiêu mộ danh tướng lịch sử, khám phá Hang Động và công hạ thành lịch sử — miễn phí, không quảng cáo, không pay-to-win.">
+<meta name="theme-color" content="#0e1215">
 <link rel="icon" href="/img/icon-192.png">
-<meta property="og:title" content="Ibory">
-<meta property="og:description" content="Game chiến thuật trung cổ thời gian thực, chậm rãi và khắc nghiệt. Miễn phí, không quảng cáo, không có gì để mua giúp bạn mạnh hơn.">
-<meta property="og:image" content="https://iborygame.com/img/icon-512.png">
+<meta property="og:title" content="Ibory — Chiến thuật trung cổ thời gian thực">
+<meta property="og:description" content="Game chiến thuật trung cổ thời gian thực, chậm rãi và khắc nghiệt. Miễn phí, không quảng cáo, không bán bất cứ thứ gì giúp bạn mạnh hơn.">
+<meta property="og:image" content="https://iborygame.com/img/hero-bg.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Cormorant+SC:wght@600;700&display=swap" rel="stylesheet">
@@ -23,72 +23,16 @@
 <link rel="alternate" hreflang="ko" href="https://iborygame.com/ko/">
 <link rel="alternate" hreflang="ar" href="https://iborygame.com/ar/">
 <link rel="stylesheet" href="/site.css">
-<style>
-/* hero: the game's own map, full bleed, with the title held on its left */
-.hero{position:relative;min-height:min(84vh,720px);display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--rule)}
-.hero .ground{position:absolute;inset:0;background:url(/img/map.webp) center/cover no-repeat;image-rendering:pixelated;transform:scale(1.04)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,32,30,.96) 0%,rgba(28,32,30,.86) 38%,rgba(28,32,30,.35) 72%,rgba(28,32,30,.15) 100%),linear-gradient(0deg,rgba(28,32,30,.9) 0%,rgba(28,32,30,0) 40%)}
-.hero .in{position:relative;z-index:1;max-width:1120px;width:100%;margin:0 auto;padding:56px 24px 64px}
-.hero h1{font:700 clamp(2.3rem,5.2vw,3.9rem)/1.08 var(--display);margin:0;max-width:13ch;letter-spacing:.01em}
-.hero p.lede{font-size:1.2rem;max-width:34ch;color:var(--ink);margin:20px 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-
-/* the build queue: Ibory's real-time clock, ticking */
-.queue{margin-top:40px;display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:4px 18px;background:rgba(28,32,30,.88);border:1px solid #4a534d;border-radius:10px;padding:14px 18px}
-.queue .what{font-size:.98rem;color:var(--dim)}
-.queue .left{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums;color:var(--gold-hi);grid-row:span 2;text-align:right;min-width:9.5ch}
-.queue .why{font-size:.92rem;color:var(--dim)}
-.queue .why b{color:var(--ink);font-weight:500}
-
-/* how it plays */
-.plays{max-width:1120px;margin:0 auto;padding:72px 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:start}
-.plays h2,.heroes h2{font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--display);margin:0 0 14px}
-.plays h3{font:700 1.15rem var(--display);color:var(--gold-hi);margin:28px 0 4px}
-.plays p{margin:0;max-width:52ch;color:#d9ddd6}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0 -4px}
-.strip figure{flex:0 0 min(62%,250px);margin:0;scroll-snap-align:start}
-.strip img{width:100%;height:auto;border-radius:14px;border:1px solid #4a534d;background:var(--slate-deep)}
-.strip figcaption{font-size:.92rem;color:var(--dim);margin-top:8px}
-
-/* heroes from history */
-.heroes{max-width:1120px;margin:0 auto;padding:56px 24px 24px}
-.heroes p{max-width:60ch;color:#d9ddd6;margin:0 0 22px}
-.faces{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
-.faces li{font-size:.85rem;color:var(--dim);line-height:1.25}
-.faces img{width:100%;height:auto;aspect-ratio:1;border-radius:8px;border:2px solid #6b5a2c;margin-bottom:6px}
-
-/* closing */
-.last{max-width:1120px;margin:0 auto;padding:56px 24px 8px}
-.last p{max-width:56ch;color:#d9ddd6}
-
-@media (max-width:860px){
-  .plays{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:56px}
-  .faces{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-@media (max-width:560px){
-  .hero{min-height:88vh}
-  .hero::after{background:linear-gradient(0deg,rgba(28,32,30,.97) 0%,rgba(28,32,30,.9) 46%,rgba(28,32,30,.45) 100%)}
-  .hero{align-items:flex-end}
-  .hero .in{padding:40px 16px 40px}
-  .hero p.lede{font-size:1.1rem}
-  .queue{display:grid;margin-top:28px}
-  .queue .left{font-size:1.3rem}
-  .plays,.heroes,.last{padding-left:16px;padding-right:16px}
-  .faces{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .faces li:nth-child(n+9){display:none}
-}
-@media (prefers-reduced-motion:no-preference){
-  .hero .ground{animation:drift 60s ease-in-out infinite alternate}
-  @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.1) translate(-2%,-1.5%)}}
-}
-</style>
+<link rel="stylesheet" href="/landing.css">
 </head>
 <body>
+<div class="topbar">
 <header class="bar">
-  <a class="brand" href="/vi/"><img src="/img/icon-192.png" alt="">Ibory</a>
+  <a class="brand" href="/vi/"><img src="/img/icon-192.png" alt=""><span class="bn">Ibory</span></a>
   <nav aria-label="Menu chính">
-    <a href="/play/?lang=vi">Chơi</a>
+    <a class="nav-play" href="/play/?lang=vi">Chơi</a>
     <a href="https://discord.gg/H8gErENmWe" rel="noopener">Discord</a>
+    <a class="tipsl" href="/tips/"><span class="tl">Ibory</span>Tips</a>
     <details class="more">
       <summary>Game khác</summary>
       <div class="menu">
@@ -101,88 +45,316 @@
     <a class="wide" href="/vi/account.html">Tài khoản</a>
   </nav>
 </header>
+</div>
 
 <main>
 <section class="hero">
-  <div class="ground" role="img" aria-label="Bản đồ thế giới Ibory: thung lũng, thành NPC và một thành lịch sử trong vương quốc sụp đổ"></div>
+  <div class="ground" role="img" aria-label="Pháo đài đá gothic rực đuốc nhìn xuống thung lũng trung cổ sương mù với đoàn kỵ binh hành quân trên con đường"></div>
   <div class="in">
-    <h1>Nhà vua đã mất. Vương quốc là của bạn.</h1>
-    <p class="lede">Game chiến thuật trung cổ thời gian thực, chậm rãi. Chơi miễn phí, không quảng cáo và không có gì để mua giúp bạn mạnh hơn.</p>
-    <div class="cta">
-      <a class="btn main" href="/play/?lang=vi">Chơi trên trình duyệt</a>
-      <a class="btn quiet" href="https://discord.gg/H8gErENmWe" rel="noopener">Tham gia Discord</a>
+    <div>
+      <span class="kicker"><i></i>Chiến thuật Trung Cổ · Không Pay-to-Win</span>
+      <h1>Vua đã băng hà. <span>Vương quốc nay thuộc về bạn.</span></h1>
+      <p class="lede">Game chiến thuật trung cổ thời gian thực chậm rãi và khắc nghiệt. Xây dựng thành trì qua nhiều ngày, chỉ huy danh tướng lịch sử, thám hiểm Hang Động và công hạ thành cổ — miễn phí, không quảng cáo, không bán sức mạnh.</p>
+      <div class="cta">
+        <a class="btn main" href="/play/?lang=vi">Chơi trên trình duyệt</a>
+        <a class="btn quiet" href="https://discord.gg/H8gErENmWe" rel="noopener">Tham gia Discord</a>
+        <a class="btn subtle" href="/tips/">Cẩm nang người chơi</a>
+      </div>
+      <div class="queue" aria-live="off">
+        <span class="qtop"><span class="qdot" aria-hidden="true"></span>Tòa Thị Chính lên cấp 10</span>
+        <span class="left" id="left">3d 22h 14m</span>
+        <span class="why">Thời gian thực. Tắt game đi, thợ xây vẫn <b>tiếp tục làm việc</b>.</span>
+        <div class="qtrack" aria-hidden="true"><i></i></div>
+      </div>
     </div>
-    <div class="queue" aria-live="off">
-      <span class="what">Tòa Thị Chính lên cấp 10</span>
-      <span class="left" id="left">3d 22h 14m</span>
-      <span class="why">Thời gian thực. Tắt game đi, thợ xây <b>vẫn tiếp tục làm việc</b>.</span>
+
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone phone-back">
+        <img src="/img/screen-map.webp" width="540" height="1169" alt="">
+      </div>
+      <div class="phone phone-front">
+        <img src="/img/screen-city.webp" width="540" height="1169" alt="">
+        <span class="phone-tag">Chơi trực tiếp trên trình duyệt</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="plays">
-  <div>
-    <h2>Cách chơi</h2>
-    <h3>Xây dựng đường dài</h3>
-    <p>Phát triển một thị trấn thành cả một vương quốc. Công trình và nghiên cứu mất hàng giờ, rồi hàng ngày, và mỗi thành có cây công nghệ riêng. Không có nút tăng tốc.</p>
-    <h3>Chiến đấu bằng con số</h3>
-    <p>Mọi trận đánh chạy trên cùng một hệ thống với cùng luật cho bạn, thành NPC và người chơi khác. Loại quân, công sự, nghiên cứu và chỉ số tướng đều có ý nghĩa, và Phù Thủy Chiến Trận phát lại mọi trận đánh theo từng hiệp. Thử kế hoạch trong trình mô phỏng trận đánh và các thử thách của Học Viện Quân Sự.</p>
-    <h3>Một mình, hoặc cùng liên minh</h3>
-    <p>Chơi đơn bao lâu tùy thích. Tạo tài khoản miễn phí để lưu đám mây, lên bảng xếp hạng, trò chuyện kênh thế giới, tập hợp và tiếp viện liên minh, tham gia xâm lược tự nguyện và chiến trường PvP.</p>
-  </div>
-  <div class="strip" tabindex="0" aria-label="Hình ảnh trong game">
-    <figure><img src="/img/screen-city.webp" width="540" height="1168" alt="Màn hình thành: tài nguyên, thợ xây và các ô đất xây dựng" loading="lazy"><figcaption>Thành của bạn và thợ xây</figcaption></figure>
-    <figure><img src="/img/screen-map.webp" width="540" height="1168" alt="Bản đồ thế giới, với cấp thung lũng và thành NPC trên mỗi ô" loading="lazy"><figcaption>Bản đồ vương quốc sụp đổ</figcaption></figure>
-    <figure><img src="/img/screen-college.webp" width="540" height="1168" alt="Danh sách thử thách của Học Viện Quân Sự" loading="lazy"><figcaption>Thử thách Học Viện Quân Sự</figcaption></figure>
-    <figure><img src="/img/screen-war.webp" width="540" height="1168" alt="Trình mô phỏng trận đánh với quân số hai bên" loading="lazy"><figcaption>Trình mô phỏng trận đánh</figcaption></figure>
+<section class="pillars-sec" aria-label="Nguyên tắc cốt lõi">
+  <div class="wrap">
+    <div class="pillars">
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>100% Không Pay-to-Win</h3>
+        <p>Không bán tăng tốc, không cấp VIP, không quảng cáo, không vật phẩm tăng chỉ số trong cửa hàng. Chỉ có đồ trang trí.</p>
+        <a href="/tips/pay-to-win.html">Đọc cam kết của chúng tôi ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>Vận hành theo thời gian thực</h3>
+        <p>Công trình và nghiên cứu mất hàng giờ, rồi hàng ngày, và mỗi thành đều có cây công nghệ riêng. Tiến độ vẫn chạy khi bạn ngủ.</p>
+        <a href="/tips/why-slow.html">Vì sao Ibory chậm rãi ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/></svg></span>
+        <h3>Một hệ thống chiến đấu công bằng</h3>
+        <p>Cùng một công thức áp dụng cho bạn, thành NPC và người chơi khác. Xem lại từng hiệp trong Phù Thủy Chiến Trận.</p>
+        <a href="/tips/strategy.html">Chiến đấu &amp; chiến thuật ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>
+        <h3>Chơi ngay trên trình duyệt</h3>
+        <p>Chạy mượt trên cả điện thoại và máy tính như một PWA cài đặt được — vào chơi ngay không cần tải về.</p>
+        <a href="/play/?lang=vi">Mở Ibory ›</a>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="heroes">
-  <h2>Danh tướng lịch sử</h2>
-  <p>Quay vòng quay để có tướng dẫn quân, cai quản thành và trấn giữ tường thành. Những vị tướng vĩ đại nhất ở trong các thành lịch sử trên bản đồ: phá vỡ lòng trung thành của thành và vị tướng đó sẽ theo bạn.</p>
-  <ul class="faces">
-    <li><img src="/img/hero-joan-of-arc.webp" alt="" loading="lazy">Jeanne d'Arc</li>
-    <li><img src="/img/hero-genghis-khan.webp" alt="" loading="lazy">Thành Cát Tư Hãn</li>
-    <li><img src="/img/hero-saladin.webp" alt="" loading="lazy">Saladin</li>
-    <li><img src="/img/hero-boudica.webp" alt="" loading="lazy">Boudica</li>
-    <li><img src="/img/hero-charlemagne.webp" alt="" loading="lazy">Charlemagne</li>
-    <li><img src="/img/hero-leonidas.webp" alt="" loading="lazy">Leonidas</li>
-    <li><img src="/img/hero-tomyris.webp" alt="" loading="lazy">Tomyris</li>
-    <li><img src="/img/hero-sun-tzu.webp" alt="" loading="lazy">Tôn Tử</li>
-    <li><img src="/img/hero-julius-caesar.webp" alt="" loading="lazy">Julius Caesar</li>
-    <li><img src="/img/hero-cleopatra-2.webp" alt="" loading="lazy">Cleopatra</li>
-  </ul>
+<section class="realm-sec" id="gameplay">
+  <div class="wrap">
+    <div class="sechead-row">
+      <div class="sechead">
+        <h2>Bên trong vương quốc sụp đổ</h2>
+        <p>Xây dựng đế chế sâu sắc, chiến tranh chiến thuật, danh tướng lịch sử và hầm ngục thời gian thực — tất cả sống động trong cùng một thế giới.</p>
+      </div>
+      <a class="textlink" href="/tips/getting-started.html">Hướng dẫn người mới →</a>
+    </div>
+
+    <div class="realm-grid">
+      <div class="realm-tabs" role="tablist" aria-label="Tính năng trò chơi">
+        <button class="rtab" role="tab" id="rt-city" aria-selected="true" aria-controls="rp-city" data-rtab="city">
+          <b>Thành trì &amp; Đế chế</b>
+          <span>Nhiều thành phố, công nghệ riêng &amp; Lò Rèn Atlantis</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-map" aria-selected="false" aria-controls="rp-map" data-rtab="map">
+          <b>Bản đồ Vương quốc &amp; Máy chủ</b>
+          <span>Thung lũng, pháo đài NPC, quái vật &amp; chiến tranh Ngai vàng</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-heroes" aria-selected="false" aria-controls="rp-heroes" data-rtab="heroes">
+          <b>Danh tướng Lịch sử &amp; Rồng</b>
+          <span>Hơn 80 huyền thoại, chức vụ, trang bị thần thoại &amp; rồng</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-caves" aria-selected="false" aria-controls="rp-caves" data-rtab="caves">
+          <b>Minigame Hang Động</b>
+          <span>Tự động chiến đấu anh hùng thời gian thực dưới lòng đất</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-college" aria-selected="false" aria-controls="rp-college" data-rtab="college">
+          <b>Thử thách Học Viện Quân Sự</b>
+          <span>Hơn 200 bài toán chiến thuật cố định, không tổn thất quân</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-war" aria-selected="false" aria-controls="rp-war" data-rtab="war">
+          <b>Phòng Chiến Tranh Mô Phỏng</b>
+          <span>Mô phỏng 1:1, tối ưu đội hình &amp; Phù Thủy Chiến Trận</span>
+        </button>
+      </div>
+
+      <div class="realm-stage">
+        <div class="rpanel" role="tabpanel" id="rp-city" aria-labelledby="rt-city">
+          <div class="rshot"><img src="/img/screen-city.webp" width="540" height="1169" alt="Màn hình thành phố hiển thị công trình pixel art, Tòa Thị Chính, nhà dân, doanh trại và tài nguyên"></div>
+          <div class="rcopy">
+            <h3>Xây dựng cho đường dài</h3>
+            <p>Biến một thị trấn phòng thủ thành vương quốc gồm nhiều thành phố chuyên biệt. Cân đối nhà dân, doanh trại, đồng ruộng và học viện riêng — rồi tiến tới Lò Rèn &amp; Thư Khố Atlantis ở giai đoạn cuối.</p>
+            <ul class="rpts">
+              <li>Mỗi thành đều có tường thành, chức vụ và cấp độ nghiên cứu riêng.</li>
+              <li>Bổ nhiệm thị trưởng, huấn luyện viên, học giả và tướng thủ thành để nhận thưởng thật.</li>
+              <li>Mở khóa giao diện thành phố tùy chỉnh mà không bao giờ ảnh hưởng chỉ số.</li>
+            </ul>
+            <a class="textlink" href="/tips/buildings.html">Khám phá công trình &amp; bố cục thành →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-map" aria-labelledby="rt-map" hidden>
+          <div class="rshot"><img src="/img/screen-map.webp" width="540" height="1169" alt="Bản đồ vương quốc trung cổ chi tiết với rừng, đồi, hồ, pháo đài NPC và thành của người chơi" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Chinh phục vương quốc sụp đổ</h3>
+            <p>Do thám thung lũng lấy thưởng tài nguyên, đánh thành NPC từ cấp 1 đến 10, săn quái vật trên bản đồ kiếm nguyên liệu hiếm và phối hợp công hạ các đại thành lịch sử.</p>
+            <ul class="rpts">
+              <li>Chọn giữa bản đồ vẽ tay chi tiết, pixel art hoặc chế độ đơn giản.</li>
+              <li>Phối hợp tập kết liên minh trên Bản đồ Máy chủ trực tiếp để tranh đoạt Ngai vàng.</li>
+              <li>Theo dõi đạo quân hành quân theo thời gian thực — cùng rồng bay theo tướng chỉ huy.</li>
+            </ul>
+            <a class="textlink" href="/tips/map.html">Đọc hướng dẫn Bản đồ Vương quốc &amp; Máy chủ →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-heroes" aria-labelledby="rt-heroes" hidden>
+          <div class="rshot"><img src="/img/screen-heroes.webp" width="540" height="1169" alt="Màn hình tướng hiển thị Jeanne d'Arc, Thành Cát Tư Hãn, Saladin và Boudica giữ chức vụ và ở Sảnh Yến Tiệc" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Chiêu mộ huyền thoại lịch sử</h3>
+            <p>Quay Vòng Quay May Mắn hoặc công hạ thành lịch sử trên bản đồ để chiêu mộ những biểu tượng như Jeanne d'Arc, Thành Cát Tư Hãn, Saladin và Boudica. Trang bị cho họ đồ rèn, chòm sao và rồng nguyên tố.</p>
+            <ul class="rpts">
+              <li>Hơn 80 danh tướng lịch sử với chân dung thuộc phạm vi công cộng và chỉ số riêng biệt.</li>
+              <li>Rèn bộ sao, thăng hoa trang bị Thần Thoại tại Lò Rèn Atlantis và mở khóa sách kỹ năng.</li>
+              <li>Ấp rồng Gale, Cinder, Ward, Brood và Aegis đồng hành cùng mỗi cuộc hành quân.</li>
+            </ul>
+            <a class="textlink" href="/tips/historic-heroes.html">Xem toàn bộ danh tướng lịch sử →</a>
+          </div>
+        </div>
+
+        <div class="rpanel land" role="tabpanel" id="rp-caves" aria-labelledby="rt-caves" hidden>
+          <div class="rshot"><img src="/img/screen-caves.webp" width="920" height="520" alt="Minigame Hang Động thời gian thực với các anh hùng giao chiến trên lưới hầm ngục" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Thám hiểm Hang Động</h3>
+            <p>Trong lúc quân đội hành quân và thợ xây làm việc, hãy đưa đội tướng xuống lòng đất trong Hang Động — minigame auto-battler thời gian thực với tộc hệ cộng hưởng, cổ vật, cờ hiệu và buff vĩnh viễn cho đế chế.</p>
+            <ul class="rpts">
+              <li>Chiêu mộ danh tướng, xây dựng cộng hưởng phe phái và rèn cổ vật qua từng tầng sâu hơn.</li>
+              <li>Nhận buff quân đội vĩnh viễn, thẻ bài và nguyên liệu hiếm mang về thành trì.</li>
+              <li>Không thanh thể lực cản trở cuộc vui — vào chiến bất cứ lúc nào bạn muốn.</li>
+            </ul>
+            <a class="textlink" href="/tips/caves.html">Tìm hiểu cách chơi Hang Động →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-college" aria-labelledby="rt-college" hidden>
+          <div class="rshot"><img src="/img/screen-college.webp" width="540" height="1169" alt="Màn hình Học Viện Quân Sự hiển thị các thử thách chiến đấu và tiến độ sao" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Làm chủ chiến thuật tại Học Viện Quân Sự</h3>
+            <p>Thử thách tư duy chiến thuật qua hơn 200 bài toán chiến đấu cố định — từ đánh thung lũng không tổn thất đến công thành lịch sử nhiều đợt và thủ thành — bằng chính quân và tướng của bạn mà không mất một binh lính thật nào.</p>
+            <ul class="rpts">
+              <li>Cùng một kế hoạch luôn cho cùng một kết quả để bạn tinh chỉnh từng lớp quân.</li>
+              <li>Đạt xếp hạng Chiến Thắng, Áp Đảo và Bậc Thầy để nhận phần thưởng một lần.</li>
+              <li>Xem từng hiệp trong Phù Thủy Chiến Trận để biết vì sao đội hình đứng vững hay tan vỡ.</li>
+            </ul>
+            <a class="textlink" href="/tips/strategy.html">Học chiến thuật chiến đấu →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-war" aria-labelledby="rt-war" hidden>
+          <div class="rshot"><img src="/img/screen-war.webp" width="540" height="1169" alt="Phòng Chiến Tranh mô phỏng 1:1 với hình đại sảnh và đội quân của bạn đã nạp sẵn" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Lập kế hoạch trước khi xuất quân</h3>
+            <p>Phòng Chiến Tranh tích hợp chạy 1:1 trên đúng bộ máy chiến đấu thật — bao gồm nghiên cứu, chỉ số tướng, bộ sao, chòm sao, rồng, công sự và quân tinh nhuệ — trước khi một người lính nào rời cổng thành.</p>
+            <ul class="rpts">
+              <li>Nạp quân đội, nghiên cứu hoặc phòng thủ thành của bạn chỉ bằng một chạm.</li>
+              <li>Mô phỏng 20 lượt Monte Carlo hoặc tự động tối ưu lớp quân để giảm thiểu thương vong.</li>
+              <li>Không hộp đen RNG hay hệ số ẩn — mọi con số đều để bạn tự kiểm chứng.</li>
+            </ul>
+            <a class="textlink" href="/tips/troops.html">Xem chỉ số quân &amp; công thức chiến đấu →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="last">
-  <h2 style="font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--display);margin:0 0 12px">Được làm để chơi thật lâu</h2>
-  <p>Huân chương rơi ở dưới 1% số trận thắng. Trang bị được chế tạo từ nguyên liệu cực hiếm, và có được một tướng lịch sử là cả một cột mốc. Nếu bạn thấy hấp dẫn, đây chính là game dành cho bạn.</p>
-  <div class="cta" style="margin-top:22px"><a class="btn main" href="/play/?lang=vi">Chơi trên trình duyệt</a></div>
+<section class="heroes-sec">
+  <div class="wrap">
+    <div class="sechead-row">
+      <div class="sechead">
+        <h2>Danh tướng lịch sử</h2>
+        <p>Những vị chỉ huy vĩ đại nhất đang chờ trong các thành lịch sử trên bản đồ: phá vỡ lòng trung thành của thành trì và vị tướng ấy sẽ quy phục dưới trướng bạn.</p>
+      </div>
+      <a class="textlink" href="/tips/historic-heroes.html">Xem tất cả hơn 80 danh tướng →</a>
+    </div>
+    <ul class="faces">
+      <li><div class="fpic"><img src="/img/hero-joan-of-arc.webp" alt="Jeanne d'Arc" loading="lazy"></div><span class="fname">Jeanne d'Arc</span><span class="fsub">Thiếu nữ xứ Orléans</span></li>
+      <li><div class="fpic"><img src="/img/hero-genghis-khan.webp" alt="Thành Cát Tư Hãn" loading="lazy"></div><span class="fname">Thành Cát Tư Hãn</span><span class="fsub">Đại Hãn</span></li>
+      <li><div class="fpic"><img src="/img/hero-saladin.webp" alt="Saladin" loading="lazy"></div><span class="fname">Saladin</span><span class="fsub">Quốc vương Ai Cập</span></li>
+      <li><div class="fpic"><img src="/img/hero-boudica.webp" alt="Boudica" loading="lazy"></div><span class="fname">Boudica</span><span class="fsub">Nữ hoàng Iceni</span></li>
+      <li><div class="fpic"><img src="/img/hero-charlemagne.webp" alt="Charlemagne" loading="lazy"></div><span class="fname">Charlemagne</span><span class="fsub">Hoàng đế phương Tây</span></li>
+      <li><div class="fpic"><img src="/img/hero-leonidas.webp" alt="Leonidas" loading="lazy"></div><span class="fname">Leonidas</span><span class="fsub">Vua xứ Sparta</span></li>
+      <li><div class="fpic"><img src="/img/hero-tomyris.webp" alt="Tomyris" loading="lazy"></div><span class="fname">Tomyris</span><span class="fsub">Nữ hoàng Massagetae</span></li>
+      <li><div class="fpic"><img src="/img/hero-sun-tzu.webp" alt="Tôn Tử" loading="lazy"></div><span class="fname">Tôn Tử</span><span class="fsub">Binh Thánh</span></li>
+      <li><div class="fpic"><img src="/img/hero-julius-caesar.webp" alt="Julius Caesar" loading="lazy"></div><span class="fname">Julius Caesar</span><span class="fsub">Danh tướng La Mã</span></li>
+      <li><div class="fpic"><img src="/img/hero-cleopatra-2.webp" alt="Cleopatra" loading="lazy"></div><span class="fname">Cleopatra</span><span class="fsub">Nữ hoàng sông Nile</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="modes-sec" aria-label="Chơi đơn và nhiều người chơi">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Độc hành, hay cùng liên minh thề ước</h2>
+      <p>Không bao giờ bị đánh trắng tay khi mới làm quen — chơi đơn bao lâu tùy thích, rồi bước vào đấu trường nhiều người khi bạn sẵn sàng.</p>
+    </div>
+    <div class="modes">
+      <article class="mode">
+        <span class="mtag">Chơi đơn</span>
+        <h3>Trị vì theo nhịp độ của riêng bạn</h3>
+        <p>Bắt đầu chơi trong vài giây mà không cần tạo tài khoản. Bản lưu nằm ngay trên thiết bị của bạn với đầy đủ thế giới cốt lõi.</p>
+        <ul>
+          <li>Chinh phục thung lũng, thành NPC, quái vật lang thang và thành lịch sử.</li>
+          <li>Chinh phục hơn 200 thử thách Học Viện Quân Sự và tiến sâu vào Hang Động.</li>
+          <li>Không ép buộc PvP hay bị san phẳng qua đêm khi đang xây dựng vương quốc.</li>
+        </ul>
+      </article>
+      <article class="mode ally">
+        <span class="mtag">Nhiều người chơi &amp; Liên minh</span>
+        <h3>Tranh đoạt Ngai vàng</h3>
+        <p>Tạo tài khoản miễn phí bất cứ lúc nào để sao lưu vương quốc lên đám mây và tham gia các cuộc chiến cộng đồng trên máy chủ.</p>
+        <ul>
+          <li>Lưu đám mây đa thiết bị, Bảng Xếp Hạng toàn cầu và Kênh Chat Thế Giới.</li>
+          <li>Tập kết liên minh, chi viện thành trì và công trình liên minh.</li>
+          <li>Chiến tranh Ngai vàng trên Bản đồ Máy chủ, xâm lược tự chọn và chiến trường PvP.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="last-sec">
+  <div class="wrap">
+    <div class="last-card">
+      <div class="last-in">
+        <h2>Được tạo ra để gắn bó lâu dài</h2>
+        <p>Huân chương chỉ rơi dưới 1% số trận thắng. Trang bị được rèn từ nguyên liệu cực hiếm, và chiếm được một thành lịch sử là cột mốc thực thụ. Nếu một tựa game chiến thuật chậm rãi, công bằng kéo dài hàng tháng nghe hợp gu bạn, bạn sẽ thấy như ở nhà.</p>
+        <div class="cta">
+          <a class="btn main" href="/play/?lang=vi">Chơi trên trình duyệt</a>
+          <a class="btn quiet" href="/tips/">Xem IboryTips</a>
+          <a class="btn subtle" href="https://discord.gg/H8gErENmWe" rel="noopener">Tham gia Discord</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
 <footer class="foot"><div>
   <a href="/play/?lang=vi">Chơi</a>
   <a href="https://discord.gg/H8gErENmWe" rel="noopener">Discord</a>
+  <a href="/tips/">Cẩm nang IboryTips</a>
   <a href="/vi/account.html">Tài khoản của bạn</a>
   <a href="/vi/privacy.html">Chính sách quyền riêng tư</a>
   <span>© 2026 Ibory. Chân dung các tướng là tác phẩm thuộc phạm vi công cộng.</span>
 </div></footer>
 
 <script>
-// the build queue counts down in real time, like the game's own timers
+/* Live ticking build queue clock */
 (function(){
   var el=document.getElementById("left"); if (!el) return;
   var end=Date.now()+((3*24+22)*3600+14*60+6)*1000;
   function pad(n){ return (n<10?"0":"")+n; }
-  function tick(){ var s=Math.max(0,Math.floor((end-Date.now())/1000)), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
-    el.textContent=d+"d "+h+"h "+pad(m)+"m "+pad(s%60)+"s"; }
+  function tick(){
+    var s=Math.max(0,Math.floor((end-Date.now())/1000)),
+        d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
+    el.textContent=d+"d "+h+"h "+pad(m)+"m "+pad(s%60)+"s";
+  }
   tick(); setInterval(tick,1000);
 })();
-</script>
-<script>
-// the Other games menu closes when you tap anywhere else, or press Escape
+/* Interactive 6-feature gameplay showcase tabs */
+(function(){
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".rtab"));
+  if (!tabs.length) return;
+  function pick(k){
+    tabs.forEach(function(b){
+      var on=b.getAttribute("data-rtab")===k;
+      b.setAttribute("aria-selected", on?"true":"false");
+      var p=document.getElementById("rp-"+b.getAttribute("data-rtab"));
+      if (p) p.hidden=!on;
+    });
+  }
+  tabs.forEach(function(b,idx){
+    b.addEventListener("click", function(){ pick(b.getAttribute("data-rtab")); });
+    b.addEventListener("keydown", function(e){
+      var n=null;
+      if (e.key==="ArrowDown"||e.key==="ArrowRight") n=tabs[(idx+1)%tabs.length];
+      else if (e.key==="ArrowUp"||e.key==="ArrowLeft") n=tabs[(idx-1+tabs.length)%tabs.length];
+      if (n){ e.preventDefault(); n.focus(); pick(n.getAttribute("data-rtab")); }
+    });
+  });
+})();
+/* Top-bar dropdowns close on outside click or Escape */
 (function(){ document.querySelectorAll(".bar details.more").forEach(function(d){
   document.addEventListener("click", function(e){ if (d.open && !d.contains(e.target)) d.open=false; });
   document.addEventListener("keydown", function(e){ if (e.key==="Escape" && d.open){ d.open=false; d.querySelector("summary").focus(); } }); });
