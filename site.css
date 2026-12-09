@@ -124,5 +124,9 @@ html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
 html[lang^="zh"] *,html[lang="ja"] *,html[lang="ko"] *{letter-spacing:0!important;text-transform:none!important}
 html[lang^="zh"] body,html[lang="ja"] body,html[lang="ko"] body{line-height:1.8}
 
-/* the IboryTips link in the top bar: only where there is room (the footer has it too) */
-@media (max-width:760px){ .bar nav .tipsl{display:none} }
+/* the IboryTips link in the top bar: "IboryTips" on wide screens, "Tips" on phones */
+@media (max-width:760px){ .bar nav .tipsl .tl{display:none} }
+@media (max-width:560px){ .more.langs summary span{display:none} .more.langs summary::after{margin-left:4px} }
+@media (min-width:421px) and (max-width:460px){ .brand span.bn{display:none} }
+@media (max-width:380px){ .brand span.bn{display:none} }
+@media (max-width:620px){ .bar nav .wide{display:none} }

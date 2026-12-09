@@ -156,6 +156,12 @@ h1.crumb{font:400 .95rem var(--sans);margin:4px auto 6px;max-width:1200px;paddin
   .recent .card{flex:1 1 260px}
 }
 
+/* from tablets up to mid desktops the middle column is narrow: the guide's side panel moves under it so tables have room */
+@media (min-width:761px) and (max-width:1440px){
+  .pwrap{display:block}
+  .pside{border-top:1px solid var(--rust-line);margin-top:28px;padding-top:18px}
+}
+
 /* phones */
 @media (max-width:760px){
   body{font-size:15px}
@@ -210,3 +216,15 @@ h1.crumb{font:400 .95rem var(--sans);margin:4px auto 6px;max-width:1200px;paddin
   .home{display:none}
 }
 @media (min-width:761px) and (max-width:1000px){ .pwrap{grid-template-columns:minmax(0,1fr)} .pside{border-top:1px solid var(--rust-line);padding-top:18px} }
+/* hero faces in the historic heroes tables */
+.pbody table.heroes td{vertical-align:middle}
+.pbody .hn{display:flex;align-items:center;gap:8px}
+.pbody .face{width:32px;height:32px;flex:none;border:1px solid var(--ink,#120a06)}
+@media (max-width:760px){ .pbody .face{width:26px;height:26px} .pbody .hn{gap:6px} }
+.pbody table.heroes b{font-weight:700}
+/* compact at every width: the city sits under the hero's name, and the bold number shows the specialty */
+.pbody table.heroes:not(.city) :is(th,td):nth-child(2), .pbody table.heroes.city :is(th,td):is(:nth-child(1),:nth-child(3)){display:none}
+.pbody .hc{display:block;font-size:.8em}
+@media (max-width:480px){ .pbody table.heroes :is(th,td){padding-left:5px;padding-right:5px} .pbody table.heroes{font-size:.92em} }
+@media (max-width:380px){ .pbody table.heroes :is(th,td){padding-left:3px;padding-right:3px} }
+@media (max-width:340px){ .pbody table.heroes .face{display:none} }
