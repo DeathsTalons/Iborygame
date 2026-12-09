@@ -743,3 +743,9 @@ Checks:
 - Gemini's new landing page (`gemini/landing-page-overhaul` 31aed45): `index.html`, `landing.css`, and the 8 `img/*.webp` files at the public root.
 - `FILES.json` / `sw.js` `ART` conflicted (hall art vs march art); resolved as the union, 451 files.
 - Checked: golden bit-exact; t200, t208, t210-t213, t217, t231, t238, t250, t253, t272 pass (t209 is the known stale one). t260 (map piece scout) fails the same way on 0.3.2, so it was already broken before this. Live files match; tlive2 clean; all 451 art files serve.
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** Landing page screenshots retaken (Cody: "push"), website only. Public `74fbc2d`; source `main` `eba88cf` (`.last-release` 74fbc2d).
+- All 7 game shots (`img/screen-city/map/heroes/college/war/caves.webp`, `img/map.webp`) retaken from 0.3.3 at the same sizes, with a late-game city (Town Hall 18, everything at 18, 31M power), so they show the War College and War Room halls. Cody wanted a late-game city instead of the small test city.
+- `index.html`: only the War Room screenshot's alt text changed.
+- Checked: 360/390/desktop, no broken images or sideways scroll; all 8 live files match. Game, `play/` and server untouched (still 0.3.3).
