@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ibory</title>
 <script id="i18n">
-window.IBORY_V="0.3.3";
+window.IBORY_V="0.3.4";
 try { if (localStorage.getItem("ibory-style")==="old") document.documentElement.setAttribute("data-style","old"); } catch(e){} /* 0.2.161: Settings, Style: Old turns the Ledger look off */
 /* ---------- translations (0.2.7) ----------
    The game is written in English. When another language is picked (Settings, Language), this runtime translates what is on
@@ -185,7 +185,7 @@ try { if (localStorage.getItem("ibory-style")==="old") document.documentElement.
   I.trMode = function(on){ TM.on = !!on && L !== "en"; TM.pick = true; try { localStorage.setItem("ibory-trmode", TM.on ? "1" : "0"); } catch(e){} drawBar(); };
   I.trOn = function(){ return TM.on; };
   I.exportFixes = function(){ var data = JSON.stringify({ lang:L, version:window.IBORY_V || "", at:new Date().toISOString(), fixes:I.fix, missing:Object.keys(I.miss).slice(0, 3000) }, null, 1);
-    try { navigator.clipboard && navigator.clipboard.writeText(data); } catch(e){}
+    try { navigator.clipboard && navigator.clipboard.writeText(data).catch(function(){}); } catch(e){} /* a refused copy is fine: the file still downloads */
     try { var u = URL.createObjectURL(new Blob([data], { type:"application/json" })), a = document.createElement("a"); a.href = u; a.download = "ibory-" + L + "-fixes-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 10000); } catch(e){}
     var t = document.getElementById("toast"); if (t){ t.textContent = I.t("Copied. Send the file or paste it to Cody."); t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 3500); } };
   I.clearFixes = function(){ I.fix = {}; saveFix(); I.refresh(); drawBar(); };
@@ -2370,7 +2370,7 @@ html:where(:not([data-style=old])) :is(.mhall,.qprog,.qln,.qfin,.actile,.wcnext,
 <script type="text/x-ibory" id="ibory-main">
 (function(){
 "use strict";
-var APP_VERSION = "0.3.3";
+var APP_VERSION = "0.3.4";
 var SITE_URL = "https://iborygame.com"; // 0.1.258: the website (landing page, privacy policy, account page); the game lives at SITE_URL/play/
 var HERO_ATK_DIV = 200; // battle rules (0.1.249): a hero's Attack adds +0.5% troop attack per point (the classic rules were +1%: 100)
 var DISCORD_URL = "https://discord.gg/H8gErENmWe";
