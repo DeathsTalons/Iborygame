@@ -749,3 +749,10 @@ Checks:
 - All 7 game shots (`img/screen-city/map/heroes/college/war/caves.webp`, `img/map.webp`) retaken from 0.3.3 at the same sizes, with a late-game city (Town Hall 18, everything at 18, 31M power), so they show the War College and War Room halls. Cody wanted a late-game city instead of the small test city.
 - `index.html`: only the War Room screenshot's alt text changed.
 - Checked: 360/390/desktop, no broken images or sideways scroll; all 8 live files match. Game, `play/` and server untouched (still 0.3.3).
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** Test sweep (Cody asked), source `main` `a90d78e`. No release; the game is still 0.3.3 live.
+- Removed t1-t93 (77 files) that only printed values and checked nothing.
+- Fixed 17 tests that had gone stale against newer screens and data, including date-pinned clocks for ended events (t260, t175) and `MAP_K` on the kingdom map (t166). Server t29's time limits now scale with the machine's timer.
+- One game fix, in the next release: the translator Export no longer throws when the clipboard copy is refused.
+- Known failures now: t128, t133 (real missing Arabic/Chinese translations for newer screens) and t183 (map block cache, needs a look). Everything else passes; the full suite takes about 35 minutes. `CLAUDE.md` is updated.
