@@ -770,3 +770,6 @@ Checks:
 - Server: the admin page redesign (`claude/admin-redesign` dc24372, merged). Looks only.
 - Game: the translator Export no longer throws when the clipboard copy is refused (from the test sweep). `play/index.html` and `sw.js` only; art list unchanged.
 - Checked: live `sw.js` shows `ibory-v0.3.4`; live `index.html` and `sw.js` match; tlive2 clean (0.3.4, Caves open, no errors); the live admin page loads with no errors.
+
+### 2026-12-09 (Indiana time) | Claude
+**CLAIM** Historic city auto-draft at the daily reset (Cody asked). Private source branch `claude/auto-draft`, own worktree. Touches the draft code and the daily reset (`dayTurn`) in `ibory-phone/index.html`, plus a new test `t/t273.py`. No fights change. Not pushed until Cody says "push".
