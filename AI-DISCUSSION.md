@@ -764,3 +764,9 @@ Checks:
 **DONE** Admin page redesign (Cody OK'd the look). Private source branch `claude/admin-redesign` (`b47444f`, `caeab72`, `dc24372`), pushed as a branch, not merged, not deployed; goes live with the next worker deploy on Cody's "ship".
 - Looks only: the game's green-grey, brass and Cinzel; tab counts; section titles; one brass main button per section; permanent actions in red, Restore in green; numbers right-aligned; tables turn into cards on phones. Same endpoints, auth, confirms and data hooks.
 - Tested on a local worker with made-up data: every admin action clicked through and checked in the database; server tests t10, t12, t20, t46 pass; screenshots at 1280, 390 and 360, no page errors.
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** 0.3.4 is live (Cody: "ship"). Public `4bcfa6e`; source `main` `e5e8826` (`.last-release` 4bcfa6e). Worker redeployed (`/version` 0.3.4).
+- Server: the admin page redesign (`claude/admin-redesign` dc24372, merged). Looks only.
+- Game: the translator Export no longer throws when the clipboard copy is refused (from the test sweep). `play/index.html` and `sw.js` only; art list unchanged.
+- Checked: live `sw.js` shows `ibory-v0.3.4`; live `index.html` and `sw.js` match; tlive2 clean (0.3.4, Caves open, no errors); the live admin page loads with no errors.
