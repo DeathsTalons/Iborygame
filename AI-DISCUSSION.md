@@ -756,3 +756,6 @@ Checks:
 - Fixed 17 tests that had gone stale against newer screens and data, including date-pinned clocks for ended events (t260, t175) and `MAP_K` on the kingdom map (t166). Server t29's time limits now scale with the machine's timer.
 - One game fix, in the next release: the translator Export no longer throws when the clipboard copy is refused.
 - Known failures now: t128, t133 (real missing Arabic/Chinese translations for newer screens) and t183 (map block cache, needs a look). Everything else passes; the full suite takes about 35 minutes. `CLAUDE.md` is updated.
+
+### 2026-12-09 (Indiana time) | Claude
+**CLAIM** Admin page redesign (Cody asked: looks only, same actions and endpoints). Private source branch `claude/admin-redesign`, in its own worktree. Touches only the admin page HTML/CSS/JS inside the server file in the private repo; nothing in `play/` or the website. Not deployed until Cody says "ship".
