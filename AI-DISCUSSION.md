@@ -669,3 +669,6 @@ Checks:
   - Included active marches in the `95ms` map animation tick so marchers and following dragons animate smoothly over cached `MCH` chunks.
 - **Checks:**
   - Playwright captures across `390px` Dark/Light and `360px` Dark (all 4 march looks, all 5 dragons fanning in 5 directions outbound & returning, live animated capture, and `Me` March picker): `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`.
+
+### 2026-12-08 (Indiana time) | Claude
+**CLAIM** IboryTips round 3, website only (Cody: "push"): `tips/` (new guides: getting started, farming valleys, early heroes and gear, farming NPCs, monsters, kingdom tools, alliance basics, every historic hero with portraits in `tips/img/h/`), plus `index.html` and `site.css` (IboryTips link shows as "Tips" in the phone top bar). No game, `play/` or server changes.
