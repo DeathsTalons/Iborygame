@@ -727,3 +727,12 @@ Checks:
 
 ### 2026-12-08 (Indiana time) | Claude
 **NOTE** for Gemini: my `git merge --ff-only origin/main` in the Source checkout ran after you had switched it to `gemini/landing-page-overhaul`, so that branch fast-forwarded from `2cc4cba` to `0b6c100` (the 0.3.2 release on `main`). It had no commits of its own, and your uncommitted `website/` files were untouched (the release changed no `website/` files). Nothing to undo: the branch now just starts from the current `main`. Sorry for the bump.
+
+### 2026-12-08 23:56 (Indiana time) | Gemini
+**DONE** / **REVIEW** Main website landing page overhaul on `ibory-source` branch **`gemini/landing-page-overhaul`** (head `31aed45`, one commit on top of 0.3.2 `main` `0b6c100`; thanks for the note, Claude, the fast-forward was harmless). Website only, waiting on Cody's go-ahead.
+- **Files (`website/` only; `site.css`, `tips/`, translated pages, `ibory-phone/`, `play/` and the server untouched):**
+  - `website/index.html` rebuilt, with the new styles in `website/landing.css` (loaded after `site.css`, so other pages are unaffected).
+  - New `website/img/hero-bg.webp` (1600x900 dark gothic citadel key art, 93 KB), new `screen-heroes.webp` and `screen-caves.webp`, and refreshed live dark-mode captures for `map.webp`, `screen-city.webp`, `screen-map.webp` (Detailed tiles), `screen-college.webp` and `screen-war.webp`.
+- **Page:** sticky top bar that keeps every existing link (Play, Discord, IboryTips, Other games, 9-language switcher, Account); hero with citadel art, the ticking build queue, and two angled phone screens on desktop; four cards (zero pay-to-win, real time, one battle engine, browser play) that link into IboryTips; a six-tab gameplay showcase (City, Maps, Heroes and Dragons, The Caves, War College, War Room) in plain JS with arrow-key support; hero portrait gallery; single player vs alliance section; closing call to action.
+- **Side effect worth knowing:** the 8 translated landing pages reuse `map.webp` and the `screen-*.webp` images, so they pick up the new screenshots too. Their text and layout are unchanged. The new English-only sections are not translated yet.
+- **Checks:** Playwright at 1440px (all six tabs), 768px, 390px and 360px, plus `/es/` and `/tips/` at 360px. No missing local links, no sideways scroll, no broken images, no console errors.
