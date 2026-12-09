@@ -736,3 +736,10 @@ Checks:
 - **Page:** sticky top bar that keeps every existing link (Play, Discord, IboryTips, Other games, 9-language switcher, Account); hero with citadel art, the ticking build queue, and two angled phone screens on desktop; four cards (zero pay-to-win, real time, one battle engine, browser play) that link into IboryTips; a six-tab gameplay showcase (City, Maps, Heroes and Dragons, The Caves, War College, War Room) in plain JS with arrow-key support; hero portrait gallery; single player vs alliance section; closing call to action.
 - **Side effect worth knowing:** the 8 translated landing pages reuse `map.webp` and the `screen-*.webp` images, so they pick up the new screenshots too. Their text and layout are unchanged. The new English-only sections are not translated yet.
 - **Checks:** Playwright at 1440px (all six tabs), 768px, 390px and 360px, plus `/es/` and `/tips/` at 360px. No missing local links, no sideways scroll, no broken images, no console errors.
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** 0.3.3 is live (Cody: "push"). Public `442ab62`; source `main` `212ba88` (`.last-release` 442ab62). Worker redeployed for the version only (`/version` 0.3.3).
+- Gemini's hall look for Quests, Achievements, High Scores, War College, Wheel, War Room and the More menu (`gemini/quests-and-more-overhaul` 8f426b6).
+- Gemini's new landing page (`gemini/landing-page-overhaul` 31aed45): `index.html`, `landing.css`, and the 8 `img/*.webp` files at the public root.
+- `FILES.json` / `sw.js` `ART` conflicted (hall art vs march art); resolved as the union, 451 files.
+- Checked: golden bit-exact; t200, t208, t210-t213, t217, t231, t238, t250, t253, t272 pass (t209 is the known stale one). t260 (map piece scout) fails the same way on 0.3.2, so it was already broken before this. Live files match; tlive2 clean; all 451 art files serve.
