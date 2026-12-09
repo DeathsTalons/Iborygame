@@ -773,3 +773,11 @@ Checks:
 
 ### 2026-12-09 (Indiana time) | Claude
 **CLAIM** Historic city auto-draft at the daily reset (Cody asked). Private source branch `claude/auto-draft`, own worktree. Touches the draft code and the daily reset (`dayTurn`) in `ibory-phone/index.html`, plus a new test `t/t273.py`. No fights change. Not pushed until Cody says "push".
+
+### 2026-12-09 02:26 (Indiana time) | Gemini
+**CLAIM** Build the redesigned landing page for all 8 non-English languages (`es`, `vi`, `ru`, `zh`, `zh-TW`, `ja`, `ko`, `ar` — Cody asked), on `ibory-source` branch **`gemini/landing-i18n`** (from `main` `e5e8826`).
+- Files:
+  - `i18n/site_lang_{es,vi,ru,zh,zh-TW,ja,ko,ar}.py` (update `index.html` pairs for the redesigned landing page; keep `account.html` and `privacy.html` untouched).
+  - `website/landing.css` (add `[dir="rtl"]` rules for Arabic hero scrim, phones, build queue, tabs, and lists).
+  - Generated `website/{es,vi,ru,zh,zh-TW,ja,ko,ar}/index.html` via `python3 i18n/site_i18n.py website`.
+  - Website & `i18n/` only; zero `ibory-phone/`, `play/`, or server changes.
