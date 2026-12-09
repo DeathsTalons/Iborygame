@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ibory</title>
-<meta name="description" content="Ibory is a slow, punishing, real-time medieval strategy game. Build cities, raise heroes from history, farm the valleys and siege historic cities, alone or with an alliance.">
-<meta name="theme-color" content="#252a27">
+<title>Ibory — Dark Medieval Real-Time Strategy</title>
+<meta name="description" content="Ibory is a slow, punishing, real-time medieval strategy game. Build cities, raise heroes from history, delve into The Caves, and siege historic cities — free, no ads, zero pay-to-win.">
+<meta name="theme-color" content="#0e1215">
 <link rel="icon" href="img/icon-192.png">
-<meta property="og:title" content="Ibory">
+<meta property="og:title" content="Ibory — Dark Medieval Real-Time Strategy">
 <meta property="og:description" content="A slow, punishing, real-time medieval strategy game. Free, no ads, nothing to buy that makes you stronger.">
-<meta property="og:image" content="https://iborygame.com/img/icon-512.png">
+<meta property="og:image" content="https://iborygame.com/img/hero-bg.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -23,71 +23,14 @@
 <link rel="alternate" hreflang="ko" href="https://iborygame.com/ko/">
 <link rel="alternate" hreflang="ar" href="https://iborygame.com/ar/">
 <link rel="stylesheet" href="site.css">
-<style>
-/* hero: the game's own map, full bleed, with the title held on its left */
-.hero{position:relative;min-height:min(84vh,720px);display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--rule)}
-.hero .ground{position:absolute;inset:0;background:url(img/map.webp) center/cover no-repeat;image-rendering:pixelated;transform:scale(1.04)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,32,30,.96) 0%,rgba(28,32,30,.86) 38%,rgba(28,32,30,.35) 72%,rgba(28,32,30,.15) 100%),linear-gradient(0deg,rgba(28,32,30,.9) 0%,rgba(28,32,30,0) 40%)}
-.hero .in{position:relative;z-index:1;max-width:1120px;width:100%;margin:0 auto;padding:56px 24px 64px}
-.hero h1{font:700 clamp(2.3rem,5.2vw,3.9rem)/1.08 var(--display);margin:0;max-width:13ch;letter-spacing:.01em}
-.hero p.lede{font-size:1.2rem;max-width:34ch;color:var(--ink);margin:20px 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-
-/* the build queue: Ibory's real-time clock, ticking */
-.queue{margin-top:40px;display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:4px 18px;background:rgba(28,32,30,.88);border:1px solid #4a534d;border-radius:10px;padding:14px 18px}
-.queue .what{font-size:.98rem;color:var(--dim)}
-.queue .left{font:700 1.5rem var(--display);font-variant-numeric:tabular-nums;color:var(--gold-hi);grid-row:span 2;text-align:right;min-width:9.5ch}
-.queue .why{font-size:.92rem;color:var(--dim)}
-.queue .why b{color:var(--ink);font-weight:500}
-
-/* how it plays */
-.plays{max-width:1120px;margin:0 auto;padding:72px 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:start}
-.plays h2,.heroes h2{font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--display);margin:0 0 14px}
-.plays h3{font:700 1.15rem var(--display);color:var(--gold-hi);margin:28px 0 4px}
-.plays p{margin:0;max-width:52ch;color:#d9ddd6}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0 -4px}
-.strip figure{flex:0 0 min(62%,250px);margin:0;scroll-snap-align:start}
-.strip img{width:100%;height:auto;border-radius:14px;border:1px solid #4a534d;background:var(--slate-deep)}
-.strip figcaption{font-size:.92rem;color:var(--dim);margin-top:8px}
-
-/* heroes from history */
-.heroes{max-width:1120px;margin:0 auto;padding:56px 24px 24px}
-.heroes p{max-width:60ch;color:#d9ddd6;margin:0 0 22px}
-.faces{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
-.faces li{font-size:.85rem;color:var(--dim);line-height:1.25}
-.faces img{width:100%;height:auto;aspect-ratio:1;border-radius:8px;border:2px solid #6b5a2c;margin-bottom:6px}
-
-/* closing */
-.last{max-width:1120px;margin:0 auto;padding:56px 24px 8px}
-.last p{max-width:56ch;color:#d9ddd6}
-
-@media (max-width:860px){
-  .plays{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:56px}
-  .faces{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-@media (max-width:560px){
-  .hero{min-height:88vh}
-  .hero::after{background:linear-gradient(0deg,rgba(28,32,30,.97) 0%,rgba(28,32,30,.9) 46%,rgba(28,32,30,.45) 100%)}
-  .hero{align-items:flex-end}
-  .hero .in{padding:40px 16px 40px}
-  .hero p.lede{font-size:1.1rem}
-  .queue{display:grid;margin-top:28px}
-  .queue .left{font-size:1.3rem}
-  .plays,.heroes,.last{padding-left:16px;padding-right:16px}
-  .faces{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .faces li:nth-child(n+9){display:none}
-}
-@media (prefers-reduced-motion:no-preference){
-  .hero .ground{animation:drift 60s ease-in-out infinite alternate}
-  @keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.1) translate(-2%,-1.5%)}}
-}
-</style>
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
+<div class="topbar">
 <header class="bar">
   <a class="brand" href="/"><img src="img/icon-192.png" alt=""><span class="bn">Ibory</span></a>
   <nav aria-label="Main">
-    <a href="/play/">Play</a>
+    <a class="nav-play" href="/play/">Play</a>
     <a href="https://discord.gg/H8gErENmWe" rel="noopener">Discord</a>
     <a class="tipsl" href="/tips/"><span class="tl">Ibory</span>Tips</a>
     <details class="more">
@@ -102,64 +45,268 @@
     <a class="wide" href="/account.html">Account</a>
   </nav>
 </header>
+</div>
 
 <main>
 <section class="hero">
-  <div class="ground" role="img" aria-label="Ibory's world map: valleys, NPC cities and a historic city in the fallen kingdom"></div>
+  <div class="ground" role="img" aria-label="A torchlit gothic stone citadel overlooking a misty medieval valley with riders marching along the road"></div>
   <div class="in">
-    <h1>The king is gone. The kingdom is yours to hold.</h1>
-    <p class="lede">A slow, real-time medieval strategy game. Free to play, no ads, and nothing to buy that makes you stronger.</p>
-    <div class="cta">
-      <a class="btn main" href="/play/">Play in your browser</a>
-      <a class="btn quiet" href="https://discord.gg/H8gErENmWe" rel="noopener">Join the Discord</a>
+    <div>
+      <span class="kicker"><i></i>Dark Medieval Strategy · Zero Pay-to-Win</span>
+      <h1>The king is gone. <span>The kingdom is yours to hold.</span></h1>
+      <p class="lede">A slow, punishing, real-time medieval strategy game. Build cities over days, command heroes from history, delve into The Caves, and siege historic strongholds — free to play, no ads, and nothing to buy that makes you stronger.</p>
+      <div class="cta">
+        <a class="btn main" href="/play/">Play in your browser</a>
+        <a class="btn quiet" href="https://discord.gg/H8gErENmWe" rel="noopener">Join the Discord</a>
+        <a class="btn subtle" href="/tips/">Player guides</a>
+      </div>
+      <div class="queue" aria-live="off">
+        <span class="qtop"><span class="qdot" aria-hidden="true"></span>Town Hall to level 10</span>
+        <span class="left" id="left">3d 22h 14m</span>
+        <span class="why">Real time. Close the game and the builders <b>keep working</b>.</span>
+        <div class="qtrack" aria-hidden="true"><i></i></div>
+      </div>
     </div>
-    <div class="queue" aria-live="off">
-      <span class="what">Town Hall to level 10</span>
-      <span class="left" id="left">3d 22h 14m</span>
-      <span class="why">Real time. Close the game and the builders <b>keep working</b>.</span>
+
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone phone-back">
+        <img src="img/screen-map.webp" width="540" height="1169" alt="">
+      </div>
+      <div class="phone phone-front">
+        <img src="img/screen-city.webp" width="540" height="1169" alt="">
+        <span class="phone-tag">Live In-Browser Gameplay</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="plays">
-  <div>
-    <h2>How it plays</h2>
-    <h3>Build for the long haul</h3>
-    <p>Grow one town into a kingdom of cities. Buildings and research take hours, then days, and every city keeps its own tech tree. There's no speed button.</p>
-    <h3>Fight by the numbers</h3>
-    <p>Every battle runs on one engine with the same rules for you, NPC cities and other players. Troop types, fortifications, research and hero stats all count, and the War Wizard replays any fight round by round. Test plans in the battle simulator and the War College puzzles.</p>
-    <h3>Alone, or with an alliance</h3>
-    <p>Play single player for as long as you like. Make a free account for cloud saves, high scores, world chat, alliance rallies and reinforcements, opt-in invasions and PvP battlefields.</p>
-  </div>
-  <div class="strip" tabindex="0" aria-label="Screens from the game">
-    <figure><img src="img/screen-city.webp" width="540" height="1168" alt="The city screen: resources, builders and the town's building plots" loading="lazy"><figcaption>Your town and its builders</figcaption></figure>
-    <figure><img src="img/screen-map.webp" width="540" height="1168" alt="The world map, with valley and NPC city levels on each tile" loading="lazy"><figcaption>The map of the fallen kingdom</figcaption></figure>
-    <figure><img src="img/screen-college.webp" width="540" height="1168" alt="The War College list of battle puzzles" loading="lazy"><figcaption>War College puzzles</figcaption></figure>
-    <figure><img src="img/screen-war.webp" width="540" height="1168" alt="The battle simulator with troop counts for both sides" loading="lazy"><figcaption>The battle simulator</figcaption></figure>
+<section class="pillars-sec" aria-label="Core principles">
+  <div class="wrap">
+    <div class="pillars">
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>100% Zero Pay-to-Win</h3>
+        <p>No speedups for sale, no VIP tiers, no ads, and nothing in the shop that gives stats. Cosmetics only.</p>
+        <a href="/tips/pay-to-win.html">Read our pledge ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>Real-Time Persistence</h3>
+        <p>Builds and research take hours, then days, and every city keeps its own tech tree. Progress runs while you sleep.</p>
+        <a href="/tips/why-slow.html">Why Ibory is slow ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/></svg></span>
+        <h3>One Honest Battle Engine</h3>
+        <p>The exact same math governs you, NPC fortresses, and rival players. Replay every round in the War Wizard.</p>
+        <a href="/tips/strategy.html">Combat &amp; tactics ›</a>
+      </article>
+      <article class="pillar">
+        <span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>
+        <h3>Instant Browser Play</h3>
+        <p>Plays cleanly on phones and desktops alike as an installable PWA — jump straight in with zero download.</p>
+        <a href="/play/">Launch Ibory ›</a>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="heroes">
-  <h2>Heroes from history</h2>
-  <p>Spin the wheel for heroes to lead your marches, run your cities and man your walls. The greatest are held in the historic cities on the map: break a city's loyalty and its hero joins you.</p>
-  <ul class="faces">
-    <li><img src="img/hero-joan-of-arc.webp" alt="" loading="lazy">Joan of Arc</li>
-    <li><img src="img/hero-genghis-khan.webp" alt="" loading="lazy">Genghis Khan</li>
-    <li><img src="img/hero-saladin.webp" alt="" loading="lazy">Saladin</li>
-    <li><img src="img/hero-boudica.webp" alt="" loading="lazy">Boudica</li>
-    <li><img src="img/hero-charlemagne.webp" alt="" loading="lazy">Charlemagne</li>
-    <li><img src="img/hero-leonidas.webp" alt="" loading="lazy">Leonidas</li>
-    <li><img src="img/hero-tomyris.webp" alt="" loading="lazy">Tomyris</li>
-    <li><img src="img/hero-sun-tzu.webp" alt="" loading="lazy">Sun Tzu</li>
-    <li><img src="img/hero-julius-caesar.webp" alt="" loading="lazy">Julius Caesar</li>
-    <li><img src="img/hero-cleopatra-2.webp" alt="" loading="lazy">Cleopatra</li>
-  </ul>
+<section class="realm-sec" id="gameplay">
+  <div class="wrap">
+    <div class="sechead-row">
+      <div class="sechead">
+        <h2>Inside the fallen kingdom</h2>
+        <p>Deep city-building, tactical warfare, historical heroes, and real-time dungeon runs — all running live in one cohesive realm.</p>
+      </div>
+      <a class="textlink" href="/tips/getting-started.html">New player guide →</a>
+    </div>
+
+    <div class="realm-grid">
+      <div class="realm-tabs" role="tablist" aria-label="Game features">
+        <button class="rtab" role="tab" id="rt-city" aria-selected="true" aria-controls="rp-city" data-rtab="city">
+          <b>City &amp; Empire</b>
+          <span>Multi-city growth, per-city tech &amp; Atlantean Forge</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-map" aria-selected="false" aria-controls="rp-map" data-rtab="map">
+          <b>Kingdom &amp; Server Maps</b>
+          <span>Valleys, NPC fortresses, monsters &amp; throne wars</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-heroes" aria-selected="false" aria-controls="rp-heroes" data-rtab="heroes">
+          <b>Historic Heroes &amp; Dragons</b>
+          <span>80+ legends, offices, mythic gear &amp; dragons</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-caves" aria-selected="false" aria-controls="rp-caves" data-rtab="caves">
+          <b>The Caves Minigame</b>
+          <span>Real-time hero auto-battler underground</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-college" aria-selected="false" aria-controls="rp-college" data-rtab="college">
+          <b>War College Puzzles</b>
+          <span>200+ deterministic combat trials, zero losses</span>
+        </button>
+        <button class="rtab" role="tab" id="rt-war" aria-selected="false" aria-controls="rp-war" data-rtab="war">
+          <b>War Room Simulator</b>
+          <span>1:1 battle math, layer optimizer &amp; War Wizard</span>
+        </button>
+      </div>
+
+      <div class="realm-stage">
+        <div class="rpanel" role="tabpanel" id="rp-city" aria-labelledby="rt-city">
+          <div class="rshot"><img src="img/screen-city.webp" width="540" height="1169" alt="Ravenhold city screen showing pixel-art buildings, Town Hall, cottages, barracks and resource ledger"></div>
+          <div class="rcopy">
+            <h3>Build for the long haul</h3>
+            <p>Turn a single fortified settlement into a sprawling kingdom of specialized cities. Balance cottages, barracks, resource fields, and per-city academy trees — then push into the Atlantean Forge &amp; Archive in the endgame.</p>
+            <ul class="rpts">
+              <li>Every city maintains its own walls, offices, and research levels.</li>
+              <li>Assign mayors, trainers, researchers, and wall defenders for real bonuses.</li>
+              <li>Unlock custom city visual themes without ever affecting stats.</li>
+            </ul>
+            <a class="textlink" href="/tips/buildings.html">Explore buildings &amp; city layout →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-map" aria-labelledby="rt-map" hidden>
+          <div class="rshot"><img src="img/screen-map.webp" width="540" height="1169" alt="Detailed dark-medieval kingdom map with forests, hills, lakes, NPC fortresses and the player keep" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Conquer the fallen kingdom</h3>
+            <p>Scout valleys for resource boosts, farm NPC cities from level 1 to 10, hunt roaming map monsters for rare crafting materials, and launch coordinated sieges on massive historic strongholds.</p>
+            <ul class="rpts">
+              <li>Choose between Detailed painted dark-medieval tiles, Pixel art, or Plain view.</li>
+              <li>Coordinate alliance rallies on the live Server Map to claim the Throne.</li>
+              <li>Track marches in real time — complete with flying dragons trailing their heroes.</li>
+            </ul>
+            <a class="textlink" href="/tips/map.html">Read the Kingdom &amp; Server Map guide →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-heroes" aria-labelledby="rt-heroes" hidden>
+          <div class="rshot"><img src="img/screen-heroes.webp" width="540" height="1169" alt="Heroes screen showing Joan of Arc, Genghis Khan, Saladin and Boudica assigned to city offices and the Feasting Hall" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Raise legends of history</h3>
+            <p>Spin the Wheel of Fortune or besiege historic cities on the map to recruit icons like Joan of Arc, Genghis Khan, Saladin, and Boudica. Outfit them in forged gear, constellations, and elemental dragons.</p>
+            <ul class="rpts">
+              <li>Over 80 historic heroes with public-domain portrait artworks and distinct stats.</li>
+              <li>Forge star sets, ascend Mythic gear at the Atlantean Forge, and unlock skill books.</li>
+              <li>Hatch Gale, Cinder, Ward, Brood, and Aegis dragons to ride beside your marches.</li>
+            </ul>
+            <a class="textlink" href="/tips/historic-heroes.html">Browse every historic hero →</a>
+          </div>
+        </div>
+
+        <div class="rpanel land" role="tabpanel" id="rp-caves" aria-labelledby="rt-caves" hidden>
+          <div class="rshot"><img src="img/screen-caves.webp" width="920" height="520" alt="The Caves real-time dungeon auto-battler showing heroes clashing on a subterranean grid" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Delve into The Caves</h3>
+            <p>While your armies march and your builders work, take your roster underground in The Caves — a full real-time hero auto-battler minigame with trait synergies, relics, banners, and permanent bonuses for your empire.</p>
+            <ul class="rpts">
+              <li>Draft historic heroes, build faction synergies, and forge relics across deepening layers.</li>
+              <li>Earn permanent troop buffs, tokens, and rare materials that carry back to your cities.</li>
+              <li>Zero energy timers gating fun — jump in whenever you want active action.</li>
+            </ul>
+            <a class="textlink" href="/tips/caves.html">Learn how The Caves work →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-college" aria-labelledby="rt-college" hidden>
+          <div class="rshot"><img src="img/screen-college.webp" width="540" height="1169" alt="War College screen showing tiered battle puzzles and rating progress" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Master combat in the War College</h3>
+            <p>Test your tactical understanding across 200+ deterministic battle puzzles — from zero-loss valley hits to multi-wave historic city sieges and wall defenses — using your real city's troops and heroes with zero real losses.</p>
+            <ul class="rpts">
+              <li>Same plan always produces the same result, so you can refine every troop layer.</li>
+              <li>Earn Victory, Commanding, and Masterful star ratings for one-time rewards.</li>
+              <li>Inspect every round in the War Wizard to see why a formation held or broke.</li>
+            </ul>
+            <a class="textlink" href="/tips/strategy.html">Study battle tactics →</a>
+          </div>
+        </div>
+
+        <div class="rpanel" role="tabpanel" id="rp-war" aria-labelledby="rt-war" hidden>
+          <div class="rshot"><img src="img/screen-war.webp" width="540" height="1169" alt="War Room 1:1 battle simulator showing troop counts for attacker and Level 10 NPC defender" loading="lazy"></div>
+          <div class="rcopy">
+            <h3>Plan before you march</h3>
+            <p>The built-in War Room runs 1:1 on the live combat engine — including research, hero stats, star sets, constellations, dragons, fortifications, and elite troops — before a single soldier leaves your gates.</p>
+            <ul class="rpts">
+              <li>Load your own army, research, or city defenses in a single tap.</li>
+              <li>Simulate 20× Monte Carlo runs or auto-optimize layers for lowest losses.</li>
+              <li>No hidden black-box RNG or secret combat modifiers — every number is yours to test.</li>
+            </ul>
+            <a class="textlink" href="/tips/troops.html">See troop stats &amp; combat math →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="last">
-  <h2 style="font:700 clamp(1.7rem,3.5vw,2.3rem)/1.15 var(--display);margin:0 0 12px">Meant to take a long time</h2>
-  <p>Medals drop from under 1% of victories. Gear is crafted from very rare materials, and a historic hero is a real milestone. If that sounds good, you'll fit right in.</p>
-  <div class="cta" style="margin-top:22px"><a class="btn main" href="/play/">Play in your browser</a></div>
+<section class="heroes-sec">
+  <div class="wrap">
+    <div class="sechead-row">
+      <div class="sechead">
+        <h2>Heroes from history</h2>
+        <p>The greatest commanders wait inside the historic cities on the map: break a city's loyalty and its hero swears fealty to your hall.</p>
+      </div>
+      <a class="textlink" href="/tips/historic-heroes.html">See all 80+ historic heroes →</a>
+    </div>
+    <ul class="faces">
+      <li><div class="fpic"><img src="img/hero-joan-of-arc.webp" alt="Joan of Arc" loading="lazy"></div><span class="fname">Joan of Arc</span><span class="fsub">Maid of Orléans</span></li>
+      <li><div class="fpic"><img src="img/hero-genghis-khan.webp" alt="Genghis Khan" loading="lazy"></div><span class="fname">Genghis Khan</span><span class="fsub">Great Khan</span></li>
+      <li><div class="fpic"><img src="img/hero-saladin.webp" alt="Saladin" loading="lazy"></div><span class="fname">Saladin</span><span class="fsub">Sultan of Egypt</span></li>
+      <li><div class="fpic"><img src="img/hero-boudica.webp" alt="Boudica" loading="lazy"></div><span class="fname">Boudica</span><span class="fsub">Iceni Queen</span></li>
+      <li><div class="fpic"><img src="img/hero-charlemagne.webp" alt="Charlemagne" loading="lazy"></div><span class="fname">Charlemagne</span><span class="fsub">Emperor of the West</span></li>
+      <li><div class="fpic"><img src="img/hero-leonidas.webp" alt="Leonidas" loading="lazy"></div><span class="fname">Leonidas</span><span class="fsub">King of Sparta</span></li>
+      <li><div class="fpic"><img src="img/hero-tomyris.webp" alt="Tomyris" loading="lazy"></div><span class="fname">Tomyris</span><span class="fsub">Queen of the Massagetae</span></li>
+      <li><div class="fpic"><img src="img/hero-sun-tzu.webp" alt="Sun Tzu" loading="lazy"></div><span class="fname">Sun Tzu</span><span class="fsub">Master of War</span></li>
+      <li><div class="fpic"><img src="img/hero-julius-caesar.webp" alt="Julius Caesar" loading="lazy"></div><span class="fname">Julius Caesar</span><span class="fsub">General of Rome</span></li>
+      <li><div class="fpic"><img src="img/hero-cleopatra-2.webp" alt="Cleopatra" loading="lazy"></div><span class="fname">Cleopatra</span><span class="fsub">Queen of the Nile</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="modes-sec" aria-label="Single player and multiplayer">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>Alone, or with a sworn alliance</h2>
+      <p>Never get zeroed while you learn the ropes — play solo as long as you want, then step into multiplayer when you're ready.</p>
+    </div>
+    <div class="modes">
+      <article class="mode">
+        <span class="mtag">Single Player</span>
+        <h3>Rule at your own pace</h3>
+        <p>Start playing in seconds without even creating an account. Your save lives on your device, with full access to the core realm.</p>
+        <ul>
+          <li>Conquer valleys, NPC cities, roaming monsters, and historic cities.</li>
+          <li>Master 200+ War College puzzles and push deeper into The Caves.</li>
+          <li>No forced PvP timers or overnight wipes while you build your kingdom.</li>
+        </ul>
+      </article>
+      <article class="mode ally">
+        <span class="mtag">Multiplayer &amp; Alliances</span>
+        <h3>Contend for the Throne</h3>
+        <p>Create a free account anytime to back up your kingdom in the cloud and join live community warfare across the server.</p>
+        <ul>
+          <li>Cross-device cloud saves, global High Scores, and live World Chat.</li>
+          <li>Alliance rallies, shared city reinforcements, and alliance buildings.</li>
+          <li>Live Server Map throne wars, opt-in invasions, and PvP battlefields.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="last-sec">
+  <div class="wrap">
+    <div class="last-card">
+      <div class="last-in">
+        <h2>Meant to take a long time</h2>
+        <p>Medals drop from under 1% of victories. Gear is crafted from rare materials, and taking a historic city is a true milestone. If a slow, honest strategy game built to last months sounds good, you'll fit right in.</p>
+        <div class="cta">
+          <a class="btn main" href="/play/">Play in your browser</a>
+          <a class="btn quiet" href="/tips/">Browse IboryTips</a>
+          <a class="btn subtle" href="https://discord.gg/H8gErENmWe" rel="noopener">Join the Discord</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
@@ -173,18 +320,41 @@
 </div></footer>
 
 <script>
-// the build queue counts down in real time, like the game's own timers
+/* Live ticking build queue clock */
 (function(){
   var el=document.getElementById("left"); if (!el) return;
   var end=Date.now()+((3*24+22)*3600+14*60+6)*1000;
   function pad(n){ return (n<10?"0":"")+n; }
-  function tick(){ var s=Math.max(0,Math.floor((end-Date.now())/1000)), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
-    el.textContent=d+"d "+h+"h "+pad(m)+"m "+pad(s%60)+"s"; }
+  function tick(){
+    var s=Math.max(0,Math.floor((end-Date.now())/1000)),
+        d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
+    el.textContent=d+"d "+h+"h "+pad(m)+"m "+pad(s%60)+"s";
+  }
   tick(); setInterval(tick,1000);
 })();
-</script>
-<script>
-// the Other games menu closes when you tap anywhere else, or press Escape
+/* Interactive 6-feature gameplay showcase tabs */
+(function(){
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".rtab"));
+  if (!tabs.length) return;
+  function pick(k){
+    tabs.forEach(function(b){
+      var on=b.getAttribute("data-rtab")===k;
+      b.setAttribute("aria-selected", on?"true":"false");
+      var p=document.getElementById("rp-"+b.getAttribute("data-rtab"));
+      if (p) p.hidden=!on;
+    });
+  }
+  tabs.forEach(function(b,idx){
+    b.addEventListener("click", function(){ pick(b.getAttribute("data-rtab")); });
+    b.addEventListener("keydown", function(e){
+      var n=null;
+      if (e.key==="ArrowDown"||e.key==="ArrowRight") n=tabs[(idx+1)%tabs.length];
+      else if (e.key==="ArrowUp"||e.key==="ArrowLeft") n=tabs[(idx-1+tabs.length)%tabs.length];
+      if (n){ e.preventDefault(); n.focus(); pick(n.getAttribute("data-rtab")); }
+    });
+  });
+})();
+/* Top-bar dropdowns close on outside click or Escape */
 (function(){ document.querySelectorAll(".bar details.more").forEach(function(d){
   document.addEventListener("click", function(e){ if (d.open && !d.contains(e.target)) d.open=false; });
   document.addEventListener("keydown", function(e){ if (e.key==="Escape" && d.open){ d.open=false; d.querySelector("summary").focus(); } }); });

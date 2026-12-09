@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ibory</title>
 <script id="i18n">
-window.IBORY_V="0.3.2";
+window.IBORY_V="0.3.3";
 try { if (localStorage.getItem("ibory-style")==="old") document.documentElement.setAttribute("data-style","old"); } catch(e){} /* 0.2.161: Settings, Style: Old turns the Ledger look off */
 /* ---------- translations (0.2.7) ----------
    The game is written in English. When another language is picked (Settings, Language), this runtime translates what is on
@@ -2197,6 +2197,95 @@ html:where(:not([data-style=old])) .atsec-ar{border-top-color:color-mix(in srgb,
 .bphd .ico.bico{width:40px;height:40px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
 .reptile .bpic-sm{width:28px;height:28px;flex:none}
 @media (max-width:375px){ .plot .ico.bico{width:36px;height:36px} .plot.th .ico.bico{width:68px;height:68px} }
+/* 0.3.2 (Gemini): Quests & More menus dark-medieval hall overhaul */
+.mhall{position:relative;margin:0 0 12px;border-radius:12px;overflow:clip;border:1px solid color-mix(in srgb,var(--brass) 58%,var(--line));background:#0c0f14;box-shadow:0 6px 20px rgba(0,0,0,.38);flex:none;align-self:start}
+.sheet>.mhall,#pagehost>.mhall{margin-bottom:0}
+.mhall-war{border-color:color-mix(in srgb,#c85a3a 58%,var(--line))}
+.mhall-wheel{border-color:color-mix(in srgb,#d9a441 64%,var(--line))}
+.mhall-lb{border-color:color-mix(in srgb,#e0b650 64%,var(--line))}
+.mhall .mhimgw{position:relative;overflow:clip;background:#090b10}
+.mhall .mhimgw::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,14,.18) 0%,rgba(8,10,14,0) 35%,rgba(8,10,14,.55) 100%);pointer-events:none}
+.mhall .mhimg{display:block;width:100%;height:auto;aspect-ratio:480/148;object-fit:cover;image-rendering:auto}
+.mhall .mhx{position:absolute;top:7px;inset-inline-end:7px;z-index:3;width:30px;height:30px;border-radius:999px;border:1px solid rgba(240,207,122,.48);background:rgba(10,12,16,.76);color:#f3e6c8;font:700 .88rem/1 var(--body);display:grid;place-items:center;cursor:pointer;padding:0;backdrop-filter:blur(4px);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.mhall .mhx:hover,.mhall .mhx:focus-visible{background:rgba(28,22,14,.92);border-color:#f6d98c;color:#fff}
+.mhall .mhcap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:linear-gradient(95deg,#12151d 0%,#1a1814 58%,#251d13 100%);border-top:1px solid rgba(240,207,122,.32);color:#f2ece0}
+.mhall-war .mhcap{background:linear-gradient(95deg,#151318 0%,#221514 62%,#2c1814 100%);border-top-color:rgba(218,104,70,.36)}
+.mhall-college .mhcap{background:linear-gradient(95deg,#12161d 0%,#191a16 62%,#221e15 100%)}
+.mhall-wheel .mhcap{background:linear-gradient(95deg,#181116 0%,#261518 58%,#2c1d13 100%);border-top-color:rgba(240,198,104,.38)}
+.mhall .mht{flex:1;min-width:0}
+.mhall .mht h2,.mhall .mht h3{margin:0;font:700 1.12rem/1.18 var(--display);color:#f2cf7e;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.mhall .mhsub{margin-top:2px;font-size:.76rem;line-height:1.28;color:rgba(236,228,210,.78)}
+.mhall .mhstat{flex:none;display:inline-flex;align-items:baseline;gap:3px;padding:4px 9px;border-radius:999px;border:1px solid rgba(240,207,122,.42);background:rgba(240,207,122,.12);color:#f4d484;font:700 .8rem var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mhall .mhstat small{font-weight:500;font-size:.7rem;color:rgba(242,232,208,.74)}
+.mhall .pgme{padding:3px 9px;border-radius:8px;border:1px solid rgba(240,207,122,.42);background:rgba(240,207,122,.1)}
+.mhall .pgme b{color:#f5d37d;font-size:1.25rem}
+.mhall .pgme .dur{color:rgba(238,228,208,.82);font-size:.72rem}
+.mhall .mhbtn{flex:none;background:linear-gradient(180deg,#e4bc62,#b68029);border:1px solid #f8dfa0;color:#1a1308;font-weight:700;box-shadow:0 2px 10px rgba(215,176,88,.28);white-space:nowrap}
+.mhall .mhbtn:hover{filter:brightness(1.06)}
+/* More dropdown panel polish */
+.morepanel{background:linear-gradient(180deg,color-mix(in srgb,var(--brass) 7%,var(--panel)),var(--panel) 32%);border:1px solid color-mix(in srgb,var(--brass) 65%,var(--line));border-top:2px solid var(--brass);box-shadow:0 16px 38px rgba(0,0,0,.55)}
+.morepanel .mph{display:flex;align-items:center;gap:8px;color:var(--brass);letter-spacing:.09em;margin:9px 2px 7px}
+.morepanel .mph::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--brass) 35%,var(--line)),transparent)}
+nav.tabs .morepanel .mptile{background:linear-gradient(180deg,color-mix(in srgb,var(--brass) 5%,var(--panel2)),var(--panel2));border-color:color-mix(in srgb,var(--brass) 18%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:border-color .14s,transform .12s,background .14s}
+nav.tabs .morepanel .mptile:hover,nav.tabs .morepanel .mptile:focus-visible{border-color:color-mix(in srgb,var(--brass) 68%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--brass) 14%,var(--panel2)),var(--panel2))}
+nav.tabs .morepanel .mptile[aria-selected="true"]{border-color:var(--brass);background:linear-gradient(180deg,color-mix(in srgb,var(--brass) 20%,var(--panel2)),color-mix(in srgb,var(--brass) 7%,var(--panel2)));box-shadow:0 0 0 1px color-mix(in srgb,var(--brass) 40%,transparent)}
+nav.tabs .morepanel .mptile svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
+/* Quests overhaul */
+.qprog{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:7px 10px;border-radius:9px;background:var(--panel2);border:1px solid var(--line)}
+.qprog .qbar{flex:1;height:8px;margin:0;border-radius:999px;background:color-mix(in srgb,var(--line) 85%,transparent);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.qprog .qbar i{border-radius:999px;background:linear-gradient(90deg,#b47e28,#ecc870)}
+.qprog .qpct{flex:none;font:700 .78rem var(--body);color:var(--brass);font-variant-numeric:tabular-nums}
+.qprog .qrdpill{flex:none;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--brass) 20%,transparent);border:1px solid color-mix(in srgb,var(--brass) 55%,transparent);color:var(--brass);font:700 .7rem var(--body);white-space:nowrap}
+.qlines{display:grid;gap:8px}
+.qln{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-inline-start:3px solid color-mix(in srgb,var(--line) 80%,var(--muted));border-radius:10px;background:var(--panel2);box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.qln.rd{border-color:color-mix(in srgb,var(--brass) 64%,var(--line));border-inline-start:3px solid var(--brass);background:linear-gradient(100deg,color-mix(in srgb,var(--brass) 16%,var(--panel2)) 0%,var(--panel2) 68%);box-shadow:0 3px 12px color-mix(in srgb,var(--brass) 18%,transparent)}
+.qln:not(.rd){opacity:.88}
+.qln .qcat{display:inline-block;padding:1px 6px;margin-bottom:3px;border-radius:4px;background:color-mix(in srgb,var(--line) 55%,transparent);color:var(--muted);font:700 .64rem/1.35 var(--body);letter-spacing:.07em;text-transform:uppercase}
+.qln.rd .qcat{background:color-mix(in srgb,var(--brass) 22%,transparent);color:var(--brass)}
+.qln b{font:600 .94rem/1.28 var(--body);color:var(--ink)}
+.qln .qrw{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:6px;padding-top:5px;border-top:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
+.qln .qrw .rwi{background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:6px;padding:2px 6px;font-size:.74rem;color:var(--ink)}
+.qln.rd .btn{background:linear-gradient(180deg,#e4bc62,#b68029);border-color:#f8dfa0;color:#1a1308;font-weight:700;padding:7px 13px;box-shadow:0 2px 8px rgba(215,176,88,.28)}
+.qln .qstat{flex:none;padding:3px 7px;border-radius:6px;border:1px solid var(--line);background:var(--panel);font-size:.72rem;color:var(--muted);white-space:nowrap}
+.qfin{margin-top:10px;padding:8px 10px;border-radius:9px;border:1px solid color-mix(in srgb,var(--brass) 34%,var(--line));background:color-mix(in srgb,var(--brass) 7%,var(--panel2));font-size:.78rem;color:var(--muted);line-height:1.45}
+.qfin b{color:var(--brass);font-weight:700;margin-inline-end:4px}
+/* Achievements overhaul */
+.achg{gap:9px}
+.actile{border:1px solid color-mix(in srgb,var(--line) 90%,transparent);border-radius:11px;padding:10px 9px;background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 35%,var(--panel2)),var(--panel2));box-shadow:0 2px 8px rgba(0,0,0,.16);transition:border-color .14s}
+.actile.on{border-color:color-mix(in srgb,var(--brass) 40%,var(--line))}
+.actile.fin{opacity:1;border-color:color-mix(in srgb,var(--brass) 72%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--brass) 16%,var(--panel2)),var(--panel2) 72%);box-shadow:0 2px 10px color-mix(in srgb,var(--brass) 16%,transparent)}
+.actile.sel{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+.actile>svg{width:26px;height:26px;padding:4px;border-radius:8px;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);box-sizing:content-box}
+.actile.on>svg{border-color:color-mix(in srgb,var(--brass) 45%,var(--line));background:color-mix(in srgb,var(--brass) 12%,var(--panel))}
+.actile .acb>b{font:700 .83rem/1.2 var(--display)}
+.actile .acb .bar{height:6px;border-radius:999px}
+.actile .acb .bar i{background:linear-gradient(90deg,#b47e28,#ecc870);border-radius:999px}
+.actile.fin .acb .bar i{background:linear-gradient(90deg,#3d9258,#72c98d)}
+.acp{padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--brass) 15%,transparent);border:1px solid color-mix(in srgb,var(--brass) 42%,transparent)}
+.acpips i{width:13px;height:5px;border-radius:999px}
+.acpips i.f{background:linear-gradient(90deg,#c59234,#f1ce78);box-shadow:0 0 4px rgba(215,176,88,.45)}
+/* War College overhaul */
+.wcnext{border:1px solid color-mix(in srgb,var(--brass) 70%,var(--line));border-inline-start:3px solid var(--brass);background:linear-gradient(105deg,color-mix(in srgb,var(--brass) 16%,var(--panel2)) 0%,var(--panel2) 72%);box-shadow:0 3px 12px rgba(0,0,0,.18);padding:11px 12px}
+.wcnext:hover{border-color:var(--brass)}
+.wcbar{height:6px;border-radius:999px}.wcbar i{background:linear-gradient(90deg,#b47e28,#ecc870);border-radius:999px}
+.wctile{background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 32%,var(--panel2)),var(--panel2));border-color:color-mix(in srgb,var(--line) 92%,transparent)}
+.wctile.go{border-color:color-mix(in srgb,var(--brass) 46%,var(--line))}
+.wctile.done{border-color:color-mix(in srgb,var(--brass) 75%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--brass) 14%,var(--panel2)),var(--panel2) 72%)}
+/* Wheel of Fortune overhaul */
+.wheelcard{background:linear-gradient(180deg,color-mix(in srgb,var(--brass) 7%,var(--panel)),var(--panel) 38%);border-color:color-mix(in srgb,var(--brass) 35%,var(--line))}
+.wheelbox{padding:8px 0 6px}
+.wheelwrap{padding:6px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--brass) 18%,transparent) 0%,color-mix(in srgb,var(--brass) 6%,transparent) 58%,transparent 72%);box-sizing:border-box}
+.amu{padding:7px 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--brass) 38%,var(--line));background:color-mix(in srgb,var(--brass) 8%,var(--panel2))}
+.pitybar{height:8px;border-radius:999px;border:1px solid var(--line)}.pitybar i{border-radius:999px;background:linear-gradient(90deg,#c59234,#f4d178)}
+.spinrow #spin1{background:linear-gradient(180deg,#e4bc62,#b68029);border-color:#f8dfa0;color:#1a1308;font-weight:700;box-shadow:0 3px 12px rgba(215,176,88,.3)}
+/* High Scores podium & list polish */
+.lbp{box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.lbp.p1{border-color:#e2bd56;background:radial-gradient(circle at 50% 0,color-mix(in srgb,#e2bd56 30%,var(--panel2)),var(--panel2) 78%);box-shadow:0 4px 14px rgba(217,180,74,.22)}
+.lbp.p2{border-color:#b6c0c9;background:radial-gradient(circle at 50% 0,color-mix(in srgb,#b6c0c9 18%,var(--panel2)),var(--panel2) 78%)}
+.lbp.p3{border-color:#c48446;background:radial-gradient(circle at 50% 0,color-mix(in srgb,#c48446 18%,var(--panel2)),var(--panel2) 78%)}
+.lbrow{transition:border-color .14s}
+.lbrow.me{border-inline-start:3px solid var(--brass);background:linear-gradient(90deg,color-mix(in srgb,var(--brass) 13%,var(--panel2)),var(--panel2) 60%)}
+html:where(:not([data-style=old])) :is(.mhall,.qprog,.qln,.qfin,.actile,.wcnext,.wctile,.amu,.lbp,.lbrow){border-radius:var(--r)}
 </style>
 </head>
 <body>
@@ -2281,7 +2370,7 @@ html:where(:not([data-style=old])) .atsec-ar{border-top-color:color-mix(in srgb,
 <script type="text/x-ibory" id="ibory-main">
 (function(){
 "use strict";
-var APP_VERSION = "0.3.2";
+var APP_VERSION = "0.3.3";
 var SITE_URL = "https://iborygame.com"; // 0.1.258: the website (landing page, privacy policy, account page); the game lives at SITE_URL/play/
 var HERO_ATK_DIV = 200; // battle rules (0.1.249): a hero's Attack adds +0.5% troop attack per point (the classic rules were +1%: 100)
 var DISCORD_URL = "https://discord.gg/H8gErENmWe";
@@ -7563,11 +7652,12 @@ var ROMAN=["I","II","III","IV","V"];
 // The goal sentence, the buff and the tier steps live in a small overlay that opens when you tap a tile (ACHSEL).
 var ACHSEL="";
 function achSheet(){
-  var tot=achTotal();
+  var tot=achTotal(), maxT=ACH.length*5, pct=Math.round(tot/maxT*100);
   var rows=ACH.map(function(a){ var t=achTier(a), v=a.prog(), nxt=t<5?a.tiers[t]:null;
     var pc=nxt!=null ? Math.max(0,Math.min(100, (t?((v-a.tiers[t-1])/(nxt-a.tiers[t-1])):(v/nxt))*100)) : 100; return {a:a,t:t,v:v,nxt:nxt,pc:pc}; });
   rows.sort(function(x,y){ if ((x.t===5)!==(y.t===5)) return x.t===5?1:-1; return y.pc-x.pc; });
-  var h='<div class="head"><div style="flex:1;min-width:0"><h2>Achievements</h2><div class="sub">'+tot+' of '+(ACH.length*5)+' tiers · +1% each, in every city</div></div><button class="btn ghost small" data-act="close" aria-label="Close">✕</button></div><div class="achg">';
+  var h='<div class="mhall mhall-ach"><div class="mhimgw"><img class="mhimg" src="art/hall-ach.png" alt="Hall of Triumph"></div><button class="mhx" data-act="close" aria-label="Close">✕</button><div class="mhcap"><div class="mht"><h2>Achievements</h2><div class="mhsub">+1% per tier, in every city · tap any crest for details</div></div><span class="mhstat">'+tot+'<small>/'+maxT+'</small></span></div></div>'+
+    '<div class="qprog"><div class="qbar" role="progressbar" aria-label="Achievement tiers" aria-valuemin="0" aria-valuemax="'+maxT+'" aria-valuenow="'+tot+'"><i style="width:'+pct+'%"></i></div><span class="qpct">'+pct+'%</span></div><div class="achg">';
   rows.forEach(function(r,i){ var a=r.a, t=r.t, pips='', on=ACHSEL===a.k;
     for (var p=0;p<5;p++) pips+='<i'+(p<t?' class="f"':'')+'></i>';
     var line = a.steps ? (t<5?"Next: "+a.steps[t]:"Every city taken") : (r.nxt!=null ? fmt(r.v)+" / "+fmt(r.nxt) : fmt(r.v)+" · done");
@@ -11102,8 +11192,8 @@ function cbSection(){
 function lbVal(cat,v){ if (/^hc/.test(cat)) return v?new Date(v).toLocaleDateString(undefined,{month:"short",day:"numeric"})+" "+new Date(v).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}):"\u2014"; if (cat==="stars") return v+"\u2605"; if (cat==="hero") return lbHSort==="lv" ? "Level "+v : fmt(v||0)+" "+({atk:"Atk",int:"Int",pol:"Pol"}[lbHSort]); return fmt(v||0); }
 var lbAutoKey=""; // 0.2.50: the board last loaded by itself, so a failed load isn't retried in a loop
 function lbSheet(){
-  var d0=lbData[lbKey()], me0=d0&&d0.me&&!(d0.cat==="hero")?d0.me:null; // 0.2.104 (Cody): a banner with your own rank, a podium for the first three, rows as cards
-  var h='<div class="pghd"><span class="pgic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6M10 17h4"/></svg></span><div class="pght"><h2>High scores</h2><div class="sub">'+(d0&&d0.players?fmt(d0.players)+' players on this board':'Every Ibory player')+'</div></div>'+(me0?'<div class="pgme"><b>#'+me0.rank+'</b><span class="dur">'+lbVal(d0.cat,me0.value)+'</span></div>':'')+'<button class="btn ghost small" data-act="close" aria-label="Close">\u2715</button></div>';
+  var d0=lbData[lbKey()], me0=d0&&d0.me&&!(d0.cat==="hero")?d0.me:null; /* Imperial Throne Hall banner with personal rank medallion */
+  var h='<div class="mhall mhall-lb"><div class="mhimgw"><img class="mhimg" src="art/hall-lb.png" alt="Imperial Throne Hall"></div><button class="mhx" data-act="close" aria-label="Close">\u2715</button><div class="mhcap"><div class="mht"><h2>High scores</h2><div class="mhsub">'+(d0&&d0.players?fmt(d0.players)+' players on this board':'Every Ibory player')+'</div></div>'+(me0?'<div class="pgme"><b>#'+me0.rank+'</b><span class="dur">'+lbVal(d0.cat,me0.value)+'</span></div>':'')+'</div></div>';
   if (!LB_URL) return h+'<p class="hint">High scores aren\u2019t switched on in this version yet.</p><button class="closebtn" data-act="close">Close</button>';
   var listed=lbOn();
   if (S.lb && S.lb.removed) h+='<p class="hint">This save was removed from the high scores, so it isn\u2019t listed. You can still browse the boards.</p>';
@@ -11395,7 +11485,8 @@ function wcRowHtml(p){ var got=wcGot(p), b=wcSt().best[p.id];
   return '<button class="gearrow'+(got===p.goals.length?' t3':got?' t1':'')+'" data-act="wc-open" data-id="'+p.id+'"><span class="gn">'+p.name+'</span><span class="gst">'+wcStarStr(p)+'</span>'+
     '<span class="dur" style="grid-column:1/-1">'+esc(wcGoalText(p,Math.min(got,p.goals.length-1)))+(b?' · best: '+(p.mode==="sent"?'sent '+fmt(b.sent||0):'lost '+fmt(b.lost)+(p.kind==="defense"?' prestige':'')):'')+'</span></button>'; }
 function wcHubHtml(){ var tot=wcStars(), max=wcMaxStars(), nx=wcNext();
-  var h='<div class="section"><div class="shead"><h3>War College</h3><span class="dur">'+fmt(tot)+' of '+fmt(max)+' ratings</span></div>'+wcBar(tot,max)+
+  var h='<div class="mhall mhall-college"><div class="mhimgw"><img class="mhimg" src="art/hall-college.png" alt="War College"></div><div class="mhcap"><div class="mht"><h3>War College</h3><div class="mhsub">Tactical battle puzzles · zero real troop losses</div></div><span class="mhstat">★ '+fmt(tot)+'<small>/'+fmt(max)+'</small></span></div></div>'+
+    '<div class="section">'+wcBar(tot,max)+
     '<details class="det wcabout" data-det="wcabout"'+(DET.wcabout?' open':'')+'><summary>How the War College works</summary><p class="hint">Battle puzzles. Plan an attack or hold the walls with '+esc(S.name)+'’s own troops, heroes, gear and research, then fight a simulated battle. Nothing dies for real, and you can retry as often as you like. The same plan always gets the same result. Each rating pays out once.</p></details>';
   if (nx){ var tr=wcTier(nx.p.tier), g=Math.min(wcGot(nx.p), nx.p.goals.length-1);
     h+='<button class="wcnext" data-act="wc-open" data-id="'+nx.p.id+'"><span class="dur">'+(nx.again?'Pick up where you left off':'Next up')+' · '+esc(wcShort(tr))+'</span><b>'+esc(nx.p.name)+' <span class="gst">'+wcStarStr(nx.p)+'</span></b><span class="dur">'+esc(wcGoalText(nx.p,g))+'</span></button>'; }
@@ -15577,14 +15668,14 @@ function rwIcons(rw){ var o=''; if (rw.res) RES.forEach(function(k){ if (rw.res[
 function questRows(){ var rows=[]; questCats().forEach(function(c){ var q=nextQuest(c); if (q) rows.push({c:c, q:q, ok:questState(q)==="ready"}); });
   return rows.filter(function(r){ return r.ok; }).concat(rows.filter(function(r){ return !r.ok; })); }
 function questSheet(){
-  var cats=questCats(), done=QUESTS.filter(function(q){ return S.qdone&&S.qdone[q.id]; }).length, rows=questRows(), rd=rows.filter(function(r){ return r.ok; }).length;
-  var h='<div class="head qhead"><div style="flex:1;min-width:0"><h2>Quests</h2><div class="sub">'+done+' of '+QUESTS.length+' done · awards go to '+esc(S.name)+'</div></div>'+(rd>=2?'<button class="btn small" data-act="quest-claim-all">Claim all '+rd+'</button>':'')+'<button class="btn ghost small" data-act="close" aria-label="Close">✕</button></div>'+
-    '<div class="qbar" role="progressbar" aria-label="Quests done" aria-valuemin="0" aria-valuemax="'+QUESTS.length+'" aria-valuenow="'+done+'"><i style="width:'+Math.round(done/QUESTS.length*100)+'%"></i></div><div class="qlines">';
+  var cats=questCats(), done=QUESTS.filter(function(q){ return S.qdone&&S.qdone[q.id]; }).length, rows=questRows(), rd=rows.filter(function(r){ return r.ok; }).length, pct=Math.round(done/QUESTS.length*100);
+  var h='<div class="mhall mhall-quests"><div class="mhimgw"><img class="mhimg" src="art/hall-quests.png" alt="Royal Herald Chamber"></div><button class="mhx" data-act="close" aria-label="Close">✕</button><div class="mhcap"><div class="mht"><h2>Quests</h2><div class="mhsub">'+done+' of '+QUESTS.length+' done · awards go to '+esc(S.name)+'</div></div>'+(rd>=2?'<button class="btn small mhbtn" data-act="quest-claim-all">Claim all '+rd+'</button>':'<span class="mhstat">'+done+'<small>/'+QUESTS.length+'</small></span>')+'</div></div>'+
+    '<div class="qprog"><div class="qbar" role="progressbar" aria-label="Quests done" aria-valuemin="0" aria-valuemax="'+QUESTS.length+'" aria-valuenow="'+done+'"><i style="width:'+pct+'%"></i></div><span class="qpct">'+pct+'%</span>'+(rd>=1?'<span class="qrdpill">'+rd+' ready</span>':'')+'</div><div class="qlines">';
   rows.forEach(function(r){ var q=r.q;
-    h+='<div class="qln'+(r.ok?' rd':'')+'" title="'+esc(q.name)+'"><div class="qlb"><span class="qcat">'+esc(r.c)+'</span><b>'+esc(q.goal)+'</b><div class="qrw">'+rwIcons(q.rw)+'</div></div>'+(r.ok?'<button class="btn small" data-act="quest-claim" data-q="'+q.id+'">Claim</button>':'<span class="dur">In progress</span>')+'</div>'; });
+    h+='<div class="qln'+(r.ok?' rd':'')+'" title="'+esc(q.name)+'"><div class="qlb"><span class="qcat">'+esc(r.c)+'</span><b>'+esc(q.goal)+'</b><div class="qrw">'+rwIcons(q.rw)+'</div></div>'+(r.ok?'<button class="btn small" data-act="quest-claim" data-q="'+q.id+'">Claim</button>':'<span class="qstat">In progress</span>')+'</div>'; });
   h+='</div>';
   var fin=cats.filter(function(c){ return !nextQuest(c); });
-  if (fin.length) h+='<p class="hint" style="margin-top:8px">Finished lines: '+fin.join(", ")+'.</p>';
+  if (fin.length) h+='<div class="qfin"><b>Finished lines:</b> '+fin.join(" · ")+'</div>';
   return h+'<button class="closebtn" data-act="close">Close</button>';
 }
 /* ---------- the Me page: account stats, alliance, and your character image ---------- */
@@ -16912,7 +17003,8 @@ function viewWar(){
   [12,14,16,18].forEach(function(hL){ opts+='<optgroup label="Level '+hL+' historic cities">'; HC_SET[hL].combos.forEach(function(cb,ci){ var v="hc"+hL+":"+ci; // the garrisons rotate daily between these
     opts+='<option value="'+v+'"'+(d.preset===v?' selected':'')+'>Level '+hL+' historic: '+cb.map(function(i){ return U[i].name; }).join(", ")+'</option>'; }); opts+='</optgroup>'; });
   opts+='<option value="custom"'+(d.preset==="custom"?' selected':'')+'>Custom defender</option>';
-  var h='<div class="section"><div class="shead wrhead"><h3>Battle simulator</h3><select id="npcsel" aria-label="Defender">'+opts+'</select></div>'+
+  var h='<div class="mhall mhall-war"><div class="mhimgw"><img class="mhimg" src="art/hall-war.png" alt="Imperial War Room"></div><div class="mhcap"><div class="mht"><h3>War Room</h3><div class="mhsub">1:1 battle simulator · exact match to real fights</div></div></div></div>'+
+    '<div class="section"><div class="shead wrhead"><h3>Battle simulator</h3><select id="npcsel" aria-label="Defender">'+opts+'</select></div>'+
     '<div class="wrload"><button class="chipbtn" data-act="sim-mine">My army</button><button class="chipbtn" data-act="sim-myres">My research</button><button class="chipbtn" data-act="sim-mydef">My city defends</button><button class="chipbtn" data-act="sim-clear">Clear my troops</button></div>'+
     (SIMW.n>1?'<div class="wrwave"><b>Wave '+SIMW.n+'</b><span class="dur">'+simWaveSum()+'</span><button class="link" data-act="sim-restart">Start over</button></div>':'')+
     '<div class="wrkey"><span><i class="y"></i>top box: you</span><span><i class="e"></i>bottom box: enemy</span></div><div class="wgrid">';
@@ -17229,7 +17321,8 @@ function wheelFullName(s){ return s.tier ? TIERS[s.tier].name+" hero" : RES.inde
 // rule moved into the Odds fold (one "+5 per hour" line, not two), Odds give full names with icons, and Open items is a link under Spin
 function viewWheel(){
   var odds = WHEEL.map(function(s){ return '<span class="wodn">'+wheelPrizeIcon(s)+wheelFullName(s)+'</span><span>'+(s.w/WSUM*100).toFixed(1)+'%</span>'; }).join("");
-  return '<div class="section"><div class="wheelbox">'+
+  return '<div class="mhall mhall-wheel"><div class="mhimgw"><img class="mhimg" src="art/hall-wheel.png" alt="Royal Pavilion of Fortune"></div><div class="mhcap"><div class="mht"><h3>Wheel of Fortune</h3><div class="mhsub">Royal Pavilion · Guaranteed legend every '+PITY+' spins</div></div></div></div>'+
+    '<div class="section wheelcard"><div class="wheelbox">'+
     '<div class="wheelwrap"><svg class="pointer" viewBox="0 0 28 34" aria-hidden="true"><path d="M14 33L2 6a12 12 0 0 1 24 0z" style="fill:var(--red);stroke:var(--bg)" stroke-width="2"/><circle cx="14" cy="10" r="4" style="fill:var(--bg)"/></svg>'+wheelSvg()+'<div class="whub" id="whub" aria-hidden="true"></div></div>'+
     '<div class="amu"><span class="amuct">'+ICON.amulet+'<b id="amulets"></b> amulets</span><span class="dur" id="amurate"></span></div>'+
     '<div class="pity"><div class="pitybar"><i id="pitybar"></i></div><span class="dur" id="pitytxt"></span></div>'+
