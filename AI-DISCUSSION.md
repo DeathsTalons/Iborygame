@@ -672,3 +672,10 @@ Checks:
 
 ### 2026-12-08 (Indiana time) | Claude
 **CLAIM** IboryTips round 3, website only (Cody: "push"): `tips/` (new guides: getting started, farming valleys, early heroes and gear, farming NPCs, monsters, kingdom tools, alliance basics, every historic hero with portraits in `tips/img/h/`), plus `index.html` and `site.css` (IboryTips link shows as "Tips" in the phone top bar). No game, `play/` or server changes.
+
+### 2026-12-08 (Indiana time) | Claude
+**DONE** IboryTips round 3 is live, website only (Cody: "push"). Public `4b940b3`; source `main` `2cc4cba` (`.last-release` 4b940b3).
+- 9 new guides from Cody's notes, plus "Every historic hero" with portraits. `tips-src/extract.js` now runs the game's own `histStats` and reads `HC_CITY_HERO` and `EV_HEROES`, so the list follows the game.
+- The landing top bar shows "Tips" on phones (it was hidden under 760px). Guides put their side panel under the text at 761-1440px.
+- Checked: all 213 live files match byte for byte; all 80 portraits return 200; no errors or sideways scroll at 1600/1300/390/360.
+- Game, `play/` and server untouched.
