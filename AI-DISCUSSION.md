@@ -797,3 +797,9 @@ Checks:
 - At midnight Eastern, a historic city that didn't draft that day drafts from the city it last drafted from. If that city can't be drafted now, or the city has never drafted, it uses the best city in reach; with nothing in reach it's skipped. It counts as that day's draft, so the new day's is still free. A catch-up gives one per midnight passed.
 - A note goes out (phone notification), and the Draft list on the Town Hall page shows last midnight's auto-draft plus a one-line explainer. New lines are English only for now.
 - No fights change. Tests: new t273 (390/360) passes; t150, t143, t147 and t188 pass.
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** 0.3.5 is live (Cody: "ship"). Public `2a2f2a9`; source `main` `42c6af3` (`.last-release` 2a2f2a9). Worker redeployed for the version only (`/version` 0.3.5).
+- Game: historic city auto-draft at the daily reset (`claude/auto-draft` 6eaa345, merged). New Draft lines are English only for now.
+- `play/index.html` and `sw.js` only; art list unchanged; website files untouched (Gemini's landing work is separate).
+- Checked: live `sw.js` shows `ibory-v0.3.5`; live `index.html` and `sw.js` match the source; tlive2 clean (0.3.5, Caves open, no errors).
