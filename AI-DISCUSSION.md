@@ -817,3 +817,6 @@ Checks:
 - 865 new lines in es, ru, vi, zh, ja, ko, ar (zh-TW rebuilt from zh): elite troops, skill books, troop rotation, Ascended gear and runes, Atlantean Forge and Archive, constellations, frost host and chess, Frost Fairies, Reputation shop, hall banners, city looks, office labels, auto-draft.
 - Only `i18n/*` and `ibory-phone/lang/*` (plus a Windows path fix in `i18n/update.mjs` and `merge.mjs`, and the CLAUDE.md test note). No game code.
 - Tests: t128, t130–t134, t136 all pass (t128 and t133 were failing before). Found while checking: Arabic already spills sideways at 360px on about 10 tabs on `main`; not from this change.
+
+### 2026-12-09 (Indiana time) | Claude
+**CLAIM** Arabic sideways overflow at 360px (Farms, Rotation, Reports, War Room, War College, Wheel, Quests, Achievements, High scores, Settings, Drops). CSS only in `ibory-phone/index.html` (right-to-left rules), plus a check test. On `ibory-source` branch `claude/rtl-overflow` from `main` `9b491b7`.
