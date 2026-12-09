@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ibory</title>
 <script id="i18n">
-window.IBORY_V="0.3.1";
+window.IBORY_V="0.3.2";
 try { if (localStorage.getItem("ibory-style")==="old") document.documentElement.setAttribute("data-style","old"); } catch(e){} /* 0.2.161: Settings, Style: Old turns the Ledger look off */
 /* ---------- translations (0.2.7) ----------
    The game is written in English. When another language is picked (Settings, Language), this runtime translates what is on
@@ -1747,6 +1747,19 @@ textarea{font:.8rem/1.3 ui-monospace,Menlo,monospace;width:100%;margin-top:8px;p
 .costile .avatar.sm{width:40px;height:40px;margin:7px 0 6px}
 .costile .cosw{width:40px;height:40px;border-radius:9px;background:var(--panel);display:flex;align-items:center;justify-content:center;color:var(--muted);margin:3px 0 2px}
 .costile .cosw svg{width:34px;height:34px}.costile .cosw img{width:36px;height:36px}
+.costile .cosw .cosmspr{display:inline-block;width:36px;height:36px;background-size:144px 36px;background-repeat:no-repeat;animation:cosmspr .52s steps(4) infinite}
+@keyframes cosmspr{from{background-position:0 0}to{background-position:-144px 0}}
+.plot.ghost .bico,.ghostico{opacity:.42;filter:grayscale(.35)}
+.plot.ghost .nm{color:var(--muted)}
+.plot.qd{outline:1.5px dashed var(--brass);outline-offset:-5px}
+.skydg{position:fixed;left:-90px;width:72px;height:72px;pointer-events:none;z-index:50;opacity:.95;animation:skyx 14s linear forwards}
+.skydg.rtl{animation-name:skyxr;transform:scaleX(-1)}
+.skydg i{display:block;width:72px;height:72px;background-size:432px 72px;background-repeat:no-repeat;image-rendering:pixelated;animation:skyfl .8s steps(6) infinite,skyy 3.4s ease-in-out infinite alternate}
+@keyframes skyx{from{left:-90px}to{left:calc(100vw + 20px)}}
+@keyframes skyxr{from{left:calc(100vw + 20px)}to{left:-90px}}
+@keyframes skyfl{from{background-position:0 0}to{background-position:-432px 0}}
+@keyframes skyy{from{transform:translateY(-9px)}to{transform:translateY(9px)}}
+@media (prefers-reduced-motion:reduce){.skydg{display:none}}
 .costile .cosn{font-size:.72rem;line-height:1.15;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .costile.on .cosn{color:var(--brass);font-weight:700}
 .costile .coss{font-size:.66rem;color:var(--muted);min-height:12px;line-height:12px}.costile .coss svg{width:11px;height:11px}
@@ -2268,7 +2281,7 @@ html:where(:not([data-style=old])) .atsec-ar{border-top-color:color-mix(in srgb,
 <script type="text/x-ibory" id="ibory-main">
 (function(){
 "use strict";
-var APP_VERSION = "0.3.1";
+var APP_VERSION = "0.3.2";
 var SITE_URL = "https://iborygame.com"; // 0.1.258: the website (landing page, privacy policy, account page); the game lives at SITE_URL/play/
 var HERO_ATK_DIV = 200; // battle rules (0.1.249): a hero's Attack adds +0.5% troop attack per point (the classic rules were +1%: 100)
 var DISCORD_URL = "https://discord.gg/H8gErENmWe";
@@ -4576,7 +4589,13 @@ function wizDraw(g, x0, y0, x1, y1, z){ var now=Date.now(), items=[];
     if (!im){ g.fillStyle=it.L===1?"#c84a34":"#5e3a8a"; g.beginPath(); g.arc(bx, by-z*0.5, z*0.35, 0, Math.PI*2); g.fill(); return; }
     g.drawImage(im, fr*sp.w, 0, sp.w, sp.h, Math.round(bx-sp.ax*s), Math.round(by-sp.ay*s), Math.round(sp.w*s), Math.round(sp.h*s)); });
   g.imageSmoothingEnabled=sm; }
-setInterval(function(){ if ((WIZ_VIS||DECO_ANIM||EVM_VIS) && tab==="map" && !document.hidden) requestDraw(); }, 110);
+/* Sky dragon (Cody): the dragon picked in the Overlook glides across the City screen every 2 to 5 minutes, only while the City tab shows and no sheet is open */
+var SKY_NEXT=Date.now()+25000+Math.random()*45000;
+function skyGlide(t){ var el=document.createElement("div"), rtl=Math.random()<0.5; el.className="skydg"+(rtl?" rtl":""); el.setAttribute("aria-hidden","true"); el.style.top=Math.round(18+Math.random()*40)+"vh";
+  el.innerHTML='<i style="background-image:url(art/dg-fly-'+t+'.png)"></i>'; document.body.appendChild(el); setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 16000); }
+setInterval(function(){ try { if (Date.now()<SKY_NEXT || !S || !S.skyDg || !S.dragons || !S.dragons[S.skyDg] || !DRAGONS[S.skyDg] || document.hidden || tab!=="city" || sheetFor) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; SKY_NEXT=Date.now()+120000+Math.random()*180000; skyGlide(S.skyDg); } catch(e){} }, 2000);
+setInterval(function(){ if ((WIZ_VIS||DECO_ANIM||EVM_VIS||S.marches.length||(S.alRally&&S.alRally.length)) && tab==="map" && !document.hidden) requestDraw(); }, 95);
 // 0.1.180: a wizard is tapped anywhere on its body, not just on its tile. The box is the idle body around the feet, in sprite pixels (a little padded)
 // when two overlap, the one standing lower (drawn in front) wins.
 var WIZ_HIT={1:[-20,-62,21,2], 2:[-30,-108,35,3]};
@@ -6292,25 +6311,22 @@ function drawMapCore(c, OV){ var GR=!!(OV && OV.ground), OL=!!(OV && OV.overlay)
   if (CLR.on && CLR.a){ var cr=clrRect(), crx=(cr.x0-mv.x)*z, cry=(cr.y0-mv.y)*z, crw=(cr.x1-cr.x0+1)*z, crh=(cr.y1-cr.y0+1)*z; // the box being cleared
     g.fillStyle=CLR.b?"rgba(224,90,79,.28)":"rgba(224,90,79,.16)"; g.fillRect(crx,cry,crw,crh); g.strokeStyle="#e05a4f"; g.lineWidth=2; if (g.setLineDash) g.setLineDash([6,4]); g.strokeRect(crx+1,cry+1,crw-2,crh-2); if (g.setLineDash) g.setLineDash([]); }
   S.marches.forEach(function(m){ var q=TILE_BY[m.tile], oc=S.cities[cityIndex(m.via||m.city)]||S.cities[cityIndex(m.city)]; if (!q||!oc) return;
-    g.strokeStyle=(m.mission==="transport"||m.mission==="reinforce")?"#5fa36a":m.phase==="out"?"#e05a4f":brass; g.lineWidth=2; if (g.setLineDash) g.setLineDash([5,4]); g.beginPath();
-    g.moveTo((oc.x+.5-mv.x)*z,(oc.y+.5-mv.y)*z); g.lineTo((q.x+.5-mv.x)*z,(q.y+.5-mv.y)*z); g.stroke(); if (g.setLineDash) g.setLineDash([]);
-    // where the march is right now
-    var f=0, home=false;
-    if (m.phase==="out"){ f=(S.gt-m.dep)/Math.max(1,(m.reach||m.arr)-m.dep); } // a timed wave stops at the target and waits
+    var mcol=(m.mission==="transport"||m.mission==="reinforce")?"#5fa36a":m.phase==="out"?"#e05a4f":brass;
+    var ox=(oc.x+.5-mv.x)*z, oy=(oc.y+.5-mv.y)*z, tx2=(q.x+.5-mv.x)*z, ty2=(q.y+.5-mv.y)*z;
+    g.strokeStyle=mcol; g.lineWidth=2; if (g.setLineDash) g.setLineDash([5,4]); g.beginPath();
+    g.moveTo(ox,oy); g.lineTo(tx2,ty2); g.stroke(); if (g.setLineDash) g.setLineDash([]);
+    var f=0;
+    if (m.phase==="out"){ f=(S.gt-m.dep)/Math.max(1,(m.reach||m.arr)-m.dep); }
     else if (m.phase==="stay"){ f=1; }
     else if (m.phase==="back"){ var bs=m.bs!=null?m.bs:m.ret-m.travel; f=1-(S.gt-bs)/Math.max(1,m.ret-bs); }
     f=Math.max(0,Math.min(1,f));
-    var mx=(oc.x+.5+(q.x-oc.x)*f-mv.x)*z, my=(oc.y+.5+(q.y-oc.y)*f-mv.y)*z, mr=Math.max(3,Math.min(7,z/4));
-    var hsg=m.phase==="back"?-1:1, hdx=(q.x-oc.x)*hsg, hdy=(q.y-oc.y)*hsg, hang=Math.atan2(hdy,hdx), hdir=hdx<0?-1:1; // which way it is travelling (home again on the way back)
+    var mx=ox+(tx2-ox)*f, my=oy+(ty2-oy)*f, mr=Math.max(4,Math.min(8,z/3.8));
+    var hsg=m.phase==="back"?-1:1, hdx=(q.x-oc.x)*hsg, hdy=(q.y-oc.y)*hsg, hang=Math.atan2(hdy,hdx), hdir=hdx<0?-1:1;
     var mdg=m.hero?dragonOf(heroById(m.hero)):null;
-    var mdi=mdg?dgMapImg(mdg.t):null;
-    if (mdi){ var dw=Math.max(24,Math.min(52,z*1.15)), dh=dw*mdi.naturalHeight/mdi.naturalWidth, dsm=g.imageSmoothingEnabled; // 0.2.101 (Cody): the dragon's own picture flies with the march (the art faces left, so it is turned when heading right)
-      g.save(); g.translate(mx,my); g.scale(hdir>0?-1:1,1); g.imageSmoothingEnabled=false; g.drawImage(mdi,-dw/2,-dh*0.6,dw,dh); g.imageSmoothingEnabled=dsm; g.restore(); }
-    else if (mdg){ var dr=Math.max(6,Math.min(12,z/3)), dir=hdir; // until the picture has loaded: a dragon shape in its colour
-      g.save(); g.translate(mx,my); g.scale(dir,1); g.fillStyle=mdg.def.col; g.strokeStyle="rgba(0,0,0,.7)"; g.lineWidth=1.5; g.beginPath();
-      g.moveTo(dr*0.95,-dr*0.15); g.lineTo(dr*0.5,-dr*0.45); g.lineTo(dr*0.25,-dr*1.1); g.lineTo(-dr*0.1,-dr*0.35); g.lineTo(-dr*0.5,-dr*0.8); g.lineTo(-dr*0.55,-dr*0.1); g.lineTo(-dr*1.1,dr*0.45); g.lineTo(-dr*0.45,dr*0.3); g.lineTo(-dr*0.1,dr*0.65); g.lineTo(dr*0.45,dr*0.3); g.lineTo(dr*0.7,dr*0.2); g.closePath(); g.fill(); g.stroke(); g.restore(); }
-    else if (myMarch){ cosMarchDraw(g,myMarch,mx,my,Math.max(5,Math.min(10,z/3.5)),hdir,hang); }
-    else { g.fillStyle=g.strokeStyle; g.beginPath(); g.arc(mx,my,mr,0,Math.PI*2); g.fill(); g.lineWidth=1.5; g.strokeStyle="rgba(0,0,0,.55)"; g.stroke(); } });
+    if (myMarch){ cosMarchDraw(g,myMarch,mx,my,Math.max(6,Math.min(11,z/3.1)),hdir,hang,null,m.id||0); }
+    else { drawMarchDot(g, mx, my, mr, mcol, hang); }
+    if (mdg){ var spx=m.phase==="back"?tx2:ox, spy=m.phase==="back"?ty2:oy;
+      drawMarchDragon(g, mdg, mx, my, spx, spy, hdx, hdy, hdir, z, m.phase==="stay", m.id||0); } });
   try { ryMapMarches(g, z, brass); } catch(e){}
   try { mapFarmDraw(g, z, x0, y0, x1, y1); } catch(e){}
   if (selTile && TILE_BY[selTile]){ var sq=TILE_BY[selTile]; g.strokeStyle=ink; g.lineWidth=2.5; g.strokeRect((sq.x-mv.x)*z+1,(sq.y-mv.y)*z+1,z-2,z-2); }
@@ -7042,7 +7058,78 @@ function ovSync(){ if (typeof S==="undefined" || !S || !S.cities || !(dragonsOwn
     if (!c.ovb){ c.ovb={type:"overlook", level:1}; ch=true; } });
   return ch; }
 function eggsOwned(){ return Object.keys(S.dragonEggs||{}).filter(function(t){ return DRAGONS[t] && !(S.dragons&&S.dragons[t]); }); }
-var DG_MAPIMG={}; function dgMapImg(t){ var c=DG_MAPIMG[t]; if (c) return c.ok?c.im:null; var im=new Image(); DG_MAPIMG[t]={im:im}; im.onload=function(){ DG_MAPIMG[t].ok=true; try { mapDirty(); requestDraw(); } catch(e){} }; im.src="art/dg-"+t+".png"; return null; } // the dragon pictures, for marches on the map
+var DG_MAPIMG={}, DG_FLYIMG={};
+function dgMapImg(t){ var c=DG_MAPIMG[t]; if (c) return c.ok?c.im:null; var im=new Image(); DG_MAPIMG[t]={im:im}; im.onload=function(){ DG_MAPIMG[t].ok=true; try { mapDirty(); requestDraw(); } catch(e){} }; im.src="art/dg-"+t+".png"; return null; }
+function dgFlyImg(t){ var c=DG_FLYIMG[t]; if (c) return c.ok?c.im:null; var im=new Image(); DG_FLYIMG[t]={im:im}; im.onload=function(){ DG_FLYIMG[t].ok=true; try { requestDraw(); } catch(e){} }; im.src="art/dg-fly-"+t+".png"; return null; }
+function drawMarchDot(g, x, y, r, col, ang){
+  g.save(); g.translate(x, y); g.rotate(ang || 0);
+  /* soft ground shadow */
+  g.fillStyle="rgba(0,0,0,.45)"; g.beginPath(); g.ellipse(-r*0.12, r*0.34, r*1.12, r*0.78, 0, 0, Math.PI*2); g.fill();
+  /* directional dark-rimmed heraldic chevron-medallion pointing along march heading */
+  g.fillStyle="#181512"; g.strokeStyle="rgba(232,196,112,.82)"; g.lineWidth=1.35; g.lineJoin="round";
+  g.beginPath(); g.moveTo(r*1.38, 0); g.lineTo(-r*0.35, -r*0.96); g.lineTo(-r*0.95, -r*0.58); g.lineTo(-r*0.62, 0); g.lineTo(-r*0.95, r*0.58); g.lineTo(-r*0.35, r*0.96); g.closePath();
+  g.fill(); g.stroke();
+  /* mission-colored enamel core */
+  g.fillStyle=col;
+  g.beginPath(); g.moveTo(r*0.95, 0); g.lineTo(-r*0.28, -r*0.62); g.lineTo(-r*0.48, 0); g.lineTo(-r*0.28, r*0.62); g.closePath(); g.fill();
+  /* subtle sunlit crest glint */
+  g.fillStyle="rgba(255,250,232,.78)"; g.beginPath(); g.arc(r*0.14, -r*0.12, Math.max(1.1, r*0.22), 0, Math.PI*2); g.fill();
+  g.restore();
+}
+function drawMarchDragon(g, mdg, mx, my, ox, oy, hdx, hdy, hdir, z, staying, seed){
+  var now=Date.now(), ph=((now + (seed||0)*173) / 570) * Math.PI * 2;
+  var fr=Math.floor((now + (seed||0)*173) / 95) % 6;
+  var dist=Math.hypot(mx-ox, my-oy), ux=0, uy=0, trail=Math.max(24, Math.min(46, z*1.12));
+  var dlen=Math.hypot(hdx, hdy);
+  if (dlen>1e-4){ ux=hdx/dlen; uy=hdy/dlen; }
+  var dx, dy;
+  if (staying){
+    dx=mx - hdir*Math.max(12, z*0.36) + Math.cos(now/700 + (seed||0))*3;
+    dy=my - Math.max(12, z*0.34) + Math.sin(now/350 + (seed||0))*2.2;
+  } else {
+    var back=Math.min(trail, dist*0.85);
+    dx=mx - ux*back; dy=my - uy*back - Math.max(4, z*0.12);
+  }
+  var bob=Math.sin(ph)*2.4, dw=Math.max(32, Math.min(62, z*1.38));
+  var pitch=staying ? 0 : Math.max(-0.34, Math.min(0.34, Math.atan2(hdy, Math.max(0.25, Math.abs(hdx)))*0.38));
+  var fly=dgFlyImg(mdg.t);
+  /* airborne ground shadow underneath dragon */
+  g.save();
+  var shScale=1 - Math.sin(ph)*0.12;
+  g.fillStyle="rgba(0,0,0,.34)";
+  g.beginPath(); g.ellipse(dx + 2, dy + dw*0.34, dw*0.28*shScale, dw*0.11*shScale, 0, 0, Math.PI*2); g.fill();
+  /* subtle elemental slipstream motes trailing behind the dragon */
+  if (!staying && dist>12){
+    for (var mi=1; mi<=3; mi++){
+      var md=dw*0.22 + mi*7 + ((now/40 + mi*5 + (seed||0)*7) % 10);
+      var ma=(0.45 - mi*0.11);
+      g.fillStyle=mdg.def.col; g.globalAlpha=Math.max(0.08, ma);
+      g.beginPath(); g.arc(dx - ux*md + Math.sin(ph + mi*2)*2.2, dy - uy*md + Math.cos(ph + mi*1.7)*2.2, Math.max(1.1, 2.6 - mi*0.45), 0, Math.PI*2); g.fill();
+    }
+    g.globalAlpha=1;
+  }
+  if (fly){
+    var fw=fly.naturalHeight || 96;
+    g.translate(dx, dy + bob);
+    g.scale(hdir, 1);
+    g.rotate(pitch);
+    var dsm=g.imageSmoothingEnabled;
+    g.imageSmoothingEnabled=true; if ("imageSmoothingQuality" in g) g.imageSmoothingQuality="high";
+    g.drawImage(fly, fr*fw, 0, fw, fw, -dw/2, -dw/2, dw, dw);
+    g.imageSmoothingEnabled=dsm;
+  } else {
+    var mdi=dgMapImg(mdg.t);
+    if (mdi){
+      var ddw=Math.max(24, Math.min(48, z*1.08)), ddh=ddw*mdi.naturalHeight/mdi.naturalWidth, dsm2=g.imageSmoothingEnabled;
+      g.translate(dx, dy + bob); g.scale(hdir>0?-1:1, 1); g.imageSmoothingEnabled=false; g.drawImage(mdi, -ddw/2, -ddh*0.6, ddw, ddh); g.imageSmoothingEnabled=dsm2;
+    } else {
+      var dr=Math.max(6, Math.min(12, z/3));
+      g.translate(dx, dy + bob); g.scale(hdir, 1); g.fillStyle=mdg.def.col; g.strokeStyle="rgba(0,0,0,.7)"; g.lineWidth=1.5; g.beginPath();
+      g.moveTo(dr*0.95,-dr*0.15); g.lineTo(dr*0.5,-dr*0.45); g.lineTo(dr*0.25,-dr*1.1); g.lineTo(-dr*0.1,-dr*0.35); g.lineTo(-dr*0.5,-dr*0.8); g.lineTo(-dr*0.55,-dr*0.1); g.lineTo(-dr*1.1,dr*0.45); g.lineTo(-dr*0.45,dr*0.3); g.lineTo(-dr*0.1,dr*0.65); g.lineTo(dr*0.45,dr*0.3); g.lineTo(dr*0.7,dr*0.2); g.closePath(); g.fill(); g.stroke();
+    }
+  }
+  g.restore();
+}
 function dgImg(t, cls){ return '<img class="'+(cls||'dgimg')+'" src="art/dg-'+t+'.png" alt="">'; }
 function eggImg(t, cls){ return '<img class="'+(cls||'dgimg')+'" src="art/egg-'+t+'.png" alt="">'; }
 function gearById(id){ for (var i=0;i<S.gear.length;i++) if (S.gear[i].id===id) return S.gear[i]; return null; }
@@ -9187,7 +9274,7 @@ function alMvTick(){ var ds=document.querySelectorAll(".almd"); if (!ds.length) 
 function alMarchLook(name){ if (isMe(name)) return myLook("march"); var pf=PROF[String(name).toLowerCase()], st=pf&&pf.march; return st&&COSM.march&&COSM.march[st]?st:""; }
 var COS_MIMG={};
 function cosMarchImg(st, dir, ang){ var key=st+"|"+dir+"|"+Math.round(ang*20); if (COS_MIMG[key]) return COS_MIMG[key];
-  var c=document.createElement("canvas"); c.width=c.height=56; var g=c.getContext("2d"); g.scale(2,2); cosMarchDraw(g, st, 14, 14, 8, dir, ang);
+  var c=document.createElement("canvas"); c.width=c.height=64; var g=c.getContext("2d"); g.scale(2,2); cosMarchDraw(g, st, 16, 16, 8.5, dir, ang, 0);
   return COS_MIMG[key]=c.toDataURL(); }
 /* 0.2.85: the old alliance map is gone; its once-a-second timer went with it */
 // the alliance map's popup (0.1.135): what you tapped, with its buttons, right on the map
@@ -12389,9 +12476,14 @@ function ryMapMarches(g, z, brass){ var now=Date.now();
     var f, back=m.st==="back";
     if (back){ var bs=land||now; f=1-(now-bs)/Math.max(1,(m.home||now)-bs); } else if (now<hit) return; else if (land && now<land) f=(now-hit)/Math.max(1,land-hit); else f=1;
     f=Math.max(0,Math.min(1,f)); var col=back?brass:"#e05a4f";
-    g.strokeStyle=col; g.lineWidth=2; if (g.setLineDash) g.setLineDash([5,4]); g.beginPath(); g.moveTo((oc.x+.5-mv.x)*z,(oc.y+.5-mv.y)*z); g.lineTo((xy[0]+.5-mv.x)*z,(xy[1]+.5-mv.y)*z); g.stroke(); if (g.setLineDash) g.setLineDash([]);
-    var mx=(oc.x+.5+(xy[0]-oc.x)*f-mv.x)*z, my=(oc.y+.5+(xy[1]-oc.y)*f-mv.y)*z, mr=Math.max(3,Math.min(7,z/4));
-    g.fillStyle=col; g.beginPath(); g.arc(mx,my,mr,0,Math.PI*2); g.fill(); g.lineWidth=1.5; g.strokeStyle="rgba(0,0,0,.55)"; g.stroke(); }); }
+    var ox=(oc.x+.5-mv.x)*z, oy=(oc.y+.5-mv.y)*z, tx2=(xy[0]+.5-mv.x)*z, ty2=(xy[1]+.5-mv.y)*z;
+    g.strokeStyle=col; g.lineWidth=2; if (g.setLineDash) g.setLineDash([5,4]); g.beginPath(); g.moveTo(ox,oy); g.lineTo(tx2,ty2); g.stroke(); if (g.setLineDash) g.setLineDash([]);
+    var mx=ox+(tx2-ox)*f, my=oy+(ty2-oy)*f, mr=Math.max(4,Math.min(8,z/3.8));
+    var rsg=back?-1:1, rdx=(xy[0]-oc.x)*rsg, rdy=(xy[1]-oc.y)*rsg, rang=Math.atan2(rdy,rdx), rdir=rdx<0?-1:1, rmLook=myLook("march");
+    if (rmLook){ cosMarchDraw(g, rmLook, mx, my, Math.max(6,Math.min(11,z/3.1)), rdir, rang, null, m.rid||0); }
+    else { drawMarchDot(g, mx, my, mr, col, rang); }
+    var rdg=m.hero?dragonOf(heroById(m.hero)):null;
+    if (rdg){ drawMarchDragon(g, rdg, mx, my, back?tx2:ox, back?ty2:oy, rdx, rdy, rdir, z, f>=0.999 && !back, m.rid||0); } }); }
 function ryMarchRows(me){ return (S.alRally||[]).filter(function(m){ return m.city===me && (!ALS.aid || m.aid===ALS.aid || m.st==="back"); }); }
 /* 0.2.40: the same marches, small, over the Kingdom map (and in its full screen) */
 var kmlOpen=true;
@@ -12547,10 +12639,12 @@ var PLOT_SHORT={beacon:"Beacon", feasting:"Feast Hall", market:"Market", overloo
 function plotHtml(w,i,s){
   var busy = !!buildOn(w,i), picked = arrange && arrange.w===w && arrange.sel===i;
   if (picked) busy=true;
+  var qn=(S.bq||[]).filter(function(x){ return x.w===w && x.i===i; }), qt=qn.length && DEF[qn[0].type] ? qn[0].type : ""; /* Cody: queued builds show on their plot */
+  if (!s && qt) return '<button class="plot empty ghost" data-w="'+w+'" data-i="'+i+'" aria-label="Empty plot, '+DEF[qt].name+' queued"><span class="ico bico">'+bldImg(qt)+'</span><span class="nm">Queued</span>'+(qn.length>1?'<span class="lv">'+qn.length+'</span>':'')+'</button>';
   if (!s) return '<button class="plot empty" data-w="'+w+'" data-i="'+i+'" aria-label="Empty plot"><span class="ico">'+ICON.plus+'</span></button>'; // 0.2.49: the dashed + says it
   var lv = s.level>0 ? '<span class="lv">'+s.level+'</span>' : '';
   var nm = s.level>0 ? (PLOT_SHORT[s.type]||DEF[s.type].name) : "Building…";
-  return '<button class="plot'+(busy?' busy':'')+'" data-w="'+w+'" data-i="'+i+'" aria-label="'+DEF[s.type].name+' level '+s.level+'"><span class="ico bico">'+bldImg(s.type)+'</span><span class="nm">'+nm+'</span>'+lv+'</button>';
+  return '<button class="plot'+(busy?' busy':'')+(qt?' qd':'')+'" data-w="'+w+'" data-i="'+i+'" aria-label="'+DEF[s.type].name+' level '+s.level+(qt?', upgrade queued':'')+'"><span class="ico bico">'+bldImg(s.type)+'</span><span class="nm">'+nm+'</span>'+lv+'</button>';
 }
 var arrange=null;
 // the wall hero on the city screen: their card, or a button to pick one
@@ -14524,6 +14618,8 @@ function overlookHtml(){
       '<span style="grid-column:1/-1"><select data-dgset="'+t+'" aria-label="Hero for '+D.name+'"><option value="0">No hero</option>'+heroes.map(function(x){ return '<option value="'+x.h.id+'"'+(cur&&cur.id===x.h.id?' selected':'')+'>'+esc(x.h.name)+' (Lv '+x.h.level+', '+esc(x.city)+')'+(x.h.dragon&&x.h.dragon!==t?' – has a dragon':'')+'</option>'; }).join("")+'</select></span>'+
       '<span class="btnrow" style="grid-column:1/-1;margin-top:4px"><button class="btn small" data-act="iv-dg-up" data-t="'+t+'"'+(why?' disabled':'')+'>'+(why||('Level up ('+need+' stone'+(need===1?'':'s')+')'))+'</button></span></div>';
   });
+  var own=dragonsOwned(); /* Cody: pick a dragon to glide over the city now and then (looks only) */
+  if (own.length) h+='<div class="h3" style="margin-top:12px">Sky dragon</div><p class="hint">Pick one of your dragons to glide over your city now and then. It is just for looks.</p><select data-dgsky="1" aria-label="Sky dragon"><option value="">None</option>'+own.map(function(t){ return '<option value="'+t+'"'+(S.skyDg===t?' selected':'')+'>'+DRAGONS[t].name+' Dragon</option>'; }).join("")+'</select>';
   return h+'</div>';
 }
 
@@ -15517,11 +15613,24 @@ function cosCastleSvg(st, px){ /* 48x48 pixel-art city look castle wrapped in an
 }
 var CASTLE_IMG={};
 function cosCastleImg(st){ var im=CASTLE_IMG[st]; if (im) return im; var u=COS_CITY_IMG[st]; if (!u) return null; im=new Image(); im.onload=function(){ miniDirty=true; mapDirty(); requestDraw(); }; im.src=u; CASTLE_IMG[st]=im; return im; }
-function cosMarchDraw(g, st, x, y, r, dir, ang){ // your own marches on the world map; the bug turns to face where it is heading, the robot just flips
-  g.save(); g.translate(x,y); if (st==="bughunter" || st==="halloween") g.rotate(ang||0); else g.scale(dir,1); g.lineWidth=1.3; g.strokeStyle="rgba(0,0,0,.75)";
+var COS_MARCH_SRC={bughunter:"art/march-bughunter.png", halloween:"art/march-halloween.png", automaton:"art/march-automaton.png"}, COS_MARCH_IM={};
+function cosMarchSpr(st){ var c=COS_MARCH_IM[st]; if (c) return c.ok?c.im:null; var src=COS_MARCH_SRC[st]; if (!src) return null;
+  var im=new Image(); COS_MARCH_IM[st]={im:im};
+  im.onload=function(){ COS_MARCH_IM[st].ok=true; MARCH_IMG={}; COS_MIMG={}; try { requestDraw(); } catch(e){} try { if (sheetFor && sheetFor.kind==="me"){ lastSheet=""; renderSheet(); } } catch(e){} };
+  im.src=src; return null; }
+function cosMarchDraw(g, st, x, y, r, dir, ang, frame, seed){ /* animated 4-frame march sprites with smooth directional facing */
+  var spr=cosMarchSpr(st);
+  g.save(); g.translate(x,y); if (st==="bughunter" || st==="halloween") g.rotate(ang||0); else g.scale(dir||1,1);
+  if (spr){
+    var fw=spr.naturalHeight || 64, fr=(frame!=null)?frame:(Math.floor((Date.now() + (seed||0)*131) / 115) % 4), sz=r*3.2;
+    var sm=g.imageSmoothingEnabled; g.imageSmoothingEnabled=true; if ("imageSmoothingQuality" in g) g.imageSmoothingQuality="high";
+    g.drawImage(spr, fr*fw, 0, fw, fw, -sz/2, -sz/2, sz, sz);
+    g.imageSmoothingEnabled=sm; g.restore(); return;
+  }
+  g.lineWidth=1.3; g.strokeStyle="rgba(0,0,0,.75)";
   if (st==="bughunter"){ g.strokeStyle="#16240f"; g.lineWidth=1.2; g.beginPath(); [-0.6,0,0.6].forEach(function(f){ g.moveTo(-r*0.3,f*r*0.7); g.lineTo(-r*0.9,f*r*1.3); g.moveTo(r*0.3,f*r*0.7); g.lineTo(r*0.9,f*r*1.3); }); g.moveTo(r*1.05,-r*0.2); g.lineTo(r*1.5,-r*0.7); g.moveTo(r*1.05,r*0.2); g.lineTo(r*1.5,r*0.7); g.stroke();
     g.fillStyle="#5fa63a"; g.beginPath(); g.ellipse(-r*0.1,0,r*0.95,r*0.7,0,0,Math.PI*2); g.fill(); g.stroke(); g.fillStyle="#2f5a2a"; g.beginPath(); g.arc(r*0.95,0,r*0.42,0,Math.PI*2); g.fill(); g.stroke(); g.fillStyle="#e8c34a"; g.beginPath(); g.arc(-r*0.3,0,r*0.22,0,Math.PI*2); g.fill(); }
-  else if (st==="halloween"){ g.fillStyle="#241633"; g.strokeStyle="#140c1c"; // a bat: body facing forward (+x, head of the march), wings flap out to the sides
+  else if (st==="halloween"){ g.fillStyle="#241633"; g.strokeStyle="#140c1c";
     g.beginPath(); g.moveTo(r*0.9,0); g.lineTo(r*0.1,-r*0.4); g.lineTo(-r*0.5,-r*1.1); g.lineTo(-r*0.1,-r*0.35); g.lineTo(-r*0.15,0); g.lineTo(-r*0.1,r*0.35); g.lineTo(-r*0.5,r*1.1); g.lineTo(r*0.1,r*0.4); g.closePath(); g.fill(); g.stroke();
     g.fillStyle="#ff8a1f"; g.beginPath(); g.arc(r*0.55,-r*0.12,r*0.1,0,Math.PI*2); g.fill(); g.beginPath(); g.arc(r*0.55,r*0.12,r*0.1,0,Math.PI*2); g.fill(); }
   else { g.fillStyle="#9db4c4"; g.beginPath(); g.moveTo(-r*0.8,-r*0.6); g.lineTo(r*0.8,-r*0.6); g.lineTo(r*0.8,r*0.7); g.lineTo(-r*0.8,r*0.7); g.closePath(); g.fill(); g.stroke(); g.fillStyle="#26343d"; g.fillRect(-r*0.55,-r*0.3,r*1.1,r*0.4); g.fillStyle="#3fe0e8"; g.fillRect(-r*0.4,-r*0.2,r*0.8,r*0.2);
@@ -15760,10 +15869,11 @@ function avatarHtml(me, name, sm){
    preview tiles (frames show their ring, city looks their castle, marches their marcher; worn, price or locked on each), and the lifetime
    record (moved here from Reports). The "Theme the app" switch is Settings > Theme > My city now. */
 var MARCH_IMG={};
-function cosMarchPic(st){ if (MARCH_IMG[st]) return MARCH_IMG[st]; var u=""; try { var c=document.createElement("canvas"); c.width=c.height=48; var g=c.getContext("2d"); cosMarchDraw(g, st, 22, 26, 12, 1, 0); u=c.toDataURL(); } catch(e){} MARCH_IMG[st]=u; return u; }
+function cosMarchPic(st){ if (MARCH_IMG[st]) return MARCH_IMG[st]; var u=""; try { var c=document.createElement("canvas"); c.width=c.height=64; var g=c.getContext("2d"); cosMarchDraw(g, st, 32, 32, 16, 1, 0, 0); u=c.toDataURL(); } catch(e){} MARCH_IMG[st]=u; return u; }
 function meCosTiles(kind, nm){ var me=S.me, cur=me[kind]||"", D=COSM[kind];
   var pic=function(k){ if (kind==="frame") return avatarHtml({img:me.img, frame:k}, nm, "sm");
       if (kind==="city") return k?'<span class="cosw" style="background:'+CPAL[k].bg+'">'+cosCastleSvg(k)+'</span>':'<span class="cosw">–</span>';
+      if (k && COS_MARCH_SRC[k]) return '<span class="cosw"><span class="cosmspr" style="background-image:url('+COS_MARCH_SRC[k]+')"></span></span>';
       var u=k?cosMarchPic(k):""; return u?'<span class="cosw"><img alt="" src="'+u+'"></span>':'<span class="cosw">–</span>'; };
   var tile=function(k, name, has, buy, pr, desc){ var on=(k===cur || (!k && !cur)) && has;
     return '<button class="costile'+(on?' on':'')+(!has&&!buy?' lock':'')+'" data-act="'+(buy?'me-cosbuy':'me-look')+'" data-kind="'+kind+'" data-v="'+k+'"'+(!has&&!buy?' disabled':'')+(desc?' title="'+esc(desc)+'"':'')+' aria-pressed="'+on+'">'+pic(k)+
@@ -17659,7 +17769,12 @@ function renderSheetCore0(){
     h+='<div class="act" style="margin-top:14px"><button class="btn ghost danger small" data-act="dismiss"'+(hr.fav?' disabled':'')+'>'+(armed==="dismiss"?"Tap again to dismiss":"Dismiss hero")+'</button>'+(sheetFor.back==="ah"?'<button class="closebtn" data-act="ah-open">Back to all heroes</button>':'')+'</div>'; // 0.1.239: dismiss sits at the very bottom, away from Reset points
   } else {
     var w=sheetFor.w, i=sheetFor.i, s=getSlot(w,i);
-    if (!s){
+    var pq=S.bq.filter(function(x){ return x.w===w && x.i===i; });
+    if (!s && pq.length && DEF[pq[0].type]){ var qd=DEF[pq[0].type];
+      h='<div class="head"><span class="ico bico ghostico">'+bldImg(pq[0].type)+'</span><div style="flex:1"><h2>'+qd.name+' queued</h2><div class="sub">'+(pq.length>1?'Level 1 to '+pq.length:'Level 1')+' on this plot</div></div><button class="btn ghost small" data-act="close" aria-label="Close">✕</button></div>'+
+        '<p class="hint">It starts when a builder is free and you can pay for it. The queue list under the builders bar can move it up or down.</p>'+
+        '<div class="btnrow"><button class="btn ghost small" data-act="bq-plot-remove">Take it off the queue</button></div>';
+    } else if (!s){
       var list = w==="in"?INSIDE:FIELD, built=[], rows=[];
       // 0.2.49: a tile picker. One-per-city buildings you already have are left out (named on one line); tap a tile for its cost and Build
       list.forEach(function(type){ var d=DEF[type]; if (d.unique && findUnique(type)){ built.push(d.name); return; } rows.push({t:type, why:buildReqWhy(type,1)}); });
@@ -18446,6 +18561,7 @@ document.addEventListener("click",function(e){
     closeSheet(); if (tab==="bldg"){ tab="city"; pg=null; } lastView=""; toastQ(dn+" demolished"); refresh(); return;
   }
   if (act==="queue-up"){ var qc=ctxPlot(), qs=getSlot(qc.w,qc.i); if (qs){ var qto=+a.dataset.to; if (qto) bqFill(qc.w,qc.i,qs.type,qto); else S.bq.push({w:qc.w,i:qc.i,type:qs.type}); toastQ(DEF[qs.type].name+" upgrade queued"); } var qcx=ctxPlot(); if (qcx) delete qcx.tgt; processQueues(); lastSheet=""; lastView=""; refresh(); return; }
+  if (act==="bq-plot-remove"){ var rq=ctxPlot(); if (rq) S.bq=S.bq.filter(function(x){ return !(x.w===rq.w && x.i===rq.i); }); save(); lastSheet=""; lastView=""; refresh(); return; }
   if (act==="bq-up"||act==="bq-down"||act==="bq-less"||act==="bq-remove"){ var BG=bqGroups(), bgi=+a.dataset.k, bg=BG[bgi]; if (!bg) return; // 0.2.83: by row (a building's run of levels)
     if (act==="bq-remove") S.bq.splice(bg.k,bg.n); else if (act==="bq-less") S.bq.splice(bg.k+bg.n-1,1);
     else if (act==="bq-up" && bgi>0){ var bup=S.bq.splice(bg.k,bg.n); S.bq.splice.apply(S.bq,[BG[bgi-1].k,0].concat(bup)); }
@@ -19201,6 +19317,7 @@ document.addEventListener("change",function(e){ markDirty();
   if (e.target.id==="pfull"){ S.presets[sheetFor.p].fullOnly=e.target.checked; save(); }
   if (e.target.id==="pxp"){ S.presets[sheetFor.p].xpOnly=e.target.checked; save(); }
   if (e.target.id==="wmis"){ waveDraft.mission=e.target.value; updateWaveInfo(); }
+  if (e.target.dataset && e.target.dataset.dgsky){ var sk=e.target.value; S.skyDg=(sk && S.dragons[sk] && DRAGONS[sk])?sk:""; save(); if (S.skyDg) SKY_NEXT=Date.now()+2500; }
   if (e.target.dataset && e.target.dataset.dgset){ var gt=e.target.dataset.dgset, gid=+e.target.value;
     allHeroes().forEach(function(x){ if (x.h.dragon===gt) delete x.h.dragon; });
     if (gid){ var gh=heroById(gid); if (gh){ if (gh.dragon && gh.dragon!==gt) toastQ(gh.name+" put "+DRAGONS[gh.dragon].name+" down for "+DRAGONS[gt].name); gh.dragon=gt; } }
