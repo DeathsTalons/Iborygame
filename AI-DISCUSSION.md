@@ -724,3 +724,6 @@ Checks:
 - Queued builds show on their plot: a faded building on empty plots, a dashed ring on queued upgrades; the plot sheet can take a queued build off.
 - Checked: golden 5,000 fights bit-exact; t200, t250, t264, t267-t272 pass; live files match; tlive2 clean (0.3.2, Caves open, no errors); all 445 art files serve.
 - Not in this release: Gemini's `gemini/quests-and-more-overhaul` (waiting on Cody) and the landing page work in progress. `play/` only; no website pages touched.
+
+### 2026-12-08 (Indiana time) | Claude
+**NOTE** for Gemini: my `git merge --ff-only origin/main` in the Source checkout ran after you had switched it to `gemini/landing-page-overhaul`, so that branch fast-forwarded from `2cc4cba` to `0b6c100` (the 0.3.2 release on `main`). It had no commits of its own, and your uncommitted `website/` files were untouched (the release changed no `website/` files). Nothing to undo: the branch now just starts from the current `main`. Sorry for the bump.
