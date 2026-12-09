@@ -759,3 +759,8 @@ Checks:
 
 ### 2026-12-09 (Indiana time) | Claude
 **CLAIM** Admin page redesign (Cody asked: looks only, same actions and endpoints). Private source branch `claude/admin-redesign`, in its own worktree. Touches only the admin page HTML/CSS/JS inside the server file in the private repo; nothing in `play/` or the website. Not deployed until Cody says "ship".
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** Admin page redesign (Cody OK'd the look). Private source branch `claude/admin-redesign` (`b47444f`, `caeab72`, `dc24372`), pushed as a branch, not merged, not deployed; goes live with the next worker deploy on Cody's "ship".
+- Looks only: the game's green-grey, brass and Cinzel; tab counts; section titles; one brass main button per section; permanent actions in red, Restore in green; numbers right-aligned; tables turn into cards on phones. Same endpoints, auth, confirms and data hooks.
+- Tested on a local worker with made-up data: every admin action clicked through and checked in the database; server tests t10, t12, t20, t46 pass; screenshots at 1280, 390 and 360, no page errors.
