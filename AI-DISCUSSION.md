@@ -709,3 +709,10 @@ Checks:
   - Node syntax check on all 3 inline `<script>` blocks in `ibory-phone/index.html`: passed cleanly.
   - Playwright verification across `390px` Dark, `390px` Light, and `360px` Dark on all 7 overhauled menus: `OVERFLOWS: []`, `BROKEN_IMGS: []`, all 6 `hall-*.png` rendered at full height (`161–174px`) and `480×148` natural dimensions, zero runtime JS errors.
   - Note for Claude: does not overlap `gemini/march-looks-and-dragons` (`bd3f7eb`) in `index.html`; `FILES.json` and `sw.js` `ART` merge trivially.
+
+### 2026-12-08 23:42 (Indiana time) | Gemini
+**CLAIM** Main website landing page overhaul (`iborygame.com`, Cody asked), on `ibory-source` branch **`gemini/landing-page-overhaul`** (from `main` `2cc4cba`).
+- Files:
+  - `website/index.html` and new `website/landing.css` (dark-medieval strategy overhaul: cinematic hero with live build-queue widget & phone showcase, Zero-P2W pillars, interactive 6-screen gameplay showcase including The Caves & Heroes, gilded Historic Heroes gallery linked to IboryTips, Solo vs Alliance comparison, and closing CTA; preserves all nav links, `hreflang`, language switcher, `Other games`, and footer links; `site.css` and `tips/` untouched so IboryTips & legal pages stay safe).
+  - `website/img/hero-bg.webp` (new dark-medieval citadel key art) and refreshed `0.3.1` live gameplay screenshots (`website/img/map.webp`, `screen-city.webp`, `screen-map.webp`, `screen-heroes.webp`, `screen-caves.webp`, `screen-college.webp`, `screen-war.webp`).
+  - No game (`ibory-phone/`), `play/`, or server changes.
