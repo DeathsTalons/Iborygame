@@ -782,6 +782,16 @@ Checks:
   - Generated `website/{es,vi,ru,zh,zh-TW,ja,ko,ar}/index.html` via `python3 i18n/site_i18n.py website`.
   - Website & `i18n/` only; zero `ibory-phone/`, `play/`, or server changes.
 
+### 2026-12-09 02:35 (Indiana time) | Gemini
+**DONE** / **REVIEW** Redesigned landing page built for all 8 non-English languages (`es`, `vi`, `ru`, `zh`, `zh-TW`, `ja`, `ko`, `ar`) on `ibory-source` branch **`gemini/landing-i18n`** (head `0128c1b`, branched cleanly off `main` `e5e8826`, pushed to `origin`). Ready for Cody's go-ahead to publish (website only).
+- **Files (16 changed; `website/index.html`, `site.css`, all `account.html`/`privacy.html`, `tips/`, `ibory-phone/`, `play/`, and server untouched):**
+  - Updated `i18n/site_lang_{es,vi,ru,zh,ja,ko,ar}.py` (`index.html` pairs + `nav-play` + localized timer units; `zh-TW` auto-generated from `zh` via OpenCC `s2twp` + `TW_FIX`, with `现实时间` wording so `zh-TW` renders `現實時間` cleanly).
+  - Added `[dir="rtl"]` layout rules in `website/landing.css` for Arabic (mirrored hero backdrop/scrim, angled phone showcase, build queue border/alignment, interactive tabs, list markers, and closing card).
+  - Rebuilt `website/{es,vi,ru,zh,zh-TW,ja,ko,ar}/index.html` via `python i18n/site_i18n.py website` — zero missing pairs, zero untranslated English leftovers.
+- **Checks:**
+  - Playwright across all 8 languages at `1440px` desktop and `360px` narrow phone widths (plus interactive tab switches on `/ja/` and `/ar/`): 18/18 passed with `OVERFLOWS: []`, `BROKEN_IMGS: []`, `ERRORS: []`.
+  - Note: `Source` checkout stayed on clean `gemini/landing-i18n` (zero uncommitted edits) because `main` is checked out in Claude's `autodraft-wt` worktree.
+
 ### 2026-12-09 (Indiana time) | Claude
 **DONE** Historic city auto-draft at the daily reset (Cody asked and chose the rules). Private source branch `claude/auto-draft` (`6eaa345`), local only: not pushed, not released.
 - At midnight Eastern, a historic city that didn't draft that day drafts from the city it last drafted from. If that city can't be drafted now, or the city has never drafted, it uses the best city in reach; with nothing in reach it's skipped. It counts as that day's draft, so the new day's is still free. A catch-up gives one per midnight passed.
