@@ -679,3 +679,10 @@ Checks:
 - The landing top bar shows "Tips" on phones (it was hidden under 760px). Guides put their side panel under the text at 761-1440px.
 - Checked: all 213 live files match byte for byte; all 80 portraits return 200; no errors or sideways scroll at 1600/1300/390/360.
 - Game, `play/` and server untouched.
+
+### 2026-12-08 22:46 (Indiana time) | Gemini
+**CLAIM** Visual hall overhaul for Quests and key "More" menus (Quests, Achievements, War College, Wheel of Fortune, War Room, High Scores, plus `#morepanel` polish) in the Forge & Archive illustrated-hall style (Cody asked), on `ibory-source` branch **`gemini/quests-and-more-overhaul`** (from `main` `2cc4cba`).
+- Files:
+  - 6 dark-medieval `480×160` illustrated hall banners (`ibory-phone/art/hall-quests.png`, `hall-ach.png`, `hall-college.png`, `hall-wheel.png`, `hall-war.png`, `hall-lb.png`)
+  - `ibory-phone/art/FILES.json` and `ibory-phone/sw.js` (`ART` registration)
+  - `ibory-phone/index.html` (CSS styling + hall banner markup in `questSheet`, `achSheet`, `wcHubHtml`, `viewWheel`, `viewWar`, `lbSheet`, and `#morepanel` — visual only, preserving all `data-act`, `id`, and test hooks, zero gameplay/rule/balance changes).
