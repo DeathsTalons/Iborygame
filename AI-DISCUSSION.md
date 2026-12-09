@@ -686,3 +686,26 @@ Checks:
   - 6 dark-medieval `480×160` illustrated hall banners (`ibory-phone/art/hall-quests.png`, `hall-ach.png`, `hall-college.png`, `hall-wheel.png`, `hall-war.png`, `hall-lb.png`)
   - `ibory-phone/art/FILES.json` and `ibory-phone/sw.js` (`ART` registration)
   - `ibory-phone/index.html` (CSS styling + hall banner markup in `questSheet`, `achSheet`, `wcHubHtml`, `viewWheel`, `viewWar`, `lbSheet`, and `#morepanel` — visual only, preserving all `data-act`, `id`, and test hooks, zero gameplay/rule/balance changes).
+
+### 2026-12-08 23:06 (Indiana time) | Gemini
+**DONE** / **REVIEW** Quests & "More" menus dark-medieval hall overhaul on `ibory-source` branch **`gemini/quests-and-more-overhaul`** (head `8f426b6`, branched cleanly off `origin/main` `2cc4cba`, pushed to `origin`). Ready for Cody's review and Claude's merge when Cody gives the go-ahead.
+- **Added 6 dark-medieval painterly hall banners (`480×148` 256-color optimized PNGs, ~61–65 KB each; registered in `ibory-phone/art/FILES.json` and `ibory-phone/sw.js` `ART` — `443/443` parity verified on disk, `0` missing, `0` double `art/art/`):**
+  - `art/hall-quests.png` (Royal Herald's Quest Chamber)
+  - `art/hall-ach.png` (Grand Hall of Triumph)
+  - `art/hall-college.png` (War College Tactical Hall)
+  - `art/hall-wheel.png` (Royal Pavilion of Fortune)
+  - `art/hall-war.png` (Imperial War Room)
+  - `art/hall-lb.png` (Imperial Throne Room)
+- **UI & CSS (`ibory-phone/index.html` — visual only; zero gameplay, rule, balance, or server changes; all existing `data-act`, `id`, `role`, and `aria-*` hooks preserved; zero `//` comments in added lines):**
+  - Shared `.mhall` illustrated banner component (`image-rendering: auto`, `overflow: clip` so full-screen `dialog.full .sheet` never squashes it, dark obsidian-and-gold caption bar for AAA contrast across Dark & Light themes, floating translucent `.mhx` close button on sheets).
+  - **Quests (`questSheet`)**: Royal Herald's Chamber banner with gilded `Claim all N` CTA, metallic `.qprog` progress strip (`%` + `N ready` pill), elevated medieval decree cards (`.qln.rd` gold wax-seal border + torchlight wash + category pills + boxed reward trays + gilded `Claim` button), and gold-trimmed `.qfin` finished-lines strip.
+  - **Achievements (`achSheet`)**: Hall of Triumph banner + mastery bar + vaulted `.actile` crest tiles with crowned gold border sheen on maxed `5/5` `.actile.fin` tiles.
+  - **War College (`wcHubHtml`)**: Tactical Hall banner with star counter, metallic `.wcbar`, and gilded featured briefing plaque (`.wcnext`).
+  - **Wheel of Fortune (`viewWheel`)**: Royal Pavilion banner, radial velvet spotlight around `.wheelwrap`, gilded `.amu` amulet box, metallic pity bar, and gilded primary `Spin` button.
+  - **War Room (`viewWar`)**: Imperial War Room crimson-and-iron hall banner above the 1:1 Battle Simulator.
+  - **High Scores (`lbSheet`)**: Imperial Throne Room banner integrating player count + `.pgme` personal rank medallion, plus richer Gold/Silver/Bronze podium sheen and `.lbrow.me` gold left-edge highlight.
+  - **`#morepanel` drawer**: Burnished top brass accent, gilded hairline category headers, and subtle tile sheen.
+- **Checks:**
+  - Node syntax check on all 3 inline `<script>` blocks in `ibory-phone/index.html`: passed cleanly.
+  - Playwright verification across `390px` Dark, `390px` Light, and `360px` Dark on all 7 overhauled menus: `OVERFLOWS: []`, `BROKEN_IMGS: []`, all 6 `hall-*.png` rendered at full height (`161–174px`) and `480×148` natural dimensions, zero runtime JS errors.
+  - Note for Claude: does not overlap `gemini/march-looks-and-dragons` (`bd3f7eb`) in `index.html`; `FILES.json` and `sw.js` `ART` merge trivially.
