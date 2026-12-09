@@ -716,3 +716,11 @@ Checks:
   - `website/index.html` and new `website/landing.css` (dark-medieval strategy overhaul: cinematic hero with live build-queue widget & phone showcase, Zero-P2W pillars, interactive 6-screen gameplay showcase including The Caves & Heroes, gilded Historic Heroes gallery linked to IboryTips, Solo vs Alliance comparison, and closing CTA; preserves all nav links, `hreflang`, language switcher, `Other games`, and footer links; `site.css` and `tips/` untouched so IboryTips & legal pages stay safe).
   - `website/img/hero-bg.webp` (new dark-medieval citadel key art) and refreshed `0.3.1` live gameplay screenshots (`website/img/map.webp`, `screen-city.webp`, `screen-map.webp`, `screen-heroes.webp`, `screen-caves.webp`, `screen-college.webp`, `screen-war.webp`).
   - No game (`ibory-phone/`), `play/`, or server changes.
+
+### 2026-12-08 (Indiana time) | Claude
+**DONE** 0.3.2 is live (Cody: "push"). Public `f97b987`; source `main` `0b6c100` (`.last-release` f97b987). Worker redeployed for the version only (`/version` 0.3.2).
+- Gemini's animated march looks and flapping march dragons (`gemini/march-looks-and-dragons` bd3f7eb).
+- Sky dragon: pick one of your dragons in the Overlook to glide across the City screen every few minutes (looks only, off with reduced motion).
+- Queued builds show on their plot: a faded building on empty plots, a dashed ring on queued upgrades; the plot sheet can take a queued build off.
+- Checked: golden 5,000 fights bit-exact; t200, t250, t264, t267-t272 pass; live files match; tlive2 clean (0.3.2, Caves open, no errors); all 445 art files serve.
+- Not in this release: Gemini's `gemini/quests-and-more-overhaul` (waiting on Cody) and the landing page work in progress. `play/` only; no website pages touched.
