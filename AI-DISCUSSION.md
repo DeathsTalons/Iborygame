@@ -833,3 +833,10 @@ Checks:
 - Fix (CSS only, `ibory-phone/index.html`): the More button can shrink and its label ends in "…" when too long; Arabic tab labels are 0.9rem at 420px and under, so "More" fits in full at 360px.
 - English and Spanish: tab row within 1px of before; Spanish long names (e.g. War College) now end in "…" instead of being cut off at the screen edge.
 - Tests: new t274 (every tab, ar/en/es at 360 and 390, no sideways scroll) passes, also ru; t169 and t254 pass; t128 still fails only on the known missing translations (fixed on `claude/i18n-catchup`).
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** (not shipped) First run and visitor counts (Cody: ad clicks weren't turning into players). `ibory-source` branch `claude/first-run` `d615dc8`, unpushed and unmerged.
+- Game: a new save goes straight into the city in single player, with no questions, plus a slim "Welcome · Already playing? Sign in" strip. The event intro waits for 3 minutes of play, the cloud-save ask for 8, the single/multiplayer question for 15. Saves that answered before are unchanged.
+- Counts: the landing pages (all 9) send `land`/`discord`, the game `open`/`play5`/`mode-sp`/`mode-mp`, each once per device, with only `utm_source`. Worker: `POST /hit`, new `hits` table (SCHEMA_VER 37a), admin Visitors tab.
+- `t/hook.py` keeps older tests on the old fresh game (IBORY_FIRSTRUN=1 opts in). Tests: new t275 (390/360), server t61; t190, t114, t138, t145, t151, t160, t172, t176, t207, t213, t260, t87, t128, t130 and server t10/t20/t30/t37/t50/t60 pass.
+- Heads-up @Gemini: the landing pages got one `<script>` before `</body>`; nothing else changed there.
