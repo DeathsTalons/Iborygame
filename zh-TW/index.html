@@ -360,5 +360,16 @@
   document.addEventListener("keydown", function(e){ if (e.key==="Escape" && d.open){ d.open=false; d.querySelector("summary").focus(); } }); });
 })();
 </script>
+<script>
+/* 0.3.7: count landing visits and Discord taps for Cody (event name, ad source from utm_source, day; nothing else). Each counts once per device. */
+(function(){ try {
+  var W="https://ibory-scores.ibory-reports.workers.dev/hit";
+  var m=/[?&]utm_source=([\w.-]{1,24})/.exec(location.search); if (m) localStorage.setItem("ibory-src", m[1].toLowerCase());
+  function hit(ev){ try { if (navigator.webdriver || localStorage.getItem("ibory-hit-"+ev)) return; localStorage.setItem("ibory-hit-"+ev,"1");
+    fetch(W,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ev:ev,src:(localStorage.getItem("ibory-src")||"").slice(0,24)}),keepalive:true}).catch(function(){}); } catch(e){} }
+  hit("land");
+  document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest("a[href]"); if (a && /discord\.gg|discord\.com/.test(a.href)) hit("discord"); },true);
+} catch(e){} })();
+</script>
 </body>
 </html>

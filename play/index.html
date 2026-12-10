@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ibory</title>
 <script id="i18n">
-window.IBORY_V="0.3.6";
+window.IBORY_V="0.3.7";
 try { if (localStorage.getItem("ibory-style")==="old") document.documentElement.setAttribute("data-style","old"); } catch(e){} /* 0.2.161: Settings, Style: Old turns the Ledger look off */
 /* ---------- translations (0.2.7) ----------
    The game is written in English. When another language is picked (Settings, Language), this runtime translates what is on
@@ -533,6 +533,7 @@ details.rep summary{list-style-position:outside;line-height:1.35}
 .altile .bico .bpic,.alhead .bico .bpic,.head .ico .bpic{width:100%;height:100%;margin:0}.brtiles .altile .bico svg{width:100%;height:100%}
 .brtiles .altile.idle{border-style:dashed}
 .bico.big{width:48px;height:48px;color:var(--brass);flex:none;display:block}.bico.big svg{width:100%;height:100%}
+#wbar{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.18);font-size:.9em}#wbar[hidden]{display:none}#wbar .grow{flex:1;min-width:0}#wbar .link{white-space:nowrap}#wbar .wbx{background:none;border:0;color:inherit;opacity:.7;font-size:1.2em;padding:0 4px;cursor:pointer}
 .wsign{margin:0 0 10px}.wsignf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:8px}.wsignf input{min-width:0}.wsignf .btn{grid-column:1/-1}
 .wcbar{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin:4px 0 2px}.wcbar i{display:block;height:100%;background:var(--brass)}
 .wctile .n small{font-size:.72rem;color:var(--muted);font-weight:500}.wctile.done{border-color:var(--brass)}.wctile.done .wcbar i{background:var(--grass)}
@@ -2346,6 +2347,7 @@ html:where(:not([data-style=old])) :is(.mhall,.qprog,.qln,.qfin,.actile,.wcnext,
     </div>
   </nav></div>
 
+  <div id="wbar" hidden></div>
   <details class="queue det" data-det="queue">
     <summary><b id="q-sum">Builders</b> <span class="dur" id="q-sum2"></span></summary>
     <div id="q-build"></div>
@@ -2370,7 +2372,7 @@ html:where(:not([data-style=old])) :is(.mhall,.qprog,.qln,.qfin,.actile,.wcnext,
 <script type="text/x-ibory" id="ibory-main">
 (function(){
 "use strict";
-var APP_VERSION = "0.3.6";
+var APP_VERSION = "0.3.7";
 var SITE_URL = "https://iborygame.com"; // 0.1.258: the website (landing page, privacy policy, account page); the game lives at SITE_URL/play/
 var HERO_ATK_DIV = 200; // battle rules (0.1.249): a hero's Attack adds +0.5% troop attack per point (the classic rules were +1%: 100)
 var DISCORD_URL = "https://discord.gg/H8gErENmWe";
@@ -4630,7 +4632,7 @@ function evSheet(){ var ev=evNow(); if (!ev || !EV_TRACK[ev.id]) return '<div cl
     '<div class="h3">'+evT(ev.id).head+'</div>'+vampCards(true)+
     '<p class="dur evfoot">'+onMap+' on your map \u00b7 more every hour \u00b7 ends after '+evDay(ev.to-1)+' \u00b7 <button class="link" data-act="ev-intro">How it works</button></p>'; } // 0.2.50: the long footer as one line; the rules are in the intro
 // the first time the game opens while an event runs, once everything else on screen is out of the way
-setInterval(function(){ try { var ev=evNow(); if (!ev || !EV_TRACK[ev.id] || saveLocked || sheetFor || !S || !S.cities || !S.cities.length) return; S.evIntro=S.evIntro||{}; if (S.evIntro[ev.id]) return;
+setInterval(function(){ try { var ev=evNow(); if (!ev || !EV_TRACK[ev.id] || saveLocked || sheetFor || !S || !S.cities || !S.cities.length || !frReady(FR_EV)) return; S.evIntro=S.evIntro||{}; if (S.evIntro[ev.id]) return;
   S.evIntro[ev.id]=Date.now(); save(); openSheet({kind:"evintro"}); } catch(e){} }, 2000);
 // the vampire sprites as CSS backgrounds (idle loop; tap or hover plays the attack)
 (function(){ var css=''; Object.keys(EV_ART).forEach(function(ev){ var SC=ev==="thanks"?1.4:ev==="frost"?1.1:2; [1,2,3].forEach(function(L){ var v=EV_ART[ev][L], fr=v.die[0]+v.die[1]; // 0.2.36: per event (the knights' frames are wide for their sword swings; the card crops the sides)
@@ -16010,10 +16012,7 @@ function meLifeHtml(){ var st=S.stats, ls=lbStats();
 function mpIntroSheet(){
   return '<div class="head"><span class="ico">'+ICON.crest+'</span><div><h2>How do you want to play?</h2><div class="sub">You can change this any time in Settings.</div></div></div>'+
     (LB_URL?'<details class="det wsign"'+(WCB_OPEN?' open':'')+'><summary><b>Already playing? Sign in</b> <span class="dur">loads your game</span></summary>'+ // 0.2.66: no trip through Settings for a browser that forgets everything
-      '<form id="wcbform" class="wsignf" autocomplete="on"><input id="wcbname" name="username" type="text" maxlength="20" autocomplete="username" aria-label="Username" placeholder="Username" value="'+esc(CB.nameDraft||"")+'">'+
-      '<input id="wcbpass" name="password" type="password" maxlength="64" autocomplete="current-password" aria-label="Password" placeholder="Password">'+
-      '<button class="btn small" type="submit" data-act="cb-welcome"'+(CB.busy?' disabled':'')+'>Sign in and load</button></form>'+
-      (CB.msg?'<p class="'+(CB.good?'dur':'why')+'" style="margin:6px 0 0">'+esc(CB.msg)+'</p>':'')+'</details>':'')+
+      wSignForm()+'</details>':'')+
     '<p>Ibory is a complete <b>single-player</b> game. Every building, hero, battle and quest works without anyone else.</p>'+
     '<p><b>Multiplayer</b> adds player alliances, invasions and PvP. There is no pay to win in it, and there never will be: the only things ever sold are cosmetics like picture frames.</p>'+
     '<p>It also puts you on the <b>server map</b>: one shared world where your capital sits with every other player\u2019s, shielded on your alliance\u2019s land.</p>'+
@@ -16023,6 +16022,12 @@ function mpIntroSheet(){
     '<div class="upbtns" style="grid-template-columns:1fr 1fr"><button class="btn" data-act="mp-intro" data-v="on">Multiplayer on</button><button class="btn ghost" data-act="mp-intro" data-v="off">Single player only</button></div>';
 }
 var WCB_OPEN=false;
+function wSignForm(){ return '<form id="wcbform" class="wsignf" autocomplete="on"><input id="wcbname" name="username" type="text" maxlength="20" autocomplete="username" aria-label="Username" placeholder="Username" value="'+esc(CB.nameDraft||"")+'">'+
+      '<input id="wcbpass" name="password" type="password" maxlength="64" autocomplete="current-password" aria-label="Password" placeholder="Password">'+
+      '<button class="btn small" type="submit" data-act="cb-welcome"'+(CB.busy?' disabled':'')+'>Sign in and load</button></form>'+
+      (CB.msg?'<p class="'+(CB.good?'dur':'why')+'" style="margin:6px 0 0">'+esc(CB.msg)+'</p>':''); }
+// 0.3.7: the sign-in on its own, for the strip new players see instead of the first-open questions
+function wSignSheet(){ return '<div class="head"><span class="ico">'+ICON.crest+'</span><div><h2>Already playing?</h2><div class="sub">Sign in to load your game on this device</div></div></div>'+wSignForm()+'<button class="closebtn" data-act="close">Close</button>'; }
 document.addEventListener("submit", function(e){ if (e.target && e.target.id==="wcbform") e.preventDefault(); }, true); // Enter in the password box taps the button; the form never reloads the page
 function mpWarnSheet(act){
   return '<div class="head"><span class="ico">'+ICON.crest+'</span><div><h2>Move to the multiplayer boards?</h2><div class="sub">'+esc(MP_ACTS[act]||"This")+' is multiplayer.</div></div></div>'+
@@ -17753,6 +17758,8 @@ function renderSheetCore0(){
     h=meSheet();
   } else if (sheetFor.kind==="mpintro"){
     h=mpIntroSheet();
+  } else if (sheetFor.kind==="wsignin"){
+    h=wSignSheet();
   } else if (sheetFor.kind==="wdleave"){
     h=wdLeaveSheet();
   } else if (sheetFor.kind==="wb"){
@@ -18270,7 +18277,9 @@ document.addEventListener("click",function(e){
   if (WDFS.on && act.slice(0,3)!=="wd-" && a.closest && a.closest("#wdview")) wdFs(false); // 0.2.21: a button that opens something else leaves full screen
   if ((act.slice(0,3)==="wd-" || act.slice(0,3)==="wb-") && wdAct(act, a, e)) return; // 0.2.17: the server map (0.2.37: wb-, its buildings, ruler and diplomacy)
   if (act==="hc-draft"){ var dr=doDraft(+a.dataset.ci, a.dataset.tile); if (dr){ flushFinished(); save(); lastView=""; refresh(); } return; } // 0.2.24; 0.2.26 one picked NPC city
-  if (act==="mp-intro"){ var mpwc=document.getElementById("mpiwc"); S.mpIntro=1; S.mpOn = a.dataset.v==="on"; if (!S.mpOn && mpwc) S.wcOn=!mpwc.checked; save(); closeSheet(); lastView=""; refresh(); renderDock();
+  if (act==="wbar-signin"){ WCB_OPEN=true; openSheet({kind:"wsignin"}); return; }
+  if (act==="wbar-x"){ S.wbarX=1; save(); wbarDraw(); return; }
+  if (act==="mp-intro"){ var mpwc=document.getElementById("mpiwc"); S.mpIntro=1; hit("mode-"+(a.dataset.v==="on"?"mp":"sp")); S.mpOn = a.dataset.v==="on"; if (!S.mpOn && mpwc) S.wcOn=!mpwc.checked; save(); closeSheet(); lastView=""; refresh(); renderDock();
     toastQ(S.mpOn?"Multiplayer is on. You can switch any time in Settings":"Single player it is. You can switch any time in Settings");
     if (mpNeedsGrace()) setTimeout(function(){ openSheet({kind:"mpgrace"}); },400); return; }
   if (act==="mp-set"){ if (S.mpLocked){ toast("This account is locked to single player"); return; } S.mpOn = a.dataset.v==="on"; if (!S.mpOn && S.wdOn) wdLeave(true); if (S.mpOn && !S.wdOn){ WDS.autoAt=0; WDS.at=0; } /* 0.2.21: on again: back on the map within a second */ /* 0.2.17: single player takes your capital off the server map */ if (!S.mpOn) S.cities.forEach(function(c){ c.alAcad=false; c.alBld=0; }); save(); lastSheet=""; renderSheet(); lastView=""; refresh(); renderDock(); if (!S.mpOn && mpNeedsGrace()) openSheet({kind:"mpgrace"}); return; }
@@ -19512,7 +19521,8 @@ setTimeout(function(){ CB.checked=false; cbCheck(); }, 1200); // on open: is the
 setTimeout(cbAuto, 8000); setInterval(function(){ if (!document.hidden) cbAuto(); }, 60000);
 // switching away saves to the cloud (so another device can pick up from here); coming back checks for a newer game
 // no cloud save yet: ask (again after "Not now", every few days); never in test browsers
-setTimeout(function(){ if (LB_URL && !cbOn() && !navigator.webdriver && !(S.cloudAsk && Date.now()<S.cloudAsk) && !sheetFor && !bfOn() && !pvOn()){ S.cloudAsk=Date.now()+DAY; save(); openSheet({kind:"cbask"}); } }, 4000); // closing it without answering asks again tomorrow
+function cbAskMaybe(){ if (LB_URL && !cbOn() && !navigator.webdriver && frReady(FR_CB) && !(S.cloudAsk && Date.now()<S.cloudAsk) && !sheetFor && !bfOn() && !pvOn()){ S.cloudAsk=Date.now()+DAY; save(); openSheet({kind:"cbask"}); } }
+setTimeout(cbAskMaybe, 4000); // closing it without answering asks again tomorrow
 var swCheck=null; // set below when there is a service worker: asks it for a newer build (used when the app comes back to the front)
 if ("serviceWorker" in navigator && location.protocol==="https:" && !/claude\.ai|claudeusercontent/.test(location.hostname)){ navigator.serviceWorker.register("sw.js").catch(function(){});
   // 0.1.235: look for a new build when the app comes back to the front (at most every 10 minutes), and say so once it has been fetched
@@ -19521,7 +19531,27 @@ if ("serviceWorker" in navigator && location.protocol==="https:" && !/claude\.ai
   setInterval(function(){ if (!document.hidden && swCheck) swCheck(); }, 15*60000); setTimeout(function(){ if (swCheck) swCheck(); }, 20000); } // 0.2.137: also look for a new version while the app stays open
 wireDetails(document);
 setInterval(saveIfDirty,5000);
-setTimeout(function(){ if (!S.mpIntro && !sheetFor && !saveLocked) openSheet({kind:"mpintro"}); },1200); // first open: single player or multiplayer
+/* 0.3.7: first open drops new players straight into the game (Cody, after ad visitors bounced off two screens of text). A new save starts in single player
+   with no questions; the popups wait for real play time (S.playMs, counted while the game is on screen): the event intro after 3 minutes, the cloud-save
+   ask after 8, the single player or multiplayer question after 15. Saves that answered before (S.mpIntro) or are already multiplayer keep the old timing. */
+var FR_EV=3*60000, FR_CB=8*60000, FR_MP=15*60000;
+function frNew(){ return !S.mpIntro && !S.mp; }
+function frReady(ms){ return !frNew() || (S.playMs||0)>=ms; }
+function wbarDraw(){ var b=document.getElementById("wbar"); if (!b) return; var on=!!(LB_URL && S && frNew() && !S.wbarX && !cbOn() && (S.playMs||0)<FR_MP);
+  if (!on){ if (!b.hidden){ b.hidden=true; b.innerHTML=""; } return; } if (!b.hidden) return;
+  b.innerHTML='<span class="grow"><b>Welcome to Ibory.</b> Tap a plot to start building.</span><button class="link" data-act="wbar-signin">Already playing? Sign in</button><button class="wbx" data-act="wbar-x" aria-label="Hide">×</button>'; b.hidden=false; }
+setTimeout(function(){ if (!S.mpIntro && !sheetFor && !saveLocked){ if (frNew()){ if (S.mpOn===undefined){ S.mpOn=false; save(); lastView=""; refresh(); renderDock(); } } else openSheet({kind:"mpintro"}); } wbarDraw(); },1200);
+setInterval(function(){ if (!S || document.hidden || saveLocked) return; var was=S.playMs||0; S.playMs=was+5000; miniDirty=true;
+  if (was<5*60000 && S.playMs>=5*60000) hit("play5");
+  if (frNew() && S.playMs>=FR_MP && !sheetFor) openSheet({kind:"mpintro"});
+  else if (frNew() && was<FR_CB && S.playMs>=FR_CB) cbAskMaybe();
+  wbarDraw(); },5000);
+/* 0.3.7: a count of how far new visitors get, for Cody to see where ad clicks drop off. Only an event name, the ad source if the link had one
+   (utm_source, kept from the landing page) and the day: no name, save or device id. Each event counts once per device. */
+function hit(ev){ try { if (!LB_URL || navigator.webdriver) return; var k="ibory-hit-"+ev; if (localStorage.getItem(k)) return; localStorage.setItem(k,"1");
+  var src=(localStorage.getItem("ibory-src")||"").slice(0,24); fetch(LB_URL.replace(/\/$/,"")+"/hit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ev:ev,src:src}),keepalive:true}).catch(function(){}); } catch(e){} }
+(function(){ try { var m=/[?&]utm_source=([\w.-]{1,24})/.exec(location.search); if (m) localStorage.setItem("ibory-src", m[1].toLowerCase()); } catch(e){} })();
+setTimeout(function(){ hit("open"); }, 3000);
 setInterval(function(){ if (sheetFor || saveLocked || !S.mpIntro || mpGraceAsked || !mpNeedsGrace() || !alMine()) return; mpGraceAsked=true; openSheet({kind:"mpgrace"}); },3000);
 setTimeout(function(){ bkSnapshot("auto"); },60000); setInterval(function(){ if (!document.hidden) bkSnapshot("auto"); },120000);
 setInterval(function(){ if (saveLocked && !sheetFor) openSheet({kind:"recover"}); },15000);
