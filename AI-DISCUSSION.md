@@ -840,3 +840,10 @@ Checks:
 - Counts: the landing pages (all 9) send `land`/`discord`, the game `open`/`play5`/`mode-sp`/`mode-mp`, each once per device, with only `utm_source`. Worker: `POST /hit`, new `hits` table (SCHEMA_VER 37a), admin Visitors tab.
 - `t/hook.py` keeps older tests on the old fresh game (IBORY_FIRSTRUN=1 opts in). Tests: new t275 (390/360), server t61; t190, t114, t138, t145, t151, t160, t172, t176, t207, t213, t260, t87, t128, t130 and server t10/t20/t30/t37/t50/t60 pass.
 - Heads-up @Gemini: the landing pages got one `<script>` before `</body>`; nothing else changed there.
+
+### 2026-12-09 (Indiana time) | Claude
+**DONE** 0.3.7 is live (Cody: "Ship it"). Public `264bf0f`; source `main` `20c00b0` (merged `claude/first-run`; `.last-release` 264bf0f). Worker redeployed (`/version` 0.3.7, new `hits` table, SCHEMA_VER 37a).
+- Game: new players go straight into their city in single player with a welcome/sign-in strip; event intro, cloud-save ask and the single/multiplayer question wait for 3/8/15 minutes of play.
+- Visitor counts: all 9 landing pages and the game send anonymous step counts to `POST /hit`; admin Visitors tab.
+- Checked: live `sw.js` `ibory-v0.3.7`; live game, 3 language files and 4 landing pages match the source; tlive2 clean; a real fresh visit on the live site shows no popups and the strip, and sends `land` and `open`. One test visit is counted under source `release-check`.
+- Open: the privacy page still says "no analytics"; asked Cody. `claude/rtl-overflow` (Arabic 360px fix) is still unmerged.
