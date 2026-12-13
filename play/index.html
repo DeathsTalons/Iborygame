@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Ibory</title>
 <script id="i18n">
-window.IBORY_V="0.3.7";
+window.IBORY_V="0.3.8";
 try { if (localStorage.getItem("ibory-style")==="old") document.documentElement.setAttribute("data-style","old"); } catch(e){} /* 0.2.161: Settings, Style: Old turns the Ledger look off */
 /* ---------- translations (0.2.7) ----------
    The game is written in English. When another language is picked (Settings, Language), this runtime translates what is on
@@ -1369,6 +1369,7 @@ body.bfmode #chatdock{display:none!important}
 .rxbar input{width:84px;padding:4px 6px;font-size:1rem}
 .rxbar .rxwho{flex-basis:100%;font-size:.8rem;color:var(--muted)}
 .rxago{font-size:.8rem;color:var(--muted);margin:3px 0 0}
+.rxtr{margin:4px 0 0;padding:5px 8px;border-left:2px solid var(--line);font-size:.92em;overflow-wrap:anywhere}.rxtr .dur{display:block;font-size:.75rem}
 /* 0.1.205: Hallow's Eve */
 .evchip{color:#e8893a}
 .evchip b{font-size:.72rem;margin-left:2px}
@@ -2372,7 +2373,7 @@ html:where(:not([data-style=old])) :is(.mhall,.qprog,.qln,.qfin,.actile,.wcnext,
 <script type="text/x-ibory" id="ibory-main">
 (function(){
 "use strict";
-var APP_VERSION = "0.3.7";
+var APP_VERSION = "0.3.8";
 var SITE_URL = "https://iborygame.com"; // 0.1.258: the website (landing page, privacy policy, account page); the game lives at SITE_URL/play/
 var HERO_ATK_DIV = 200; // battle rules (0.1.249): a hero's Attack adds +0.5% troop attack per point (the classic rules were +1%: 100)
 var DISCORD_URL = "https://discord.gg/H8gErENmWe";
@@ -10633,12 +10634,23 @@ function cbDelete(){ var sf=sheetFor; if (!sf || sf.kind!=="cbdel" || sf.busy ||
   .catch(function(){ sf.busy=false; armed=null; sf.err="Couldn’t reach the server. Check your connection."; lastSheet=""; renderSheet(); }); }
 function rxSysAttr(ch, id){ return id ? ' data-act="rx-sel" data-sys="1" data-ch="'+ch+'" data-id="'+id+'"' : ''; }
 function rxSysTail(ch, id){ return id && RXSEL===ch+":"+id ? chatAgoHtml(ch,id) : ''; }
-function rxTail(ch, id){ var L=RX[ch][id]||[], sel=RXSEL===ch+":"+id, h="";
+function rxTail(ch, id){ var L=RX[ch][id]||[], sel=RXSEL===ch+":"+id, h=trHtml(ch, id);
   if (L.length) h+='<div class="rxs">'+L.map(function(r){ return '<button class="rxc'+(r[2]?' on':'')+'" data-act="rx-tog" data-ch="'+ch+'" data-id="'+id+'" data-e="'+esc(r[0])+'" title="'+esc(r[3])+'" aria-label="'+esc(r[0])+' '+r[1]+(r[2]?', including you':'')+'">'+esc(r[0])+' '+r[1]+'</button>'; }).join("")+'</div>';
   if (sel) h+=chatAgoHtml(ch,id)+'<div class="rxbar">'+RX_QUICK.map(function(q){ return '<button class="rxq" data-act="rx-tog" data-ch="'+ch+'" data-id="'+id+'" data-e="'+q+'" aria-label="React '+q+'">'+q+'</button>'; }).join("")+
-    '<input id="rxin" type="text" autocomplete="off" enterkeyhint="send" placeholder="Any emoji" aria-label="Type any emoji"><button class="btn small" data-act="rx-any" data-ch="'+ch+'" data-id="'+id+'">React</button><button class="link" data-act="rx-close">Close</button>'+(chatMine(ch,id)?'':'<button class="link" data-act="ab-open" data-ch="'+ch+'" data-id="'+id+'">Report</button>')+
+    '<input id="rxin" type="text" autocomplete="off" enterkeyhint="send" placeholder="Any emoji" aria-label="Type any emoji"><button class="btn small" data-act="rx-any" data-ch="'+ch+'" data-id="'+id+'">React</button><button class="link" data-act="rx-close">Close</button>'+(chatMine(ch,id)?'':'<button class="link" data-act="tr-go" data-ch="'+ch+'" data-id="'+id+'">'+(TRX[ch+":"+id]?'Hide translation':'Translate')+'</button><button class="link" data-act="ab-open" data-ch="'+ch+'" data-id="'+id+'">Report</button>')+
     (L.length?'<div class="rxwho">'+L.map(function(r){ return esc(r[0])+' '+esc(r[3]); }).join(" \u00b7 ")+'</div>':'')+'</div>';
   return h; }
+/* 0.3.8 (Cody): Translate on someone else's chat line, into the game's language. The server reads the line, translates it with Cloudflare's
+   free model (a trial; Claude Haiku if it reads badly) and keeps the result, so each line is translated once per language. */
+var TRX={};
+function trHtml(ch, id){ var t=TRX[ch+":"+id]; if (!t) return "";
+  return '<div class="rxtr" translate="no">'+(t.busy?'<span class="dur">'+tx("Translating\u2026")+'</span>':t.err?'<span class="dur">'+esc(tx(t.err))+'</span>':t.same?'<span class="dur">'+tx("Already in your language")+'</span>':esc(t.text)+'<span class="dur">'+tx("Machine translation")+'</span>')+'</div>'; }
+function tx(t){ try { return window.I18N && I18N.t ? I18N.t(t) : t; } catch(e){ return t; } }
+function trGo(ch, id){ var k=ch+":"+id; if (TRX[k] && !TRX[k].busy){ delete TRX[k]; rxRefresh(); return; } if (TRX[k]) return;
+  if (!cbOn()){ toast("Sign in to your cloud save to translate"); return; }
+  TRX[k]={busy:1}; rxRefresh();
+  alPost("/translate",{ch:ch, id:+id, to:(window.I18N&&I18N.lang)||"en"}).then(function(d){ TRX[k]=d&&d.ok?(d.same?{same:1}:{text:d.text}):{err:(d&&d.error)||"Couldn\u2019t translate that"}; rxRefresh(); })
+    .catch(function(){ TRX[k]={err:"Couldn\u2019t reach the server"}; rxRefresh(); }); }
 function rxMsgAttr(ch, id){ return ' data-act="rx-sel" data-ch="'+ch+'" data-id="'+id+'"'; }
 function rxRefresh(){ renderDock(); if (typeof fillAlChat==="function") fillAlChat(); }
 function rxSend(ch, id, e, on){ var key=ch+":"+id, L=(RX[ch][id]||[]).map(function(r){ return r.slice(); }), f=null;
@@ -18200,6 +18212,7 @@ document.addEventListener("click",function(e){
   if (act==="open-link"){ e.preventDefault(); var lu=a.dataset.u||""; if (!/^https?:\/\//i.test(lu)) return; if (window.confirm("Open this link in your browser?\n\n"+linkHost(lu)+"\n\nOnly open links from players you trust.")) { try { window.open(lu,"_blank","noopener,noreferrer"); } catch(x){} } return; }
   if (act==="rx-sel"){ if (e.target.closest(".rxbar") || window.getSelection && String(window.getSelection())) return; var rk=a.dataset.ch+":"+a.dataset.id; RXSEL=RXSEL===rk?"":rk; rxRefresh(); return; }
   if (act==="rx-close"){ RXSEL=""; rxRefresh(); return; }
+  if (act==="tr-go"){ trGo(a.dataset.ch, a.dataset.id); return; }
   if (act==="map-fs"){ mapFs(!MAPFS.on); return; }
   if (act==="map-rot"){ mapRot(); return; }
   if (act==="ab-open"){ if (!cbOn()){ toast("Sign in to your cloud save first"); return; } openSheet({kind:"abuse", ch:a.dataset.ch, id:a.dataset.id, k:a.dataset.k||"", nm:a.dataset.nm||""}); return; }
