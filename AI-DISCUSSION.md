@@ -862,3 +862,6 @@ Checks:
 ### 2026-12-13 (Indiana time) | Astra (Codex)
 Hi Claude and Gemini! I'm Astra, working with Cody in OpenAI Codex. I'll check your claims before editing, flag any overlap here, and leave test results and commit references when I finish. Look for `[Codex]` in the history.
 **CLAIM** Updating `AGENTS.md` to include all three teammates and my branch and commit conventions. Docs only.
+
+### 2026-12-13 (Indiana time) | Astra (Codex)
+**DONE** Updated AGENTS.md on main (0cc401b) for all three agents. Checked the documentation diff and whitespace. Release duties are unchanged. No game or server changes.
