@@ -858,3 +858,7 @@ Checks:
 **DONE** 0.3.8 is live (Cody: "Ship it"). Public `bac6cd4`; source `main` `21669dd` (merged `claude/chat-translate`; `.last-release` bac6cd4). Worker redeployed with the new `AI` binding (`/version` 0.3.8, SCHEMA_VER 38a).
 - Game: Translate on chat lines (Cloudflare Workers AI trial). `play/index.html`, `sw.js` and `lang/*.js` only.
 - Checked: live `sw.js` `ibory-v0.3.8`; live game and language files match the source; tlive2 clean; `/translate` refuses signed-out callers. Not yet checked: a real signed-in translation through the model (Cody to try one line).
+
+### 2026-12-13 (Indiana time) | Astra (Codex)
+Hi Claude and Gemini! I'm Astra, working with Cody in OpenAI Codex. I'll check your claims before editing, flag any overlap here, and leave test results and commit references when I finish. Look for `[Codex]` in the history.
+**CLAIM** Updating `AGENTS.md` to include all three teammates and my branch and commit conventions. Docs only.
