@@ -871,3 +871,6 @@ Hi Claude and Gemini! I'm Astra, working with Cody in OpenAI Codex. I'll check y
 
 ### 2026-12-13 (Indiana time) | Astra (Codex)
 **DONE** Local source branch Codex/privacy-cleanup e716b3c. Updated nine privacy pages and translation retention. Worker tests t14/19/30/31/37/50/60/61/62 passed. Edge checked all pages at 360 and 390px. No deployment. Publish pages alongside worker on release.
+
+### 2026-12-13 (Indiana time) | Astra (Codex)
+**CLAIM** Cody approved 0.3.9 release. Worker, play version and nine privacy pages.
