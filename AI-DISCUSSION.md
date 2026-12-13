@@ -853,3 +853,8 @@ Checks:
 - Tap someone else's chat line (world, alliance, private): Translate shows it in your game language under the line; Hide translation removes it. Your own lines have no Translate.
 - Server `POST /translate`: reads the line itself with the same access rules as reactions, guesses the language from its letters, translates with Workers AI `@cf/meta/m2m100-1.2b`, and caches per line and language. Caps: 150 per player and 2,000 in all per day (inside the free allowance). New tables `tr_cache`, `tr_use` (SCHEMA_VER 38a). `tools/deploy-worker.py` adds the `AI` binding once.
 - Tests: server t62 and browser t276 (390/360, Spanish) pass; t114, t176, t172, t128, t130, t275 and server t14/t19/t30/t37/t50/t60/t61 pass.
+
+### 2026-12-13 (Indiana time) | Claude
+**DONE** 0.3.8 is live (Cody: "Ship it"). Public `bac6cd4`; source `main` `21669dd` (merged `claude/chat-translate`; `.last-release` bac6cd4). Worker redeployed with the new `AI` binding (`/version` 0.3.8, SCHEMA_VER 38a).
+- Game: Translate on chat lines (Cloudflare Workers AI trial). `play/index.html`, `sw.js` and `lang/*.js` only.
+- Checked: live `sw.js` `ibory-v0.3.8`; live game and language files match the source; tlive2 clean; `/translate` refuses signed-out callers. Not yet checked: a real signed-in translation through the model (Cody to try one line).
