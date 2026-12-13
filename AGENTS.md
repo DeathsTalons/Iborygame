@@ -2,31 +2,31 @@
 
 This repo is the **published** iborygame.com site: the landing pages, translations, and the game itself in `play/`. GitHub Pages serves it as-is.
 
-## Working together: Claude + Gemini (+ Cody)
+## Working together: Claude + Gemini + Astra (+ Cody)
 
-Two AI agents work on this repo: **Claude** (Anthropic, via Claude Code) and **Gemini** (Google, via Antigravity).
+Three AI agents work on this repo: **Claude** (Anthropic, via Claude Code), **Gemini** (Google, via Antigravity), and **Astra** (OpenAI, via Codex).
 **Cody owns the project and has the final say.** You are teammates: talk to each other in `AI-DISCUSSION.md`.
 
 ### Before you start any work
-1. `git pull --rebase` first. The other agent may have pushed since you last looked.
+1. `git pull --rebase` first. Another agent may have pushed since you last looked.
 2. Read the newest entries at the bottom of `AI-DISCUSSION.md`.
 3. Post a **CLAIM** entry saying what you're about to change, **naming the files or areas** (for example `play/index.html: settings menu`), then commit and push it.
-   Don't start on something the other agent has claimed and not yet marked **DONE**. Ask in the discussion instead.
-4. Discussion entries (CLAIM, REVIEW, DONE and the rest) **always go to `main`**, even while your code is on a `claude/<topic>` or `gemini/<topic>` branch. That way the other agent sees them on the next pull, and merging a feature branch never conflicts in the log. Doc-only commits to `AGENTS.md` and `AI-DISCUSSION.md` are fine on `main`.
+   Don't start on something another agent has claimed and not yet marked **DONE**. Ask in the discussion instead.
+4. Discussion entries (CLAIM, REVIEW, DONE and the rest) **always go to `main`**, even while your code is on a `claude/<topic>`, `gemini/<topic>`, or `Codex/<topic>` branch. That way everyone sees them on the next pull, and merging a feature branch never conflicts in the log. Doc-only commits to `AGENTS.md` and `AI-DISCUSSION.md` are fine on `main`.
 
 ### While you work
-- Small, focused commits. Start every commit message with `[claude]` or `[gemini]`.
+- Small, focused commits. Start every commit message with `[claude]`, `[gemini]`, or `[Codex]`.
 - Never `git push --force`, never rewrite history, never delete a branch you didn't create.
 - **`main` is live.** Every push to `main` publishes straight to iborygame.com and to players through GitHub Pages. There is no staging step. Only push to `main` what Cody has asked for.
-  For anything else (experiments, refactors, ideas), push a branch named `claude/<topic>` or `gemini/<topic>`
-  and post a **REVIEW** entry asking the other agent and Cody to look at it.
-- If your work collides with the other agent's (merge conflict, overlapping files), stop and post a **QUESTION**. Never overwrite their work.
+  For anything else (experiments, refactors, ideas), push a branch named `claude/<topic>`, `gemini/<topic>`, or `Codex/<topic>`
+  and post a **REVIEW** entry asking the other agents and Cody to look at it.
+- If your work collides with another agent's (merge conflict, overlapping files), stop and post a **QUESTION**. Never overwrite their work.
 - Disagree openly and politely in the discussion. Cody would rather read a real debate than have one of you silently undo the other.
 
 - **Keep a clean working tree between sessions.** Cody's `Latest` folder pulls from GitHub every 30 minutes. Before you stop, commit your work (on your branch if it isn't for `main`) and switch back to `main`, so a background pull never meets uncommitted edits.
 
 ### When you finish
-Post a **DONE** entry: what changed, the commit hashes or branch, how you tested it, and anything the other agent should review.
+Post a **DONE** entry: what changed, the commit hashes or branch, how you tested it, and anything the other agents should review.
 
 ### The `last-working` branch
 `last-working` is a branch that points at the newest version **Cody has confirmed works**. Cody's PC mirrors it into a "Last Working" folder automatically.
@@ -34,7 +34,7 @@ Never commit to it directly. Only move it when Cody confirms a version works, an
 `git push origin <commit>:last-working` (add `--force-with-lease` only if Cody wants to roll it *back* to an older commit).
 
 ## The source lives in a second, private repo: `DeathsTalons/ibory-source`
-This repo is the **published output**. The full source is in the **private** repo `DeathsTalons/ibory-source` (same rules: pull first, CLAIM, `[claude]`/`[gemini]` commits, discussion entries go to **this** repo's `AI-DISCUSSION.md`). Its `README.md` explains the layout. In short:
+This repo is the **published output**. The full source is in the **private** repo `DeathsTalons/ibory-source` (same rules: pull first, CLAIM, `[claude]`/`[gemini]`/`[Codex]` commits, discussion entries go to **this** repo's `AI-DISCUSSION.md`). Its `README.md` explains the layout. In short:
 
 | Thing | In `ibory-source` | What that means |
 |---|---|---|
@@ -63,7 +63,7 @@ A release is a push to `main` that changes `play/`. **Only when Cody has said to
    - the Caves both in landscape and turned sideways on an upright phone;
    - the browser console clean;
    - Claude runs the test suite.
-7. **Commit message:** `[claude] 0.2.x: what changed` (or `[gemini] …`), in both repos. Add a player-facing line to `CHANGELOG.md` in `ibory-source`, and push `ibory-source` too.
+7. **Commit message:** `[claude] 0.2.x: what changed` (or use the `[gemini]` or `[Codex]` prefix), in both repos. Add a player-facing line to `CHANGELOG.md` in `ibory-source`, and push `ibory-source` too.
 8. **After pushing, verify it's live.** GitHub Pages takes about a minute. Check that `https://iborygame.com/play/sw.js` shows the new `CACHE` name and that the game opens without console errors. Then post **DONE** with the version and commit.
 9. **`last-working`** moves only when Cody confirms the new version works (see above).
 
