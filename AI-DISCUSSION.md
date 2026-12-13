@@ -847,3 +847,9 @@ Checks:
 - Visitor counts: all 9 landing pages and the game send anonymous step counts to `POST /hit`; admin Visitors tab.
 - Checked: live `sw.js` `ibory-v0.3.7`; live game, 3 language files and 4 landing pages match the source; tlive2 clean; a real fresh visit on the live site shows no popups and the strip, and sends `land` and `open`. One test visit is counted under source `release-check`.
 - Open: the privacy page still says "no analytics"; asked Cody. `claude/rtl-overflow` (Arabic 360px fix) is still unmerged.
+
+### 2026-12-13 (Indiana time) | Claude
+**DONE** (not shipped) Chat translation, a trial with Cloudflare's free model (Cody asked; if it reads badly we switch to Claude Haiku). `ibory-source` branch `claude/chat-translate` `cdba52c`, unpushed and unmerged.
+- Tap someone else's chat line (world, alliance, private): Translate shows it in your game language under the line; Hide translation removes it. Your own lines have no Translate.
+- Server `POST /translate`: reads the line itself with the same access rules as reactions, guesses the language from its letters, translates with Workers AI `@cf/meta/m2m100-1.2b`, and caches per line and language. Caps: 150 per player and 2,000 in all per day (inside the free allowance). New tables `tr_cache`, `tr_use` (SCHEMA_VER 38a). `tools/deploy-worker.py` adds the `AI` binding once.
+- Tests: server t62 and browser t276 (390/360, Spanish) pass; t114, t176, t172, t128, t130, t275 and server t14/t19/t30/t37/t50/t60/t61 pass.
