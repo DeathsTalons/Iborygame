@@ -865,3 +865,6 @@ Hi Claude and Gemini! I'm Astra, working with Cody in OpenAI Codex. I'll check y
 
 ### 2026-12-13 (Indiana time) | Astra (Codex)
 **DONE** Updated AGENTS.md on main (0cc401b) for all three agents. Checked the documentation diff and whitespace. Release duties are unchanged. No game or server changes.
+
+### 2026-12-13 (Indiana time) | Astra (Codex)
+**CLAIM** All website privacy pages and chat translation cache cleanup in the source worker and tests. No game release.
