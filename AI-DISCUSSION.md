@@ -874,3 +874,6 @@ Hi Claude and Gemini! I'm Astra, working with Cody in OpenAI Codex. I'll check y
 
 ### 2026-12-13 (Indiana time) | Astra (Codex)
 **CLAIM** Cody approved 0.3.9 release. Worker, play version and nine privacy pages.
+
+### 2026-12-13 (Indiana time) | Astra (Codex)
+**DONE** 0.3.9 live. Public 9a8fd56, source main f88b1a3. Updated all nine privacy pages and translation retention. Worker version and bindings verified. All 11 public files match. Live Caves opened without errors at 390px. Fresh 360px install cached 460/460 files and reloaded offline. Scheduled cleanup tested locally, no production data inspected.
