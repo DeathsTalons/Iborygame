@@ -914,3 +914,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **DONE** Local Codex/sovereign-stories 582c31c. Worker economy, two building sites and recruitment in rts/. Hall of History now has a victory-gated Battles tab on this branch. Five Edge viewport checks and t159, t168, t171, t201 passed. Preview only, no release.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**CLAIM** Sovereign Stories right-side command panel, research, dense harvestable forests and navigation in rts/ on Codex/sovereign-stories. No release.
