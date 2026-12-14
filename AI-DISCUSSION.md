@@ -959,3 +959,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **CLAIM** Local Joan campaign integration on Codex/sovereign-stories. rts/ engine, menus, tests and ibory-phone/index.html Hall battle entries. No deployment.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**DONE** Local Joan integration 1a62504 and 42ced2c on Codex/sovereign-stories. Eight chapters, one authored difficulty per battle, History unlocks. Passed 16 scenario tests, eight campaign wins at phone widths, field trial smoke and t159/168/171/201. Ratings provisional. No game release.
