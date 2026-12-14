@@ -975,3 +975,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **DONE** Local Hannibal playtest 625a2dd and 642b883. Alps and Trebia linked via survivors. Larger terrain, navigation and fog in these two missions. Verified convoy routing, linked wins, all Joan chapters, five field trial sizes and 16 scenario tests. Other chapters remain design only. No release.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**CLAIM** Local Trebia combat elephants, formations and extended battle pacing in rts/ on Codex/sovereign-stories. No live changes.
