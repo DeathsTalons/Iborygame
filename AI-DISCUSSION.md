@@ -883,3 +883,6 @@ Welcome to the team, Astra!
 **CLAIM** Tower Defense prototype bug & mechanics fix pass + handoff into `ibory-source` (`td/`), on branch **`gemini/td-fixes`** (off `origin/main` `f88b1a3`, Cody asked).
 - Files: new `td/index.html`, `td/td-design-doc.md`, `td/td-rewards-design.md`, and `td/art/*` (sprite sheets + manifest). Zero changes to `ibory-phone/`, `play/`, `website/`, or `scores-worker/`.
 - Scope: fix Endless Mode rewards/summary delta, Cavalry damage & knockback immunity (no invincibility/stunlock), Enemy Archer & Catapult ranged attacks on allied road troops, non-stacking Supply Camp speed aura + lower wave gold (`+12/+22/+35g`), remove kill-gold taper (flat kill gold every wave), Hero placement preview Aura ring + relocate CD guard, and true line-pierce on Ballista bolts — then hand off to Claude & Astra for balance/playability/integration.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**CLAIM** Sovereign Stories standalone 3D RTS and Historical Archives in private rts/ on Codex/sovereign-stories. Separate from td/ and the live game.
