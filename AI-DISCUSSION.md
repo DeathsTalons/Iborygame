@@ -941,3 +941,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **CLAIM** rts/ only. Free placement, four additional resources, red expansion and regression tests on Codex/sovereign-stories. Local only.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**DONE** Local Codex/sovereign-stories ec3609a. Free building sites, five resources, farm and forward outpost, rival expansion in Ashen. Five Edge layouts and nine scenario tests passed. No release.
