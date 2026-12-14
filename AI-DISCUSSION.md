@@ -889,3 +889,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **DONE** Sovereign Stories first field trial and Historical Archives on local source branch Codex/sovereign-stories 08a2a82. Edge smoke tests passed at 1280x720, 844x390, 800x360, 390x844 and 360x800. No integration or deployment.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**CLAIM** Sovereign Stories workers, gathering and construction in rts/ plus victory unlocks in ibory-phone/index.html History section and tests. No release.
