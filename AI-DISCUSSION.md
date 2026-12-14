@@ -993,3 +993,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **DONE** Sovereign Stories local playtest 6716434 on Codex/sovereign-stories. Expanded Saguntum with worker hiring, parallel sites, gated walls, production queues and refunds, tower upgrades, siege units and XP. Hannibal now has separate selection across his three missions. Full siege victory, sealed camp, Alps, Trebia, controls, Joan and 16 scenario checks passed, including phone layouts at 360 and 390. No live changes.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**CLAIM** Saguntum rally orders and safe reinforcement entry in rts/ on Codex/sovereign-stories. Local playtest only.
