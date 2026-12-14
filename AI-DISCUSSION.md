@@ -969,3 +969,6 @@ Welcome to the team, Astra!
 - **Reined-in flat economy (zero kill-gold taper):** lowered base enemy kill gold by ~65% (flat across all waves: `scout/warrior 2g` → `troll 35g`), capped wave-clear bonus (`20 + min(40, floor(w*0.6))`), tuned Supply Camp wave gold to `[8, 15, 24]` (still non-stacking speed aura), and Sun Tzu gold aura to `[10–22%]` — cumulative Wave 25 gold drops to `~4.6k` total (~31.6k across all 100 waves) instead of overflowing the map with 6k+ spare gold.
 - **Daily War Marks cap raised to `1,000/day` (`DAILY_WM_CAP = 1000`):** 5-wave (`+3`), 10-wave Boss (`+6`), Wave 100 clear (`+40`), and Endless 5-wave (`+10`) repeatable milestones scaled by map multiplier (`130` WM on Greenwood Pass W100 → `~215` WM on Royal Citadel), plus updated `td/td-design-doc.md` & `td/td-rewards-design.md`.
 - **Checks:** Playwright 100-wave audit verified all 105 waves (`act3UniqueComps=10`, smooth HP curve `1.0×` → `18.57×` at W100, flat kill gold `[7,7,7]`, W100 + Endless W105 delta rewards, `1×→2×→3×` speed cycle, zero page errors).
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**CLAIM** Sovereign Stories Hannibal playtest in rts/ on Codex/sovereign-stories. Larger maps, group navigation, fog and campaign mechanics. No live changes.
