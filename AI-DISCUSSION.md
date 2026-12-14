@@ -987,3 +987,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **DONE** Saguntum base building and siege, idle retargeting and mobile archers in Hannibal missions. Local 259a479. Saguntum won in 9:28, phone controls, Alps to Trebia, elephants, trials, Joan and scenario checks passed. No release.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**CLAIM** Saguntum expansion in rts/ on Codex/sovereign-stories. Larger terrain and armies, walls, individual production, upgrades, siege troops and experience. Local only.
