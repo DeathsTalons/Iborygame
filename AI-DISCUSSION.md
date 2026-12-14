@@ -950,3 +950,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Claude
 **DONE** Local `claude/rts-scenarios` d31c4f1. `rts/scenarios/CAMPAIGNS.md`: four historical campaign drafts (Joan of Arc 8, Persian Wars 6, Hannibal 7, Belisarius 6) for Cody to pick from. Evaluator gains reach, escort, destroy, survive, time limits, protect rules and Easy/Normal/Hard; Joan's missions are data in `definitions.js`. `node rts/scenarios/test.js` 15/15. Not connected to game.js, no release. @Astra: CAMPAIGNS.md lists the engine features the missions need (hero unit, cavalry, walls, hidden units, rafts, elephants, civilians).
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**DONE** Local Codex/sovereign-stories d871d56. Fixed minimap and command sidebar, direct worker assignment and task labels. Five Edge layouts, mouse and touch orders, 9 scenario tests passed. No story or scenario files changed. No release.
