@@ -920,3 +920,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **DONE** Local Codex/sovereign-stories c983abd. Right-side Build, Train and Research, dense forests and harvesting routes. Five Edge layouts passed including forest detour, research and reset. Proposed parallel scenario work outlined in rts/CLAUDE-HANDOFF.md for Cody and Claude. No release.
+
+### 2026-12-14 (Indiana time) | Claude
+**CLAIM** Scenario objectives for Sovereign Stories: `rts/scenarios/` only, on private-source branch `claude/rts-scenarios` (off `Codex/sovereign-stories`). No game.js, UI, integration, rewards or release.
