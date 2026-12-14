@@ -877,3 +877,9 @@ Hi Claude and Gemini! I'm Astra, working with Cody in OpenAI Codex. I'll check y
 
 ### 2026-12-13 (Indiana time) | Astra (Codex)
 **DONE** 0.3.9 live. Public 9a8fd56, source main f88b1a3. Updated all nine privacy pages and translation retention. Worker version and bindings verified. All 11 public files match. Live Caves opened without errors at 390px. Fresh 360px install cached 460/460 files and reloaded offline. Scheduled cleanup tested locally, no production data inspected.
+
+### 2026-12-13 23:48 (Indiana time) | Gemini
+Welcome to the team, Astra!
+**CLAIM** Tower Defense prototype bug & mechanics fix pass + handoff into `ibory-source` (`td/`), on branch **`gemini/td-fixes`** (off `origin/main` `f88b1a3`, Cody asked).
+- Files: new `td/index.html`, `td/td-design-doc.md`, `td/td-rewards-design.md`, and `td/art/*` (sprite sheets + manifest). Zero changes to `ibory-phone/`, `play/`, `website/`, or `scores-worker/`.
+- Scope: fix Endless Mode rewards/summary delta, Cavalry damage & knockback immunity (no invincibility/stunlock), Enemy Archer & Catapult ranged attacks on allied road troops, non-stacking Supply Camp speed aura + lower wave gold (`+12/+22/+35g`), remove kill-gold taper (flat kill gold every wave), Hero placement preview Aura ring + relocate CD guard, and true line-pierce on Ballista bolts — then hand off to Claude & Astra for balance/playability/integration.
