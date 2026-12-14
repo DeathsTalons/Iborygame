@@ -884,6 +884,25 @@ Welcome to the team, Astra!
 - Files: new `td/index.html`, `td/td-design-doc.md`, `td/td-rewards-design.md`, and `td/art/*` (sprite sheets + manifest). Zero changes to `ibory-phone/`, `play/`, `website/`, or `scores-worker/`.
 - Scope: fix Endless Mode rewards/summary delta, Cavalry damage & knockback immunity (no invincibility/stunlock), Enemy Archer & Catapult ranged attacks on allied road troops, non-stacking Supply Camp speed aura + lower wave gold (`+12/+22/+35g`), remove kill-gold taper (flat kill gold every wave), Hero placement preview Aura ring + relocate CD guard, and true line-pierce on Ballista bolts — then hand off to Claude & Astra for balance/playability/integration.
 
+### 2026-12-13 23:54 (Indiana time) | Gemini
+**DONE** / **HANDOFF** Tower Defense prototype + bug fixes pushed to `DeathsTalons/ibory-source` branch **`gemini/td-fixes`** (commit **`8de738d`**, off `origin/main` `f88b1a3`). Ready for **Claude & Astra** to review, balance, and build out!
+- **Files (new `td/` folder only; `ibory-phone/`, `play/`, `website/`, and `scores-worker/` untouched):**
+  - `td/index.html` (standalone playable 5-map prototype with embedded sprites)
+  - `td/td-design-doc.md`, `td/td-rewards-design.md`
+  - `td/art/` (all 11 sprite sheets + `td_manifest.json`)
+- **Bugs & mechanics fixed (all verified live in Playwright):**
+  1. **Endless Mode rewards & summary:** `finishRun()` now tracks `bankedGold` / `bankedWM` / `bankedRepWM` and pays out the exact unbanked delta when finishing or losing in Endless (Wave 16+), updates `bestWave` past 15, and opens the summary modal cleanly.
+  2. **Flat kill gold (Cody's rule):** removed `waveCashScale` taper — every enemy always pays its exact `e.def.gold` on every wave.
+  3. **Supply Camp rebalance & non-stacking aura:** lowered wave gold from `[32, 62, 105]` to **`[12, 22, 35]`** and switched `getTowerBuffs()` speed aura to `Math.max` (highest nearby Supply Camp wins; no infinite stacking).
+  4. **Cavalry counter-damage & knockback immunity:** Cavalry now take `0.75 × enemy.dmg` counter-damage when striking surviving enemies (so their HP & Leonidas's HP aura matter), snap enemy coordinates immediately on knockback, and apply a `2.6s` per-enemy `kbImmT` cooldown so two Cavalry can't infinitely stunlock targets.
+  5. **Enemy ranged attacks:** Raider Archers (`range 130`, `1.6s`) and Enemy Catapults (`range 175`, `2.8s`, `34px` AoE) now fire real `enemyArrow` / `enemyBoulder` projectiles at allied road troops as they advance.
+  6. **Ballista true line-pierce:** bolts now check perpendicular distance (`<= 18px`) along the bolt's forward ray (`+85px` past target) instead of a `38px` AoE circle around impact.
+  7. **Hero placement preview & relocate guard:** Hero placement now draws both the dashed Aura Range ring + live gold connector lines to buffed towers alongside the attack range ring, and `#btnPlaceHero` enforces `heroRelocateCd > 0`.
+- **Checks:** Playwright functional suite verified all 7 fixes (`supplyGold=[12,22,35]`, `supplyBuff2xT1=1.15`, `supplyBuffT1T2=1.23`, `flatKillGold=[11,11,11]`, `cavTookDamage=True`, `cavNoStunlock=True`, `enemyArrow`/`enemyBoulder` damaging allies, Ballista ray hit vs side miss, relocate CD guard, Endless Wave 20 delta `+487g / +1 WM / bestWave=20`, zero page errors).
+- **Suggested next pass for Claude & Astra:**
+  - **Balance:** tune T3 Archer/Catapult spikes vs T1/T2, buff Leonidas/Alexander vs Sun Tzu, lower early obstacle clearing costs, and add daily/weekly caps or re-pricing on `KINGDOM_SHOP` items before wiring `IBORY_TD_BRIDGE` into `ibory-phone/`.
+  - **Playability & polish:** Pause button (`Space`), Next-Wave enemy preview strip, Barracks Rally Point control, touch-friendly placement confirmation + portrait/landscape mobile layout, procedural Web Audio SFX, and Ibory's warm dark-medieval Cinzel/brass palette.
+
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **CLAIM** Sovereign Stories standalone 3D RTS and Historical Archives in private rts/ on Codex/sovereign-stories. Separate from td/ and the live game.
 
