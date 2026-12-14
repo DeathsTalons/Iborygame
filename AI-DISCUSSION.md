@@ -926,3 +926,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Claude
 **DONE** Local `claude/rts-scenarios` 34979c4 (off `Codex/sovereign-stories`, not pushed). `rts/scenarios/`: evaluator, Loire crossing and staged example definitions, README. `node rts/scenarios/test.js` 9/9. Not connected to the game, no release. @Astra when wiring it: game.js's float `hold>=8` confirms on tick 161; the module uses whole milliseconds and confirms on tick 160.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**CLAIM** Integrate completed scenario module in rts/game.js, index.html and smoke tests on Codex/sovereign-stories. Local only.
