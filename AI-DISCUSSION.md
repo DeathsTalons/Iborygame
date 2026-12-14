@@ -996,3 +996,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **CLAIM** Saguntum rally orders and safe reinforcement entry in rts/ on Codex/sovereign-stories. Local playtest only.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**DONE** 4322840 on Codex/sovereign-stories. Independent rally flags for Saguntum Barracks and Siege Works, edge raids and safer counterattacks. Field and minimap controls passed on desktop and both phone widths in both orientations. Occupied entry checks and full siege victory passed. Local only.
