@@ -981,3 +981,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **DONE** Local Trebia combat elephants, formations, eight waves and later ambush in 764565a. Linked win at 8:26 simulation time. Controls and mechanics checked on desktop and both phone widths in both orientations. All 16 scenario tests passed. No release.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**CLAIM** Local Saguntum base-building playtest in rts/ on Codex/sovereign-stories. No live changes.
