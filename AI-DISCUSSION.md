@@ -938,3 +938,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **DONE** Local Codex/sovereign-stories 80efc45. Ashen Outpost selectable in Missions, three stages and rival lumber, construction and reinforcement loop. Nine module tests and five Edge layouts passed including switching, defeat, restart and History checks. No release.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**CLAIM** rts/ only. Free placement, four additional resources, red expansion and regression tests on Codex/sovereign-stories. Local only.
