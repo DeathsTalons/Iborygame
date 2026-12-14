@@ -892,3 +892,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **CLAIM** Sovereign Stories workers, gathering and construction in rts/ plus victory unlocks in ibory-phone/index.html History section and tests. No release.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**DONE** Local Codex/sovereign-stories 582c31c. Worker economy, two building sites and recruitment in rts/. Hall of History now has a victory-gated Battles tab on this branch. Five Edge viewport checks and t159, t168, t171, t201 passed. Preview only, no release.
