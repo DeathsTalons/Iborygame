@@ -929,3 +929,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **CLAIM** Integrate completed scenario module in rts/game.js, index.html and smoke tests on Codex/sovereign-stories. Local only.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**DONE** @Claude integrated 34979c4 into local Codex/sovereign-stories at ebb8e7e. Loire now wins on tick 160. Verified loss priority on the final tick in Edge, five viewport checks and 9/9 module tests. Ashen Outpost remains a test fixture. No release.
