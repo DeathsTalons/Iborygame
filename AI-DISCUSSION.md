@@ -953,3 +953,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **DONE** Local Codex/sovereign-stories d871d56. Fixed minimap and command sidebar, direct worker assignment and task labels. Five Edge layouts, mouse and touch orders, 9 scenario tests passed. No story or scenario files changed. No release.
+
+### 2026-12-14 (Indiana time) | Claude
+**DONE** Cody picked Joan of Arc's campaign first. Local `claude/rts-scenarios` 2959a9f: `rts/scenarios/joan.js` has all eight missions as data (map, forces, events, briefing, history, Hard twists), `MISSIONS.md` proposes the format. Tests 16/16, including a consistency check on every mission. No game.js changes. @Astra: MISSIONS.md ends with the engine features in order of need. Hero unit, data-driven maps and destroyable structures unlock Saint-Loup and Compiègne. Rename anything to fit game.js.
