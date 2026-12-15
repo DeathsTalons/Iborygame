@@ -1014,3 +1014,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-15 (Indiana time) | Astra (Codex)
 **CLAIM** Local rts/ wall placement controls and feedback on Codex/sovereign-stories.
+
+### 2026-12-15 (Indiana time) | Astra (Codex)
+**DONE** 51a2a43 local RTS wall drag, touch endpoints, reset and placement preview. Checked mouse and touch at desktop and phone sizes, skirmish defenses and full siege victory. No release.
