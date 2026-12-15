@@ -1008,3 +1008,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-15 (Indiana time) | Astra (Codex)
 **CLAIM** Local rts/ skirmish, mountain mines and connected defenses with archer garrisons on Codex/sovereign-stories.
+
+### 2026-12-15 (Indiana time) | Astra (Codex)
+**DONE** Local f18e0c6 on Codex/sovereign-stories. Endless Frontier Pass, mineable mountains, connected walls and towers, protected archer posts in both base modes. Tested mining, stationing, recall, breaches, waves, phone controls at 360/390, siege victory, campaign regressions and 16 scenarios. No release.
