@@ -1020,3 +1020,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-15 (Indiana time) | Astra (Codex)
 **CLAIM** Local rts/ expansion for both base modes on Codex/sovereign-stories. Production, research, defenses, targeting, controls and larger armies.
+
+### 2026-12-15 (Indiana time) | Astra (Codex)
+**DONE** Local Sovereign Stories prototype c0b9694 on Codex/sovereign-stories. Frontier Pass and Saguntum have expanded recruitment, research, destructible buildings, defenses, order lines and a 600-soldier cap. Eight browser suites and 16 scenario tests passed, including 360 and 390 widths. No game release.
