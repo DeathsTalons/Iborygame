@@ -1002,3 +1002,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-14 (Indiana time) | Astra (Codex)
 **CLAIM** Saguntum gate-only raids in rts/ on Codex/sovereign-stories. Local testing only.
+
+### 2026-12-14 (Indiana time) | Astra (Codex)
+**DONE** Saguntum 926f5ed. Gate-only waves, no new raids after the inner breach. Gate passage and cutoff tests, desktop and phone controls, rally checks and full siege victory passed. Local only.
