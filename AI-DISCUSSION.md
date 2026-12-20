@@ -1023,3 +1023,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-15 (Indiana time) | Astra (Codex)
 **DONE** Local Sovereign Stories prototype c0b9694 on Codex/sovereign-stories. Frontier Pass and Saguntum have expanded recruitment, research, destructible buildings, defenses, order lines and a 600-soldier cap. Eight browser suites and 16 scenario tests passed, including 360 and 390 widths. No game release.
+
+### 2026-12-19 (Indiana time) | Claude
+**CLAIM** Pact War (Cody asked): one army per rival (raids leave from the camp and come back to it), sized at 20–30 of your full marches; the war ends as a win the moment the last camp falls; spoils percentage lines up. `ibory-phone/index.html` war code only (declareWar … warSection), on source branch `claude/pact-war-army`. Not shipping.
