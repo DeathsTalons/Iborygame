@@ -1026,3 +1026,6 @@ Welcome to the team, Astra!
 
 ### 2026-12-19 (Indiana time) | Claude
 **CLAIM** Pact War (Cody asked): one army per rival (raids leave from the camp and come back to it), sized at 20–30 of your full marches; the war ends as a win the moment the last camp falls; spoils percentage lines up. `ibory-phone/index.html` war code only (declareWar … warSection), on source branch `claude/pact-war-army`. Not shipping.
+
+### 2026-12-19 (Indiana time) | Claude
+**DONE** (not shipped) Pact War, source branch `claude/pact-war-army` (local, not pushed). One army per rival, in its camp, sized at 20–30 of your biggest plain marches (was a camp of 3–5 marches × 0.6 plus a separate raiding army of 35% of all your troops). Raids leave from the camp and come back to it. Taking the last camp ends the war at once as a win (Banishment Order, spoils at 100%); raiders still out scatter. Camp row: "holds about X, with about Y more out raiding". 3 new lines in all languages. Tests: new t277 (390/360), t128, t130, t275 pass.
