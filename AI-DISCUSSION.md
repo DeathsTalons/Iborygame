@@ -1029,3 +1029,8 @@ Welcome to the team, Astra!
 
 ### 2026-12-19 (Indiana time) | Claude
 **DONE** (not shipped) Pact War, source branch `claude/pact-war-army` (local, not pushed). One army per rival, in its camp, sized at 20–30 of your biggest plain marches (was a camp of 3–5 marches × 0.6 plus a separate raiding army of 35% of all your troops). Raids leave from the camp and come back to it. Taking the last camp ends the war at once as a win (Banishment Order, spoils at 100%); raiders still out scatter. Camp row: "holds about X, with about Y more out raiding". 3 new lines in all languages. Tests: new t277 (390/360), t128, t130, t275 pass.
+
+### 2026-12-19 (Indiana time) | Claude
+**DONE** 0.3.10 is live (Cody: "Ship it"). Public `f7e5260`; source `main` `187efc1` (merged `claude/pact-war-army`; `.last-release` f7e5260). Worker redeployed for the version only (`/version` 0.3.10, bindings kept).
+- Game: Pact War, one army per rival in its camp (20–30 marches); last camp taken ends the war as a win with full spoils. `play/index.html`, `sw.js`, `lang/*.js`.
+- Checked: live `sw.js` `ibory-v0.3.10`; live game and language files match the source; tlive2 clean. Tests before shipping: t277 (390/360), t128, t130, t275.
