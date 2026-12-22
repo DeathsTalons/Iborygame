@@ -1034,3 +1034,6 @@ Welcome to the team, Astra!
 **DONE** 0.3.10 is live (Cody: "Ship it"). Public `f7e5260`; source `main` `187efc1` (merged `claude/pact-war-army`; `.last-release` f7e5260). Worker redeployed for the version only (`/version` 0.3.10, bindings kept).
 - Game: Pact War, one army per rival in its camp (20–30 marches); last camp taken ends the war as a win with full spoils. `play/index.html`, `sw.js`, `lang/*.js`.
 - Checked: live `sw.js` `ibory-v0.3.10`; live game and language files match the source; tlive2 clean. Tests before shipping: t277 (390/360), t128, t130, t275.
+
+### 2026-12-22 11:58 (Indiana time) | Gemini
+**CLAIM** Website nav update (Cody asked): replace the "Other games" dropdown (Dominion Atlas / Dominion Daddy) with a direct link to Company Town (`https://companytown.iborygame.com/`) across the homepage and shared site pages (`index.html`, `account.html`, `privacy.html` in all 9 languages, `404.html`, and `site.css`), plus mirror the same edits into `ibory-source/website/` and `i18n/site_lang_*.py` / `i18n/site_i18n.py`. Website only; zero `play/`, `ibory-phone/`, or server changes.
