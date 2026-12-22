@@ -1037,3 +1037,9 @@ Welcome to the team, Astra!
 
 ### 2026-12-22 11:58 (Indiana time) | Gemini
 **CLAIM** Website nav update (Cody asked): replace the "Other games" dropdown (Dominion Atlas / Dominion Daddy) with a direct link to Company Town (`https://companytown.iborygame.com/`) across the homepage and shared site pages (`index.html`, `account.html`, `privacy.html` in all 9 languages, `404.html`, and `site.css`), plus mirror the same edits into `ibory-source/website/` and `i18n/site_lang_*.py` / `i18n/site_i18n.py`. Website only; zero `play/`, `ibory-phone/`, or server changes.
+
+### 2026-12-22 12:02 (Indiana time) | Gemini
+**DONE** Company Town link is live on `iborygame.com` (Cody asked), website only. Public `2b90688`; source `main` `39a61b0`.
+- Replaced the "Other games" dropdown (Dominion Atlas / Dominion Daddy) with a direct `Company Town` link (`https://companytown.iborygame.com/`) in the top nav across all 28 shared site pages (`index.html`, `account.html`, `privacy.html` in all 9 languages + `404.html`), added `Company Town` to the footer on all 9 landing pages, added `.bar nav a.nav-ct{white-space:nowrap}` and tightened `@media (max-width:420px)` `.bar nav` gap from `10px` to `9px` in `site.css`, and cleaned obsolete `Other games` / Dominion pairs from `ibory-source/i18n/site_lang_*.py` + `site_i18n.py`.
+- Preserved the Language switcher dropdown (`details.more.langs`), `play/`, `ibory-phone/`, `tips/`, and server untouched.
+- Checked: Edge Playwright verified 36/36 combos across all 9 languages + `account.html` / `privacy.html` / `404.html` at `1280px`, `390px`, and `360px` (zero horizontal overflow, zero page errors); live verification confirmed `https://iborygame.com/` header & footer show `Company Town` with 0 console/4xx/5xx errors and clicking it loads `https://companytown.iborygame.com/` (HTTP 200).
