@@ -20,7 +20,7 @@ img{max-width:100%;height:auto;display:block}
 .bar nav a{color:var(--dim);text-decoration:none}
 .bar nav a:hover,.bar nav a[aria-current]{color:var(--ink)}
 
-/* top bar: the Other games menu (tools Cody made for other games) */
+/* top bar: dropdown menus (language switcher) */
 .bar nav{align-items:center}
 .more{position:relative}
 .more summary{list-style:none;cursor:pointer;color:var(--dim);white-space:nowrap}
@@ -108,7 +108,7 @@ html[lang="ar"] *{letter-spacing:0!important;text-transform:none!important}
 @media (max-width:420px){
   .more.langs summary::after{display:none}
   .bar{gap:6px}
-  .bar nav{gap:10px}
+  .bar nav{gap:9px}
   .brand{font-size:1.1rem;gap:6px}
 }
 @media (max-width:370px){ .brand span.bn{display:none} .bar nav{gap:8px;font-size:.9rem} }
@@ -126,6 +126,7 @@ html[lang^="zh"] body,html[lang="ja"] body,html[lang="ko"] body{line-height:1.8}
 
 /* the IboryTips link in the top bar: "IboryTips" on wide screens, "Tips" on phones */
 @media (max-width:760px){ .bar nav .tipsl .tl{display:none} }
+.bar nav a.nav-ct{white-space:nowrap}
 @media (max-width:560px){ .more.langs summary span{display:none} .more.langs summary::after{margin-left:4px} }
 @media (min-width:421px) and (max-width:460px){ .brand span.bn{display:none} }
 @media (max-width:380px){ .brand span.bn{display:none} }
